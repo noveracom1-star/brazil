@@ -20,7 +20,6 @@
     display:flex;justify-content:center;
     height:100vh;height:100dvh;
   }
-  /* ---------- APP SHELL (scales like a phone app) ---------- */
   #app{
     width:100%;max-width:520px;height:100%;
     background:var(--bg);display:flex;flex-direction:column;
@@ -28,6 +27,17 @@
     box-shadow:0 0 80px rgba(0,0,0,.9);
   }
   @media(max-width:520px){ #app{box-shadow:none} }
+
+  /* ---------- OFFLINE BANNER ---------- */
+  .offline-banner{
+    position:fixed;top:0;left:50%;transform:translate(-50%,-100%);
+    width:100%;max-width:520px;z-index:9999;
+    background:linear-gradient(135deg,#ff5a5a,#e02020);color:#fff;
+    text-align:center;padding:8px 12px;font-size:12.5px;font-weight:800;
+    letter-spacing:.3px;transition:transform .3s ease;
+    box-shadow:0 4px 16px rgba(224,32,32,.4);
+  }
+  .offline-banner.show{transform:translate(-50%,0)}
 
   /* ---------- HEADER ---------- */
   header{
@@ -93,7 +103,9 @@
   .th-avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#000;flex:0 0 auto}
   .th-info{flex:1;min-width:0}
   .th-name{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .th-status{font-size:11px;color:var(--ok);margin-top:1px}
+  .th-status{font-size:11px;margin-top:1px;transition:color .3s ease}
+  .th-status.online{color:var(--ok);font-weight:600}
+  .th-status.offline{color:var(--muted)}
   .th-btn{
     width:38px;height:38px;border-radius:50%;border:0;background:transparent;
     color:var(--accent);display:flex;align-items:center;justify-content:center;
@@ -139,7 +151,6 @@
   .bubble::after{content:"";display:block;clear:both}
   .bubble .ticks{font-size:10px;letter-spacing:-1px}
 
-  /* media inside bubble */
   .bubble.media-bubble{padding:4px 4px 6px}
   .bubble.media-bubble .txt{padding:4px 8px 0;display:block}
   .bubble.media-bubble .meta{margin:5px 6px 0 8px}
@@ -407,6 +418,25 @@
     100%{box-shadow:0 0 0 0 rgba(79,140,255,0)}
   }
   .call-center .hint{font-size:13px;color:#9aa3b8;max-width:260px;line-height:1.5}
+  .ringing-indicator{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:14px;font-weight:800;color:#fff;letter-spacing:.5px;
+    background:rgba(79,140,255,.18);border:1px solid rgba(79,140,255,.4);
+    border-radius:999px;padding:8px 18px;
+    animation:ringPulse 1.2s infinite;
+  }
+  @keyframes ringPulse{
+    0%,100%{opacity:1}
+    50%{opacity:.55}
+  }
+  .ringing-indicator .dot{
+    width:8px;height:8px;border-radius:50%;background:var(--accent);
+    animation:ringDot 1s infinite;
+  }
+  @keyframes ringDot{
+    0%,100%{transform:scale(1);opacity:1}
+    50%{transform:scale(1.4);opacity:.5}
+  }
 
   .call-pip{
     position:absolute;right:14px;bottom:120px;z-index:5;
@@ -459,6 +489,8 @@
 </style>
 </head>
 <body>
+
+<div class="offline-banner" id="offlineBanner">⚠️ No internet connection</div>
 
 <div id="app">
 
@@ -526,7 +558,7 @@
           <img class="th-avatar" id="threadAvatar" alt="">
           <div class="th-info">
             <div class="th-name" id="threadName">Partner</div>
-            <div class="th-status">online</div>
+            <div class="th-status offline" id="threadStatus">offline</div>
           </div>
           <button class="th-btn" id="btnAudioCall" type="button" title="Audio call">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -691,6 +723,7 @@
 <div class="call-overlay" id="callOverlay">
   <div class="call-bg" id="callBg"></div>
   <video id="callVideo" autoplay loop playsinline></video>
+  <audio id="callAudio" loop preload="auto"></audio>
 
   <div class="call-top">
     <img class="call-avatar" id="callAvatar" alt="">
@@ -703,7 +736,11 @@
 
   <div class="call-center" id="callCenter">
     <img class="big-avatar" id="callBigAvatar" alt="">
-    <div class="hint" id="callHint">Connecting your call…</div>
+    <div class="ringing-indicator" id="ringingIndicator">
+      <span class="dot"></span>
+      <span>Ringing</span>
+    </div>
+    <div class="hint" id="callHint">Waiting for the partner to pick up…</div>
   </div>
 
   <div class="call-pip" id="callPip">
@@ -738,22 +775,11 @@
 </div>
 
 <script type="module">
-/* =========================================================
-   ⚙️ CONFIG — CLOUDINARY (for image / video uploads)
-   ---------------------------------------------------------
-   1. Create a free account at cloudinary.com
-   2. Go to Settings → Upload → Upload presets
-   3. Add an UNSIGNED preset (e.g. "video_app_unsigned")
-   4. Put your cloud name + preset name below.
-   ========================================================= */
 const CLOUDINARY = {
-  cloudName: '',   // e.g. 'dxxxxxxxx'
-  preset:    ''    // e.g. 'video_app_unsigned'
+  cloudName: '',
+  preset:    ''
 };
 
-/* =========================================================
-   FIREBASE
-   ========================================================= */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getFirestore, doc, setDoc, getDoc, updateDoc, addDoc,
@@ -780,11 +806,81 @@ const $ = id => document.getElementById(id);
 const LS_UID = 'app_uid';
 
 let me = null;
-let currentPartner = null;     // { id, name, image }
+let currentPartner = null;
 let unsubThread = null;
 let unsubCall = null;
 let unsubChats = null;
 let unsubPartners = null;
+let unsubChatMeta = null;
+let chatMeta = {};
+let statusInterval = null;
+
+/* =========================================================
+   OFFLINE DETECTION
+   ========================================================= */
+const offlineBanner = $('offlineBanner');
+function updateOfflineBanner(){
+  if (navigator.onLine) offlineBanner.classList.remove('show');
+  else offlineBanner.classList.add('show');
+}
+window.addEventListener('online', updateOfflineBanner);
+window.addEventListener('offline', updateOfflineBanner);
+updateOfflineBanner();
+
+function requireOnline(){
+  if (!navigator.onLine){
+    alert('You are offline. Please check your internet connection.');
+    return false;
+  }
+  return true;
+}
+
+/* =========================================================
+   RINGTONE  (Web Audio API)
+   ========================================================= */
+let audioCtx = null;
+let ringtoneTimer = null;
+
+function ensureAudioContext(){
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  } catch (e) { console.error('AudioContext failed:', e); }
+}
+
+function playBeep(freq, startTime, duration, gainVal){
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  gain.gain.setValueAtTime(0, startTime);
+  gain.gain.linearRampToValueAtTime(gainVal, startTime + 0.02);
+  gain.gain.linearRampToValueAtTime(0, startTime + duration);
+  osc.start(startTime);
+  osc.stop(startTime + duration + 0.05);
+}
+
+function startRingtone(){
+  if (ringtoneTimer) return;
+  ensureAudioContext();
+  if (!audioCtx) return;
+  try {
+    const ring = () => {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      playBeep(440, now, 0.4, 0.12);
+      playBeep(480, now + 0.5, 0.4, 0.12);
+    };
+    ring();
+    ringtoneTimer = setInterval(ring, 2000);
+  } catch (e) { console.error('Ringtone failed:', e); }
+}
+
+function stopRingtone(){
+  if (ringtoneTimer){ clearInterval(ringtoneTimer); ringtoneTimer = null; }
+}
 
 /* =========================================================
    PANEL SWITCHING
@@ -792,17 +888,13 @@ let unsubPartners = null;
 function showPanel(panelId){
   document.querySelectorAll('.panel').forEach(p =>
     p.classList.toggle('active', p.id === panelId));
-
   document.querySelectorAll('.tab[data-panel]').forEach(b =>
     b.classList.toggle('active', b.dataset.panel === panelId));
-
   document.querySelectorAll('.nav-item[data-panel]').forEach(b =>
     b.classList.toggle('active', b.dataset.panel === panelId));
 }
-
 document.querySelectorAll('[data-panel]').forEach(btn =>
   btn.addEventListener('click', () => showPanel(btn.dataset.panel)));
-
 document.querySelectorAll('[data-href]').forEach(btn =>
   btn.addEventListener('click', () => { window.location.href = btn.dataset.href; }));
 
@@ -831,6 +923,7 @@ $('switchMode').addEventListener('click', () =>
 
 $('authForm').addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (!requireOnline()) return;
   const pass = $('fPass').value.trim();
   if (pass.length < 3) return alert('Password must be at least 3 characters.');
 
@@ -921,6 +1014,7 @@ $('editCancel').addEventListener('click', () =>
 
 $('editForm').addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (!requireOnline()) return;
   const name = $('eName').value.trim();
   const age  = parseInt($('eAge').value, 10);
   const pass = $('ePass').value.trim();
@@ -950,7 +1044,7 @@ $('btnLogout').addEventListener('click', () => {
 });
 
 /* =========================================================
-   PARTNERS  (from Firestore only — admin adds them)
+   PARTNERS
    ========================================================= */
 let remotePartners = [];
 
@@ -962,7 +1056,6 @@ function escapeHtml(s){
 
 function listenPartners(){
   if (unsubPartners) unsubPartners();
-
   unsubPartners = onSnapshot(
     query(collection(db, 'partners'), orderBy('createdAt', 'desc')),
     (snap) => {
@@ -1024,10 +1117,6 @@ function partnerCard(p){
   pic.className = 'pic';
   pic.appendChild(img);
 
-  const dot = document.createElement('div');
-  dot.className = 'online-dot';
-  pic.appendChild(dot);
-
   const info = document.createElement('div');
   info.className = 'info';
 
@@ -1051,6 +1140,7 @@ function partnerCard(p){
 }
 
 async function messagePartner(p){
+  if (!requireOnline()) return;
   try {
     await setDoc(doc(db, 'users', me.uid, 'chats', p.id), {
       partnerId: p.id,
@@ -1072,7 +1162,6 @@ async function messagePartner(p){
    ========================================================= */
 function listenChatList(){
   if (unsubChats) unsubChats();
-
   unsubChats = onSnapshot(
     query(collection(db, 'users', me.uid, 'chats'), orderBy('updatedAt', 'desc')),
     (snap) => {
@@ -1135,7 +1224,7 @@ function chatRow(partnerId, c){
 }
 
 /* =========================================================
-   THREAD  (diff-rendered → no blinking)
+   THREAD
    ========================================================= */
 let renderedIds = new Set();
 let firstSnapshot = true;
@@ -1158,7 +1247,6 @@ function openThread(partnerId, partnerName, partnerImage){
   firstSnapshot = true;
 
   if (unsubThread) unsubThread();
-
   unsubThread = onSnapshot(
     query(
       collection(db, 'users', me.uid, 'chats', partnerId, 'messages'),
@@ -1174,7 +1262,6 @@ function openThread(partnerId, partnerName, partnerImage){
         if (ch.type !== 'added') return;
         if (renderedIds.has(ch.doc.id)) return;
         renderedIds.add(ch.doc.id);
-
         const m = ch.doc.data();
         list.appendChild(buildMessage(m));
         addedAny = true;
@@ -1188,11 +1275,58 @@ function openThread(partnerId, partnerName, partnerImage){
     },
     (err) => console.error(err)
   );
+
+  // Listen to chat meta for admin presence (adminLastSeen)
+  if (unsubChatMeta) unsubChatMeta();
+  chatMeta = {};
+  unsubChatMeta = onSnapshot(
+    doc(db, 'users', me.uid, 'chats', partnerId),
+    (snap) => {
+      chatMeta = snap.exists() ? snap.data() : {};
+      updateThreadStatus();
+    },
+    (err) => console.error(err)
+  );
+
+  updateThreadStatus();
+  clearInterval(statusInterval);
+  statusInterval = setInterval(updateThreadStatus, 10000);
+}
+
+function updateThreadStatus(){
+  const el = $('threadStatus');
+  if (!el) return;
+
+  const lastSeen = chatMeta && chatMeta.adminLastSeen && chatMeta.adminLastSeen.toDate
+    ? chatMeta.adminLastSeen.toDate()
+    : null;
+
+  if (!lastSeen){
+    el.textContent = 'offline';
+    el.className = 'th-status offline';
+    return;
+  }
+
+  const diff = Date.now() - lastSeen.getTime();
+  if (diff < 30000){
+    el.textContent = 'online';
+    el.className = 'th-status online';
+  } else {
+    el.textContent = 'last seen ' + formatLastSeen(lastSeen);
+    el.className = 'th-status offline';
+  }
+}
+
+function formatLastSeen(d){
+  const diff = Date.now() - d.getTime();
+  if (diff < 60000) return 'just now';
+  if (diff < 3600000) return Math.floor(diff / 60000) + 'm ago';
+  if (diff < 86400000) return Math.floor(diff / 3600000) + 'h ago';
+  return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
 }
 
 function buildMessage(m){
   const isMe = m.from === 'user';
-
   const wrap = document.createElement('div');
   wrap.className = 'msg ' + (isMe ? 'me' : 'them');
 
@@ -1253,6 +1387,10 @@ function formatTime(ts){
 
 $('backBtn').addEventListener('click', () => {
   if (unsubThread) { unsubThread(); unsubThread = null; }
+  if (unsubChatMeta) { unsubChatMeta(); unsubChatMeta = null; }
+  clearInterval(statusInterval);
+  statusInterval = null;
+  chatMeta = {};
   currentPartner = null;
   document.body.classList.remove('thread-open');
   $('threadView').style.display = 'none';
@@ -1271,6 +1409,7 @@ inputEl.addEventListener('input', () => {
 
 $('composer').addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (!requireOnline()) return;
   const text = inputEl.value.trim();
   if (!text || !currentPartner) return;
 
@@ -1318,13 +1457,13 @@ $('fileInput').addEventListener('change', async (e) => {
   const file = e.target.files && e.target.files[0];
   e.target.value = '';
   if (!file || !currentPartner) return;
+  if (!requireOnline()) return;
 
   if (!CLOUDINARY.cloudName || !CLOUDINARY.preset){
     alert(
       'Uploads are not configured yet.\n\n' +
       'Open the code and set CLOUDINARY.cloudName and CLOUDINARY.preset ' +
-      'near the top of the <script> block. You can create a free unsigned ' +
-      'preset at cloudinary.com → Settings → Upload → Upload presets.'
+      'near the top of the <script> block.'
     );
     return;
   }
@@ -1383,12 +1522,14 @@ function uploadToCloudinary(file, onProgress){
 }
 
 /* =========================================================
-   CALL  (audio + video, professional UI)
+   CALL
    ========================================================= */
 const callOverlay = $('callOverlay');
 const callVideo   = $('callVideo');
+const callAudio   = $('callAudio');
 const callTimerEl = $('callTimer');
 const paywall     = $('paywall');
+const ringingIndicator = $('ringingIndicator');
 
 let callDocRef   = null;
 let callTickId   = null;
@@ -1396,28 +1537,39 @@ let callDeadline = 0;
 let callEnded    = false;
 let callType     = 'video';
 let localStream  = null;
+let ringing      = false;
+let soundStarted = false;
 
-$('btnAudioCall').addEventListener('click', () => startCall('audio'));
-$('btnVideoCall').addEventListener('click', () => startCall('video'));
+$('btnAudioCall').addEventListener('click', () => {
+  ensureAudioContext();
+  startCall('audio');
+});
+$('btnVideoCall').addEventListener('click', () => {
+  ensureAudioContext();
+  startCall('video');
+});
 
 async function startCall(type){
   if (!currentPartner) return;
+  if (!requireOnline()) return;
 
   callType = type;
   callEnded = false;
+  ringing = false;
+  soundStarted = false;
   paywall.classList.remove('show');
 
-  // Reset UI
   callVideo.style.display = 'none';
   callVideo.removeAttribute('src');
+  callAudio.pause();
+  callAudio.removeAttribute('src');
   $('callPip').style.display = 'none';
   $('callCenter').style.display = 'flex';
+  ringingIndicator.style.display = 'inline-flex';
   $('callStatus').textContent = 'Ringing…';
   $('callTimer').textContent = '--:--';
   $('callName').textContent = currentPartner.name;
-  $('callHint').textContent = type === 'video'
-    ? 'Starting video call…'
-    : 'Starting audio call…';
+  $('callHint').textContent = 'Waiting for the partner to pick up…';
 
   const avatar = currentPartner.image || ('https://ui-avatars.com/api/?background=1a1f2d&color=8a92a6&name='
                + encodeURIComponent(currentPartner.name || 'P'));
@@ -1425,7 +1577,6 @@ async function startCall(type){
   $('callBigAvatar').src = avatar;
   $('callBg').style.backgroundImage = 'url("' + avatar + '")';
 
-  // Local camera preview for video calls (optional, fails silently)
   if (type === 'video'){
     try {
       localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
@@ -1435,6 +1586,8 @@ async function startCall(type){
   }
 
   callOverlay.classList.add('show');
+  startRingtone();
+  ringing = true;
 
   try {
     callDocRef = await addDoc(collection(db, 'callRequests'), {
@@ -1445,6 +1598,7 @@ async function startCall(type){
       type,
       status: 'pending',
       videoUrl: '',
+      soundUrl: '',
       duration: 7,
       createdAt: serverTimestamp()
     });
@@ -1455,14 +1609,22 @@ async function startCall(type){
       const d = snap.data();
 
       if (d.status === 'live'){
+        if (ringing){ stopRingtone(); ringing = false; }
         $('callStatus').textContent = 'Connected';
         $('callHint').textContent = '';
+        ringingIndicator.style.display = 'none';
 
         if (d.videoUrl && callVideo.style.display === 'none'){
           callVideo.src = d.videoUrl;
           callVideo.style.display = 'block';
           $('callCenter').style.display = 'none';
           callVideo.play().catch(() => {});
+        }
+        if (d.soundUrl && !soundStarted){
+          soundStarted = true;
+          callAudio.src = d.soundUrl;
+          callAudio.loop = true;
+          callAudio.play().catch(() => {});
         }
         if (!callTickId){
           startCallTimer(Number(d.duration) || 7);
@@ -1474,6 +1636,8 @@ async function startCall(type){
       }
     });
   } catch (err){
+    stopRingtone();
+    ringing = false;
     alert('Could not start call: ' + err.message);
     endCall(false);
   }
@@ -1481,30 +1645,25 @@ async function startCall(type){
 
 function startCallTimer(seconds){
   clearInterval(callTickId);
-
   const premium = isPremium();
   callDeadline = premium ? Infinity : Date.now() + seconds * 1000;
   const startAt = Date.now();
 
   const tick = () => {
     if (callEnded) return;
-
     if (premium){
       const elapsed = Math.floor((Date.now() - startAt) / 1000);
       callTimerEl.textContent = fmt(elapsed) + ' · Premium';
       return;
     }
-
     const left = Math.max(0, callDeadline - Date.now());
     callTimerEl.textContent = fmt(Math.ceil(left / 1000));
-
     if (left <= 0){
       clearInterval(callTickId);
       callTickId = null;
       showPaywall();
     }
   };
-
   tick();
   callTickId = setInterval(tick, 250);
 }
@@ -1518,7 +1677,10 @@ function fmt(totalSeconds){
 
 function showPaywall(){
   if (callEnded) return;
+  stopRingtone();
+  ringing = false;
   callVideo.pause();
+  callAudio.pause();
   paywall.classList.add('show');
   $('callStatus').textContent = 'Call ended';
   $('btnUpgrade').textContent = 'Upgrade to premium — ₦30';
@@ -1530,6 +1692,10 @@ function showPaywall(){
 function endCall(notifyAdmin = true){
   if (callEnded) return;
   callEnded = true;
+
+  stopRingtone();
+  ringing = false;
+  soundStarted = false;
 
   clearInterval(callTickId);
   callTickId = null;
@@ -1543,6 +1709,11 @@ function endCall(notifyAdmin = true){
   callVideo.pause();
   callVideo.removeAttribute('src');
   callVideo.style.display = 'none';
+
+  callAudio.pause();
+  callAudio.removeAttribute('src');
+  callAudio.load();
+
   paywall.classList.remove('show');
   callOverlay.classList.remove('show');
 
@@ -1562,6 +1733,7 @@ $('btnPaywallClose').addEventListener('click', () => endCall(true));
 $('btnMute').addEventListener('click', function(){
   this.classList.toggle('off');
   callVideo.muted = this.classList.contains('off');
+  callAudio.muted = this.classList.contains('off');
   if (localStream){
     localStream.getAudioTracks().forEach(t => t.enabled = !this.classList.contains('off'));
   }
@@ -1585,7 +1757,7 @@ $('btnUpgrade').addEventListener('click', () => {
 });
 
 /* =========================================================
-   PAYMENT  (₦30 / 3 months)
+   PAYMENT
    ========================================================= */
 const payOverlay = $('payOverlay');
 
@@ -1605,7 +1777,6 @@ $('payCancel').addEventListener('click', () =>
 $('cNum').addEventListener('input', function(){
   const digits = this.value.replace(/\D/g, '').slice(0, 19);
   this.value = digits.replace(/(.{4})/g, '$1 ').trim();
-
   const brand = cardBrand(digits);
   $('brandHint').textContent = brand
     ? 'Card type: ' + brand
@@ -1637,15 +1808,11 @@ function validExpiry(v){
   const month = parseInt(m[1], 10);
   const year  = 2000 + parseInt(m[2], 10);
   if (month < 1 || month > 12) return false;
-
-  const now = new Date();
-  const exp = new Date(year, month, 1);
-  return exp > now;
+  return new Date(year, month, 1) > new Date();
 }
 
 $('payForm').addEventListener('submit', (e) => {
   e.preventDefault();
-
   const num  = $('cNum').value.replace(/\D/g, '');
   const exp  = $('cExp').value.trim();
   const cvv  = $('cCvv').value.trim();
@@ -1667,6 +1834,7 @@ $('payBackBtn').addEventListener('click', () => {
 });
 
 $('payConfirmBtn').addEventListener('click', async () => {
+  if (!requireOnline()) return;
   $('payStepConfirm').style.display = 'none';
   $('payStepProcessing').style.display = 'block';
   $('payProcTitle').textContent = 'Processing.';
