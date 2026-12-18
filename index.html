@@ -2,508 +2,270 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Video</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video.</title>
 <style>
   :root{
-    --bg:#0e0f13;
-    --panel:#16181f;
-    --panel-2:#1d2029;
-    --line:#282c38;
-    --text:#e8eaf0;
-    --muted:#8b91a3;
-    --accent:#4f8cff;
-    --heart:#ff4d8d;
+    --bg:#0e0f13; --panel:#16181f; --panel-2:#1d2029; --line:#282c38;
+    --text:#e8eaf0; --muted:#8b91a3; --accent:#4f8cff; --heart:#ff4d8d;
+    --ok:#2ecc71; --danger:#e5484d;
   }
-
   *{box-sizing:border-box}
   html,body{height:100%}
   body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
+    margin:0;background:var(--bg);color:var(--text);
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    display:flex;
-    flex-direction:column;
-    height:100vh;
-    height:100dvh;
-    overflow:hidden;
+    display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;
   }
 
   /* ---------- HEADER ---------- */
   header{
-    flex:0 0 auto;
-    display:flex;
-    align-items:center;
-    gap:16px;
-    padding:12px 18px;
-    background:var(--panel);
-    border-bottom:1px solid var(--line);
-    z-index:10;
+    flex:0 0 auto;display:flex;align-items:center;gap:16px;
+    padding:12px 18px;background:var(--panel);border-bottom:1px solid var(--line);z-index:10;
   }
-
-  .brand{
-    font-size:20px;
-    font-weight:700;
-    letter-spacing:.5px;
-  }
+  .brand{font-size:20px;font-weight:700;letter-spacing:.5px}
   .brand span{color:var(--accent)}
-
-  /* Top tabs – desktop */
-  .tabs{
-    margin-left:auto;
-    display:flex;
-    background:var(--panel-2);
-    border:1px solid var(--line);
-    border-radius:999px;
-    padding:4px;
-    gap:4px;
-  }
-
+  .tabs{margin-left:auto;display:flex;background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
   .tab{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:6px;
-    text-decoration:none;
-    border:0;
-    background:transparent;
-    color:var(--muted);
-    font-size:14px;
-    font-weight:600;
-    padding:8px 18px;
-    border-radius:999px;
-    cursor:pointer;
-    transition:.18s ease;
-    font-family:inherit;
-    white-space:nowrap;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;
+    border:0;background:transparent;color:var(--muted);font-size:14px;font-weight:600;
+    padding:8px 18px;border-radius:999px;cursor:pointer;transition:.18s ease;
+    font-family:inherit;white-space:nowrap;
   }
-
   .tab:hover{color:var(--text)}
-
-  .tab.active{
-    background:var(--accent);
-    color:#fff;
-    box-shadow:0 2px 10px rgba(79,140,255,.35);
-  }
-
+  .tab.active{background:var(--accent);color:#fff;box-shadow:0 2px 10px rgba(79,140,255,.35)}
   .tab svg{width:16px;height:16px}
 
   /* ---------- MAIN ---------- */
-  main{
-    flex:1;
-    min-height:0;
-    display:flex;
-    position:relative;
-  }
-
-  .panel{
-    flex:1;
-    min-height:0;
-    display:none;
-    flex-direction:column;
-  }
+  main{flex:1;min-height:0;display:flex;position:relative}
+  .panel{flex:1;min-height:0;display:none;flex-direction:column}
   .panel.active{display:flex}
 
-  /* ---------- CHAT ---------- */
+  /* ---------- CHAT LIST ---------- */
+  .chat-list{flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+  .chat-row{
+    display:flex;align-items:center;gap:12px;background:var(--panel-2);
+    border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;transition:.15s ease;
+  }
+  .chat-row:hover{border-color:var(--accent)}
+  .chat-row img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#000;flex:0 0 auto}
+  .chat-row .cbody{min-width:0;flex:1}
+  .chat-row .cname{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-row .clast{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .empty{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:8px;color:var(--muted);font-size:14px;padding:24px;text-align:center;
+  }
+  .empty strong{color:var(--text);font-size:16px}
+
+  /* ---------- THREAD ---------- */
+  .thread{flex:1;min-height:0;display:flex;flex-direction:column}
+  .thread-head{
+    flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px 14px;
+    border-bottom:1px solid var(--line);background:var(--panel);
+  }
+  .back-btn{background:transparent;border:0;color:var(--text);font-size:24px;line-height:1;cursor:pointer;padding:2px 8px}
+  .thread-title{flex:1;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .call-btn{
+    background:var(--accent);border:0;color:#fff;border-radius:10px;
+    padding:8px 14px;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;
+  }
+  .call-btn:active{transform:scale(.97)}
+
   .messages{
-    flex:1;
-    min-height:0;
-    overflow-y:auto;
-    padding:18px;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
+    flex:1;min-height:0;overflow-y:auto;padding:18px;
+    display:flex;flex-direction:column;gap:10px;
   }
-
   .msg{
-    max-width:70%;
-    padding:10px 14px;
-    border-radius:14px;
-    font-size:14px;
-    line-height:1.45;
-    word-wrap:break-word;
-    animation:pop .15s ease;
+    max-width:70%;padding:10px 14px;border-radius:14px;font-size:14px;
+    line-height:1.45;word-wrap:break-word;animation:pop .15s ease;
   }
-
-  @keyframes pop{
-    from{opacity:0;transform:translateY(6px)}
-    to{opacity:1;transform:none}
-  }
-
-  .msg.me{
-    align-self:flex-end;
-    background:var(--accent);
-    color:#fff;
-    border-bottom-right-radius:4px;
-  }
-
-  .msg.them{
-    align-self:flex-start;
-    background:var(--panel-2);
-    border:1px solid var(--line);
-    border-bottom-left-radius:4px;
-  }
-
-  .msg .who{
-    display:block;
-    font-size:11px;
-    opacity:.7;
-    margin-bottom:3px;
-  }
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .msg.me{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+  .msg.them{align-self:flex-start;background:var(--panel-2);border:1px solid var(--line);border-bottom-left-radius:4px}
+  .msg .who{display:block;font-size:11px;opacity:.7;margin-bottom:3px}
 
   .composer{
-    flex:0 0 auto;
-    display:flex;
-    gap:10px;
-    padding:12px;
-    background:var(--panel);
-    border-top:1px solid var(--line);
+    flex:0 0 auto;display:flex;gap:10px;padding:12px;
+    background:var(--panel);border-top:1px solid var(--line);
   }
-
   .composer input{
-    flex:1;
-    background:var(--panel-2);
-    border:1px solid var(--line);
-    color:var(--text);
-    border-radius:10px;
-    padding:12px 14px;
-    font-size:14px;
-    outline:none;
+    flex:1;background:var(--panel-2);border:1px solid var(--line);color:var(--text);
+    border-radius:10px;padding:12px 14px;font-size:14px;outline:none;font-family:inherit;
   }
-
   .composer input:focus{border-color:var(--accent)}
-
   .composer button{
-    background:var(--accent);
-    border:0;
-    color:#fff;
-    font-weight:600;
-    padding:0 22px;
-    border-radius:10px;
-    cursor:pointer;
-    font-size:14px;
+    background:var(--accent);border:0;color:#fff;font-weight:600;
+    padding:0 22px;border-radius:10px;cursor:pointer;font-size:14px;font-family:inherit;
   }
-
   .composer button:active{transform:scale(.97)}
 
-  /* ---------- FIND PARTNER ---------- */
+  /* ---------- PARTNERS ---------- */
   .partners-head{
-    flex:0 0 auto;
-    padding:16px 18px 10px;
-    border-bottom:1px solid var(--line);
-    background:var(--panel);
+    flex:0 0 auto;padding:16px 18px 12px;border-bottom:1px solid var(--line);background:var(--panel);
+  }
+  .partners-head h2{margin:0 0 4px;font-size:18px;font-weight:700}
+  .partners-head p{margin:0;font-size:13px;color:var(--muted)}
+  .partners-head .count{color:var(--heart);font-weight:700}
+
+  /* --- SEARCH BAR --- */
+  .partners-search{margin-top:12px;position:relative}
+  .partners-search input{
+    width:100%;background:var(--panel-2);border:1px solid var(--line);color:var(--text);
+    border-radius:10px;padding:11px 12px 11px 36px;font-size:13px;outline:none;font-family:inherit;
+  }
+  .partners-search input:focus{border-color:var(--accent)}
+  .partners-search input::placeholder{color:var(--muted)}
+  .partners-search svg{
+    position:absolute;left:11px;top:50%;transform:translateY(-50%);
+    width:16px;height:16px;color:var(--muted);pointer-events:none;
   }
 
-  .partners-head h2{
-    margin:0 0 4px;
-    font-size:18px;
-    font-weight:700;
-  }
-
-  .partners-head p{
-    margin:0;
-    font-size:13px;
-    color:var(--muted);
-  }
-
-  .partners-head .count{
-    color:var(--heart);
-    font-weight:700;
-  }
-
-  .partners-scroll{
-    flex:1;
-    min-height:0;
-    overflow-y:auto;
-    padding:14px;
-  }
-
-  .partners-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
-    gap:12px;
-  }
+  .partners-scroll{flex:1;min-height:0;overflow-y:auto;padding:14px}
+  .partners-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 
   .partner-card{
-    background:var(--panel-2);
-    border:1px solid var(--line);
-    border-radius:14px;
-    overflow:hidden;
-    display:flex;
-    flex-direction:column;
-    transition:.15s ease;
-    animation:pop .2s ease;
+    background:var(--panel-2);border:1px solid var(--line);border-radius:14px;
+    overflow:hidden;display:flex;flex-direction:column;transition:.15s ease;animation:pop .2s ease;
   }
-
-  .partner-card:hover{
-    border-color:var(--accent);
-    transform:translateY(-2px);
+  .partner-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .partner-card .pic{position:relative;width:100%;aspect-ratio:1/1;background:#000}
+  .partner-card .pic img{width:100%;height:100%;object-fit:cover;display:block}
+  .partner-card .info{padding:10px 10px 12px;display:flex;flex-direction:column;gap:3px}
+  .partner-card .name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .partner-card .meta{font-size:11px;color:var(--muted)}
+  .partner-card .msg-btn{
+    margin-top:8px;border:0;border-radius:8px;padding:8px 0;font-size:11px;
+    font-weight:600;cursor:pointer;font-family:inherit;background:var(--accent);color:#fff;
   }
-
-  .partner-card .pic{
-    position:relative;
-    width:100%;
-    aspect-ratio:1/1;
-    background:#000;
-  }
-
-  .partner-card .pic img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:block;
-  }
-
-  .partner-card .status{
-    position:absolute;
-    left:8px;
-    bottom:8px;
-    display:flex;
-    align-items:center;
-    gap:5px;
-    background:rgba(0,0,0,.65);
-    padding:3px 8px;
-    border-radius:999px;
-    font-size:10px;
-    font-weight:600;
-    backdrop-filter:blur(4px);
-  }
-
-  .partner-card .dot{
-    width:7px;
-    height:7px;
-    border-radius:50%;
-    background:#2ecc71;
-    box-shadow:0 0 6px #2ecc71;
-  }
-
-  .partner-card .info{
-    padding:10px 10px 12px;
-    display:flex;
-    flex-direction:column;
-    gap:3px;
-  }
-
-  .partner-card .name{
-    font-size:13px;
-    font-weight:700;
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-  }
-
-  .partner-card .meta{
-    font-size:11px;
-    color:var(--muted);
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-  }
-
-  .partner-card .actions{
-    display:flex;
-    gap:6px;
-    margin-top:8px;
-  }
-
-  .partner-card .actions button{
-    flex:1;
-    border:0;
-    border-radius:8px;
-    padding:7px 0;
-    font-size:11px;
-    font-weight:600;
-    cursor:pointer;
-    font-family:inherit;
-    transition:.15s ease;
-  }
-
-  .partner-card .like{
-    background:var(--heart);
-    color:#fff;
-  }
-
-  .partner-card .chat-btn{
-    background:var(--accent);
-    color:#fff;
-  }
-
-  .partner-card .actions button:active{transform:scale(.96)}
-
-  .load-more{
-    display:block;
-    margin:18px auto 6px;
-    background:var(--panel-2);
-    border:1px solid var(--line);
-    color:var(--text);
-    font-weight:600;
-    font-size:13px;
-    padding:10px 26px;
-    border-radius:999px;
-    cursor:pointer;
-    font-family:inherit;
-  }
-
-  .load-more:hover{border-color:var(--accent);color:var(--accent)}
+  .partner-card .msg-btn:active{transform:scale(.96)}
 
   /* ---------- PROFILE ---------- */
-  .profile-wrap{
-    flex:1;
-    min-height:0;
-    overflow-y:auto;
-    padding:24px 18px;
-  }
-
+  .profile-wrap{flex:1;min-height:0;overflow-y:auto;padding:24px 18px}
   .profile-card{
-    max-width:420px;
-    margin:0 auto 22px;
-    background:var(--panel-2);
-    border:1px solid var(--line);
-    border-radius:18px;
-    padding:26px 20px;
-    text-align:center;
+    max-width:420px;margin:0 auto 22px;background:var(--panel-2);border:1px solid var(--line);
+    border-radius:18px;padding:26px 20px;text-align:center;
   }
-
   .profile-avatar{
-    width:96px;
-    height:96px;
-    border-radius:50%;
-    margin:0 auto 14px;
+    width:96px;height:96px;border-radius:50%;margin:0 auto 14px;
     background:linear-gradient(135deg,var(--accent),var(--heart));
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:38px;
-    font-weight:700;
-    color:#fff;
-    border:3px solid var(--panel);
-    box-shadow:0 0 0 2px var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;color:#fff;
+    border:3px solid var(--panel);box-shadow:0 0 0 2px var(--line);
   }
-
-  .profile-card h3{
-    margin:0 0 4px;
-    font-size:19px;
+  .profile-card h3{margin:0 0 4px;font-size:19px}
+  .profile-card .tag{font-size:13px;color:var(--muted);margin-bottom:16px}
+  .badge-premium{
+    display:inline-block;background:rgba(46,204,113,.15);color:var(--ok);
+    border:1px solid rgba(46,204,113,.35);border-radius:999px;padding:3px 12px;
+    font-size:11px;font-weight:700;margin-bottom:14px;
   }
-
-  .profile-card .tag{
-    font-size:13px;
-    color:var(--muted);
-    margin-bottom:16px;
-  }
-
-  .profile-stats{
-    display:flex;
-    justify-content:center;
-    gap:24px;
-    margin-bottom:18px;
-  }
-
-  .profile-stats div{
-    display:flex;
-    flex-direction:column;
-    gap:2px;
-  }
-
-  .profile-stats .num{
-    font-size:17px;
-    font-weight:700;
-  }
-
-  .profile-stats .lbl{
-    font-size:11px;
-    color:var(--muted);
-  }
-
-  .profile-card .edit-btn{
-    width:100%;
-    background:var(--accent);
-    border:0;
-    color:#fff;
-    font-weight:600;
-    padding:11px;
-    border-radius:10px;
-    cursor:pointer;
-    font-family:inherit;
-    font-size:14px;
-  }
-
   .settings-list{
-    max-width:420px;
-    margin:0 auto;
-    background:var(--panel-2);
-    border:1px solid var(--line);
-    border-radius:14px;
-    overflow:hidden;
+    max-width:420px;margin:0 auto;background:var(--panel-2);border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;
   }
-
   .settings-list button{
-    width:100%;
-    display:flex;
-    align-items:center;
-    gap:12px;
-    background:transparent;
-    border:0;
-    border-bottom:1px solid var(--line);
-    color:var(--text);
-    font-size:14px;
-    padding:15px 16px;
-    cursor:pointer;
-    text-align:left;
-    font-family:inherit;
+    width:100%;display:flex;align-items:center;gap:12px;background:transparent;border:0;
+    border-bottom:1px solid var(--line);color:var(--text);font-size:14px;padding:15px 16px;
+    cursor:pointer;text-align:left;font-family:inherit;
   }
-
   .settings-list button:last-child{border-bottom:0}
   .settings-list button:hover{background:var(--panel)}
-  .settings-list svg{width:18px;height:18px;color:var(--muted);flex:0 0 auto}
 
-  /* ---------- BOTTOM NAV (mobile) ---------- */
+  /* ---------- BOTTOM NAV ---------- */
   .bottom-nav{
-    display:none;
-    flex:0 0 auto;
-    background:var(--panel);
-    border-top:1px solid var(--line);
-    padding:6px 4px;
-    gap:2px;
-    z-index:20;
+    display:none;flex:0 0 auto;background:var(--panel);border-top:1px solid var(--line);
+    padding:6px 4px;gap:2px;z-index:20;
   }
-
   .bottom-nav .nav-item{
-    flex:1;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:3px;
-    border:0;
-    background:transparent;
-    color:var(--muted);
-    text-decoration:none;
-    font-family:inherit;
-    font-size:10px;
-    font-weight:600;
-    padding:8px 2px;
-    border-radius:10px;
-    cursor:pointer;
-    transition:.15s ease;
-    white-space:nowrap;
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    border:0;background:transparent;color:var(--muted);text-decoration:none;font-family:inherit;
+    font-size:10px;font-weight:600;padding:8px 2px;border-radius:10px;cursor:pointer;
+    transition:.15s ease;white-space:nowrap;
   }
-
   .bottom-nav .nav-item svg{width:20px;height:20px}
+  .bottom-nav .nav-item.active{color:var(--accent);background:rgba(79,140,255,.10)}
 
-  .bottom-nav .nav-item.active{
-    color:var(--accent);
-    background:rgba(79,140,255,.10);
+  /* ---------- OVERLAYS / MODALS ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(8,9,12,.92);backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;padding:18px;z-index:100;overflow-y:auto;
+  }
+  .overlay.show{display:flex}
+  .card{
+    width:100%;max-width:400px;background:var(--panel-2);border:1px solid var(--line);
+    border-radius:18px;padding:24px;animation:pop .2s ease;
+  }
+  .card h2{margin:0 0 6px;font-size:19px}
+  .card .sub{margin:0 0 18px;font-size:13px;color:var(--muted)}
+
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-size:12px;color:var(--muted);font-weight:600}
+  .field input{
+    background:var(--panel);border:1px solid var(--line);color:var(--text);
+    border-radius:10px;padding:12px;font-size:14px;outline:none;font-family:inherit;font-weight:400;
+  }
+  .field input:focus{border-color:var(--accent)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+  .btn{
+    width:100%;background:var(--accent);border:0;color:#fff;font-weight:600;padding:13px;
+    border-radius:10px;cursor:pointer;font-size:14px;font-family:inherit;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .link{
+    background:none;border:0;color:var(--accent);font-size:13px;cursor:pointer;
+    font-family:inherit;padding:12px 0 0;width:100%;text-align:center;
+  }
+  .warn{
+    background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.4);color:#ffb3b5;
+    border-radius:10px;padding:12px;font-size:12.5px;line-height:1.45;margin-bottom:14px;
   }
 
-  .bottom-nav .nav-item .badge{
-    font-size:9px;
-    background:var(--heart);
-    color:#fff;
-    padding:1px 5px;
-    border-radius:999px;
-    line-height:1.4;
+  /* ---------- CALL ---------- */
+  .call-overlay{position:fixed;inset:0;background:#000;display:none;flex-direction:column;z-index:120}
+  .call-overlay.show{display:flex}
+  .call-overlay video{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;
   }
+  .call-fallback{
+    position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 20%,#1b2436,#05070b 70%);
+  }
+  .call-top{
+    position:relative;z-index:2;padding:18px;display:flex;justify-content:space-between;
+    align-items:flex-start;background:linear-gradient(180deg,rgba(0,0,0,.75),transparent);
+  }
+  .call-name{font-size:17px;font-weight:700}
+  .call-status{font-size:12px;color:#b9bfd0;margin-top:2px}
+  .call-timer{
+    font-size:14px;font-weight:700;background:rgba(0,0,0,.45);
+    border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 14px;
+  }
+  .call-controls{
+    position:relative;z-index:2;margin-top:auto;display:flex;justify-content:center;gap:18px;
+    padding:26px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);
+  }
+  .call-controls button{
+    width:60px;height:60px;border-radius:50%;border:0;background:rgba(255,255,255,.14);
+    color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    font-size:20px;transition:.15s ease;
+  }
+  .call-controls button:active{transform:scale(.94)}
+  .call-controls button.end{background:var(--danger)}
+  .call-controls button.off{background:#fff;color:#000}
+
+  .paywall{
+    position:absolute;inset:0;z-index:6;background:rgba(6,7,10,.95);
+    display:none;align-items:center;justify-content:center;padding:24px;text-align:center;
+  }
+  .paywall.show{display:flex}
+  .paywall .inner{max-width:360px}
+  .paywall h2{margin:0 0 10px;font-size:22px}
+  .paywall p{margin:0 0 22px;font-size:14px;color:var(--muted);line-height:1.5}
+  .paywall .price{font-size:26px;font-weight:800;color:var(--ok);margin-bottom:4px}
+  .paywall .term{font-size:12px;color:var(--muted);margin-bottom:20px}
 
   /* ---------- RESPONSIVE ---------- */
   @media(max-width:720px){
@@ -513,14 +275,31 @@
     .msg{max-width:85%}
     .brand{font-size:18px}
   }
-
-  @media(min-width:721px){
-    .bottom-nav{display:none}
-  }
+  @media(min-width:721px){ .bottom-nav{display:none} }
 </style>
 </head>
 <body>
 
+<!-- ================= AUTH GATE ================= -->
+<div class="overlay" id="authOverlay">
+  <div class="card">
+    <h2 id="authTitle">Create your profile</h2>
+    <p class="sub" id="authSub">Enter your details to get started.</p>
+
+    <form id="authForm">
+      <div id="createFields">
+        <div class="field">Name<input id="fName" type="text" autocomplete="name" placeholder="Your name"></div>
+        <div class="field">Age<input id="fAge" type="number" min="18" max="99" placeholder="18+"></div>
+      </div>
+      <div class="field">Password<input id="fPass" type="password" autocomplete="current-password" placeholder="••••••"></div>
+      <button class="btn" id="authSubmit" type="submit">Create profile</button>
+    </form>
+
+    <button class="link" id="switchMode" type="button">Already have a profile? Log in</button>
+  </div>
+</div>
+
+<!-- ================= HEADER ================= -->
 <header>
   <div class="brand">Video<span>.</span></div>
 
@@ -531,83 +310,96 @@
     </button>
     <button class="tab" data-panel="partnersPanel" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      Find Partner
+      Partners
     </button>
-    <a class="tab" href="video.html">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-      Watch Porn Video
-    </a>
     <button class="tab" data-panel="profilePanel" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
       Profile
     </button>
+    <!-- NEW: navigate to video.html -->
+    <button class="tab" type="button" data-href="video.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+      Video
+    </button>
   </div>
 </header>
 
+<!-- ================= MAIN ================= -->
 <main>
-  <!-- ================= CHAT ================= -->
-  <section id="chatPanel" class="panel active">
-    <div class="messages" id="messages"></div>
 
-    <form class="composer" id="composer">
-      <input id="input" type="text" placeholder="Write a message…" autocomplete="off">
-      <button type="submit">Send</button>
-    </form>
+  <!-- ============ CHAT ============ -->
+  <section id="chatPanel" class="panel active">
+    <div class="chat-list" id="chatList">
+      <div class="empty">
+        <strong>No Chat Found</strong>
+        <span>Open the Partners page and tap “Message” to start a conversation.</span>
+      </div>
+    </div>
+
+    <div class="thread" id="threadView" style="display:none">
+      <div class="thread-head">
+        <button class="back-btn" id="backBtn" type="button" aria-label="Back">‹</button>
+        <div class="thread-title" id="threadName">Partner</div>
+        <button class="call-btn" id="btnCall" type="button">📞 Call</button>
+      </div>
+
+      <div class="messages" id="msgList"></div>
+
+      <form class="composer" id="composer">
+        <input id="input" type="text" placeholder="Write a message…" autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+    </div>
   </section>
 
-  <!-- ================= FIND PARTNER ================= -->
+  <!-- ============ PARTNERS ============ -->
   <section id="partnersPanel" class="panel">
     <div class="partners-head">
-      <h2>Find Partner</h2>
-      <p><span class="count" id="onlineCount">50,000,000</span> Brazilian women online near you</p>
+      <h2>Partners</h2>
+      <p><span class="count" id="partnerCount">0</span> people available</p>
+
+      <!-- NEW: search bar -->
+      <div class="partners-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="partnerSearch" type="text" placeholder="Search by name or city…" autocomplete="off">
+      </div>
     </div>
 
-    <div class="partners-scroll" id="partnersScroll">
+    <div class="partners-scroll">
       <div class="partners-grid" id="partnersGrid"></div>
-      <button class="load-more" id="loadMore" type="button">Load more women</button>
+      <div class="empty" id="partnersEmpty" style="display:none">
+        <strong>No partners yet</strong>
+        <span>The admin hasn’t added anyone to this page yet.</span>
+      </div>
     </div>
   </section>
 
-  <!-- ================= PROFILE ================= -->
+  <!-- ============ PROFILE ============ -->
   <section id="profilePanel" class="panel">
     <div class="profile-wrap">
       <div class="profile-card">
-        <div class="profile-avatar">Y</div>
-        <h3>You</h3>
-        <div class="tag">Guest account</div>
+        <div class="profile-avatar" id="pAvatar">?</div>
+        <h3 id="pName">—</h3>
+        <div class="tag" id="pAge">Age —</div>
+        <div class="badge-premium" id="pPremium" style="display:none">Premium active</div>
 
-        <div class="profile-stats">
-          <div><span class="num">12</span><span class="lbl">Likes</span></div>
-          <div><span class="num">3</span><span class="lbl">Chats</span></div>
-          <div><span class="num">1</span><span class="lbl">Partners</span></div>
-        </div>
-
-        <button class="edit-btn" type="button">Edit profile</button>
+        <button class="btn" id="btnEdit" type="button">Edit profile</button>
       </div>
 
       <div class="settings-list">
-        <button type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          Settings
-        </button>
-        <button type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          Notifications
-        </button>
-        <button type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          Privacy
-        </button>
-        <button type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <button type="button" id="btnLogout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
           Log out
         </button>
       </div>
     </div>
   </section>
+
 </main>
 
-<!-- ================= BOTTOM NAV (mobile) ================= -->
+<!-- ================= BOTTOM NAV ================= -->
 <nav class="bottom-nav" id="bottomNav">
   <button class="nav-item active" data-panel="chatPanel" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -615,222 +407,897 @@
   </button>
   <button class="nav-item" data-panel="partnersPanel" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-    Find Partner
+    Partners
   </button>
-  <a class="nav-item" href="video.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-    Watch Porn Video
-  </a>
   <button class="nav-item" data-panel="profilePanel" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
     Profile
   </button>
+  <!-- NEW: navigate to video.html -->
+  <button class="nav-item" type="button" data-href="video.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+    Video
+  </button>
 </nav>
 
-<script>
+<!-- ================= EDIT PROFILE MODAL ================= -->
+<div class="overlay" id="editOverlay">
+  <div class="card">
+    <h2>Edit profile</h2>
+    <p class="sub">Update your name, age or password.</p>
+    <form id="editForm">
+      <div class="field">Name<input id="eName" type="text"></div>
+      <div class="field">Age<input id="eAge" type="number" min="18" max="99"></div>
+      <div class="field">Password<input id="ePass" type="password" placeholder="New password"></div>
+      <button class="btn" type="submit">Save changes</button>
+      <button class="link" id="editCancel" type="button">Cancel</button>
+    </form>
+  </div>
+</div>
+
+<!-- ================= PAYMENT MODAL ================= -->
+<div class="overlay" id="payOverlay">
+  <div class="card">
+    <!-- STEP 1: card form -->
+    <div id="payStepForm">
+      <h2>Upgrade to Premium</h2>
+      <p class="sub">₦30 for 3 months. Visa &amp; Mastercard only.</p>
+      <form id="payForm">
+        <div class="field">Card number
+          <input id="cNum" type="text" inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="23">
+        </div>
+        <div class="row2">
+          <div class="field">Expiry (MM/YY)<input id="cExp" type="text" inputmode="numeric" placeholder="09/28" maxlength="5"></div>
+          <div class="field">CVV<input id="cCvv" type="text" inputmode="numeric" placeholder="123" maxlength="4"></div>
+        </div>
+        <div class="field">Billing address
+          <input id="cAddr" type="text" placeholder="Street, city, state">
+        </div>
+        <div class="field" id="brandHint" style="color:var(--muted)">Card type: —</div>
+        <button class="btn" type="submit">Pay ₦30</button>
+        <button class="link" id="payCancel" type="button">Cancel</button>
+      </form>
+    </div>
+
+    <!-- STEP 2: confirm warning -->
+    <div id="payStepConfirm" style="display:none">
+      <h2>Confirm payment</h2>
+      <div class="warn">Please confirm the information entered is correct. Wrong info can lead to decline of payment.</div>
+      <button class="btn" id="payConfirmBtn" type="button">Confirm &amp; pay ₦30</button>
+      <button class="link" id="payBackBtn" type="button">Go back</button>
+    </div>
+
+    <!-- STEP 3: processing -->
+    <div id="payStepProcessing" style="display:none">
+      <h2 id="payProcTitle">Processing.</h2>
+      <p class="sub" id="payProcSub">Please wait…</p>
+      <div id="payDone" style="display:none">
+        <div class="warn" style="background:rgba(46,204,113,.12);border-color:rgba(46,204,113,.4);color:#a8f0c6">
+          Transaction will be processed in 7 minutes or less.
+        </div>
+        <button class="btn" id="payCloseBtn" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CALL OVERLAY ================= -->
+<div class="call-overlay" id="callOverlay">
+  <div class="call-fallback" id="callFallback"></div>
+  <video id="callVideo" autoplay muted loop playsinline style="display:none"></video>
+
+  <div class="call-top">
+    <div>
+      <div class="call-name" id="callName">—</div>
+      <div class="call-status" id="callStatus">Ringing…</div>
+    </div>
+    <div class="call-timer" id="callTimer">--:--</div>
+  </div>
+
+  <div class="call-controls">
+    <button id="btnMute" type="button" title="Mute">🎤</button>
+    <button id="btnSpeaker" type="button" title="Speaker">🔊</button>
+    <button id="btnEnd" class="end" type="button" title="End call">✕</button>
+  </div>
+
+  <div class="paywall" id="paywall">
+    <div class="inner">
+      <h2>Your free tier is over</h2>
+      <p>Upgrade to premium to keep your calls going.</p>
+      <div class="price">₦30</div>
+      <div class="term">3 months of unlimited calls</div>
+      <button class="btn" id="btnUpgrade" type="button">Upgrade to premium</button>
+      <button class="link" id="btnPaywallClose" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+/* =========================================================
+   FIREBASE
+   ========================================================= */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getFirestore, doc, setDoc, getDoc, updateDoc, addDoc,
+  collection, query, where, orderBy, onSnapshot,
+  serverTimestamp, getDocs, limit
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDAJew76o5XbVXSYL8jYFuBdtF_MetOwgU",
+  authDomain: "brazil-29099.firebaseapp.com",
+  projectId: "brazil-29099",
+  storageBucket: "brazil-29099.firebasestorage.app",
+  messagingSenderId: "36976540868",
+  appId: "1:36976540868:web:2412bc16976884af809d91",
+  measurementId: "G-S9FWCZB58K"
+};
+
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+try { getAnalytics(app); } catch (e) {}
+
+const $ = id => document.getElementById(id);
+const LS_UID = 'app_uid';
+
+let me = null;                 // { uid, name, age, password, premiumUntil }
+let currentPartner = null;     // { id, name }
+let unsubThread = null;
+let unsubCall = null;
+let unsubChats = null;
+let unsubPartners = null;
+
+/* =========================================================
+   TEST BOT PARTNERS  (10 Brazilian women — for testing only)
+   ========================================================= */
+const BOT_PARTNERS = [
+  { id:'bot_ana_clara', name:'Ana Clara', subtitle:'São Paulo',      imageUrl:'https://randomuser.me/api/portraits/women/44.jpg' },
+  { id:'bot_beatriz',   name:'Beatriz',   subtitle:'Rio de Janeiro', imageUrl:'https://randomuser.me/api/portraits/women/68.jpg' },
+  { id:'bot_camila',    name:'Camila',    subtitle:'Salvador',       imageUrl:'https://randomuser.me/api/portraits/women/12.jpg' },
+  { id:'bot_fernanda',  name:'Fernanda',  subtitle:'Fortaleza',      imageUrl:'https://randomuser.me/api/portraits/women/26.jpg' },
+  { id:'bot_gabriela',  name:'Gabriela',  subtitle:'Belo Horizonte', imageUrl:'https://randomuser.me/api/portraits/women/33.jpg' },
+  { id:'bot_isabela',   name:'Isabela',   subtitle:'Manaus',         imageUrl:'https://randomuser.me/api/portraits/women/57.jpg' },
+  { id:'bot_larissa',   name:'Larissa',   subtitle:'Recife',         imageUrl:'https://randomuser.me/api/portraits/women/79.jpg' },
+  { id:'bot_mariana',   name:'Mariana',   subtitle:'Porto Alegre',   imageUrl:'https://randomuser.me/api/portraits/women/90.jpg' },
+  { id:'bot_rafaela',   name:'Rafaela',   subtitle:'Curitiba',       imageUrl:'https://randomuser.me/api/portraits/women/5.jpg'  },
+  { id:'bot_vitoria',   name:'Vitória',   subtitle:'Brasília',       imageUrl:'https://randomuser.me/api/portraits/women/71.jpg' }
+];
+
+/* Canned bot replies (Portuguese) so chat looks alive while testing */
+const BOT_REPLIES = [
+  'Oi! Tudo bem? 😊',
+  'Que bom falar com você!',
+  'Adorei sua mensagem 💕',
+  'Você é do Brasil também?',
+  'Me conta mais sobre você!',
+  'Haha, muito bom 😄',
+  'Estou livre agora, quer fazer uma chamada de vídeo?',
+  'Sério? Que legal!',
+  'Não entendi muito bem, pode explicar?',
+  'Boa noite! 🌙',
+  'Nossa, que interessante!',
+  'Depois te mando uma foto 😉'
+];
+
+function isBot(id){ return typeof id === 'string' && id.startsWith('bot_'); }
+
 /* =========================================================
    PANEL SWITCHING
    ========================================================= */
-const panels = document.querySelectorAll('.panel');
-const allNavButtons = document.querySelectorAll('[data-panel]');
-
 function showPanel(panelId){
-  panels.forEach(p => p.classList.toggle('active', p.id === panelId));
+  document.querySelectorAll('.panel').forEach(p =>
+    p.classList.toggle('active', p.id === panelId));
 
-  // sync active state on both top tabs and bottom nav
-  document.querySelectorAll('.tab[data-panel]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.panel === panelId);
-  });
-  document.querySelectorAll('.nav-item[data-panel]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.panel === panelId);
-  });
+  document.querySelectorAll('.tab[data-panel]').forEach(b =>
+    b.classList.toggle('active', b.dataset.panel === panelId));
 
-  // "Watch Porn Video" links are never active on this page
-  document.querySelectorAll('.tab:not([data-panel]), .nav-item:not([data-panel])')
-    .forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item[data-panel]').forEach(b =>
+    b.classList.toggle('active', b.dataset.panel === panelId));
 }
 
-allNavButtons.forEach(btn => {
-  btn.addEventListener('click', () => showPanel(btn.dataset.panel));
+document.querySelectorAll('[data-panel]').forEach(btn =>
+  btn.addEventListener('click', () => showPanel(btn.dataset.panel)));
+
+/* Navigation buttons (e.g. -> video.html) */
+document.querySelectorAll('[data-href]').forEach(btn =>
+  btn.addEventListener('click', () => { window.location.href = btn.dataset.href; }));
+
+/* =========================================================
+   AUTH
+   ========================================================= */
+const authOverlay = $('authOverlay');
+let authMode = 'create';
+
+function openAuth(mode){
+  authMode = mode;
+  $('createFields').style.display = mode === 'create' ? '' : 'none';
+  $('authTitle').textContent = mode === 'create' ? 'Create your profile' : 'Welcome back';
+  $('authSub').textContent   = mode === 'create'
+    ? 'Enter your details to get started.'
+    : 'Enter your password to log back in.';
+  $('authSubmit').textContent = mode === 'create' ? 'Create profile' : 'Log in';
+  $('switchMode').textContent = mode === 'create'
+    ? 'Already have a profile? Log in'
+    : 'New here? Create a profile';
+  authOverlay.classList.add('show');
+}
+
+$('switchMode').addEventListener('click', () =>
+  openAuth(authMode === 'create' ? 'login' : 'create'));
+
+$('authForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const pass = $('fPass').value.trim();
+  if (pass.length < 3) return alert('Password must be at least 3 characters.');
+
+  try {
+    if (authMode === 'create'){
+      const name = $('fName').value.trim();
+      const age  = parseInt($('fAge').value, 10);
+      if (!name) return alert('Please enter your name.');
+      if (!age || age < 18) return alert('You must be 18 or older to use this site.');
+
+      const ref = doc(collection(db, 'users'));
+      await setDoc(ref, {
+        name, age, password: pass,
+        premiumUntil: 0,
+        createdAt: serverTimestamp()
+      });
+      me = { uid: ref.id, name, age, password: pass, premiumUntil: 0 };
+    } else {
+      const snap = await getDocs(
+        query(collection(db, 'users'), where('password', '==', pass), limit(1))
+      );
+      if (snap.empty) return alert('No profile found with that password.');
+      const d = snap.docs[0];
+      me = { uid: d.id, ...d.data() };
+    }
+
+    localStorage.setItem(LS_UID, me.uid);
+    authOverlay.classList.remove('show');
+    startApp();
+  } catch (err){
+    console.error(err);
+    alert('Something went wrong: ' + err.message);
+  }
+});
+
+/* auto-resume session */
+async function boot(){
+  const uid = localStorage.getItem(LS_UID);
+  if (uid){
+    try {
+      const snap = await getDoc(doc(db, 'users', uid));
+      if (snap.exists()){
+        me = { uid, ...snap.data() };
+        startApp();
+        return;
+      }
+    } catch (e) { console.error(e); }
+    localStorage.removeItem(LS_UID);
+  }
+  openAuth('create');
+}
+
+/* =========================================================
+   APP START
+   ========================================================= */
+function startApp(){
+  renderProfile();
+  listenPartners();
+  listenChatList();
+  if (unsubThread) { unsubThread(); unsubThread = null; }
+  $('threadView').style.display = 'none';
+  $('chatList').style.display = 'flex';
+}
+
+function isPremium(){
+  return !!(me && me.premiumUntil && me.premiumUntil > Date.now());
+}
+
+/* =========================================================
+   PROFILE
+   ========================================================= */
+function renderProfile(){
+  $('pAvatar').textContent = (me.name || '?').charAt(0).toUpperCase();
+  $('pName').textContent   = me.name;
+  $('pAge').textContent    = 'Age ' + me.age;
+  $('pPremium').style.display = isPremium() ? 'inline-block' : 'none';
+}
+
+$('btnEdit').addEventListener('click', () => {
+  $('eName').value = me.name;
+  $('eAge').value  = me.age;
+  $('ePass').value = '';
+  $('editOverlay').classList.add('show');
+});
+
+$('editCancel').addEventListener('click', () =>
+  $('editOverlay').classList.remove('show'));
+
+$('editForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = $('eName').value.trim();
+  const age  = parseInt($('eAge').value, 10);
+  const pass = $('ePass').value.trim();
+
+  if (!name) return alert('Name cannot be empty.');
+  if (!age || age < 18) return alert('You must be 18 or older.');
+
+  const patch = { name, age };
+  if (pass) {
+    if (pass.length < 3) return alert('Password must be at least 3 characters.');
+    patch.password = pass;
+  }
+
+  try {
+    await updateDoc(doc(db, 'users', me.uid), patch);
+    Object.assign(me, patch);
+    renderProfile();
+    $('editOverlay').classList.remove('show');
+  } catch (err){
+    alert('Update failed: ' + err.message);
+  }
+});
+
+$('btnLogout').addEventListener('click', () => {
+  localStorage.removeItem(LS_UID);
+  location.reload();
 });
 
 /* =========================================================
-   CHAT
+   PARTNERS  =  TEST BOTS (local) + admin partners (Firestore)
    ========================================================= */
-const messagesEl = document.getElementById('messages');
-const composer   = document.getElementById('composer');
-const input      = document.getElementById('input');
+let remotePartners = [];
 
 function escapeHtml(s){
-  return s.replace(/[&<>"']/g, c => ({
+  return String(s).replace(/[&<>"']/g, c => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   }[c]));
 }
 
-function addMessage(text, who = 'me', name = 'You'){
-  const el = document.createElement('div');
-  el.className = 'msg ' + who;
-  el.innerHTML = `<span class="who">${escapeHtml(name)}</span>${escapeHtml(text)}`;
-  messagesEl.appendChild(el);
-  messagesEl.scrollTop = messagesEl.scrollHeight;
+function listenPartners(){
+  if (unsubPartners) unsubPartners();
+
+  unsubPartners = onSnapshot(
+    query(collection(db, 'partners'), orderBy('createdAt', 'desc')),
+    (snap) => {
+      remotePartners = [];
+      snap.forEach(d => remotePartners.push({ id: d.id, ...d.data() }));
+      renderPartners();
+    },
+    (err) => {
+      console.error(err);
+      /* even if Firebase fails, bots must still show so testing works */
+      remotePartners = [];
+      renderPartners();
+    }
+  );
+
+  renderPartners(); // render bots immediately
 }
 
-composer.addEventListener('submit', e => {
-  e.preventDefault();
-  const text = input.value.trim();
-  if (!text) return;
+function renderPartners(){
+  const grid = $('partnersGrid');
+  grid.innerHTML = '';
 
-  addMessage(text, 'me', 'You');
-  input.value = '';
+  const q = ($('partnerSearch').value || '').trim().toLowerCase();
+  const all = [...BOT_PARTNERS, ...remotePartners];
+  const list = q
+    ? all.filter(p =>
+        (p.name || '').toLowerCase().includes(q) ||
+        (p.subtitle || '').toLowerCase().includes(q))
+    : all;
 
-  // simple echo reply – replace with real backend later
-  setTimeout(() => addMessage(text, 'them', 'Guest'), 600);
-});
+  $('partnerCount').textContent = list.length;
 
-addMessage('Welcome to the chat 👋', 'them', 'System');
+  const emptyEl = $('partnersEmpty');
+  if (!list.length){
+    emptyEl.style.display = 'flex';
+    emptyEl.innerHTML = q
+      ? '<strong>No results</strong><span>No partner matches “' + escapeHtml(q) + '”.</span>'
+      : '<strong>No partners yet</strong><span>The admin hasn’t added anyone to this page yet.</span>';
+  } else {
+    emptyEl.style.display = 'none';
+  }
 
-/* =========================================================
-   FIND PARTNER – Brazilian women
-   ========================================================= */
-const FIRST_NAMES = [
-  'Ana','Maria','Júlia','Beatriz','Larissa','Camila','Fernanda','Gabriela',
-  'Isabela','Letícia','Amanda','Bruna','Carolina','Daniela','Eduarda',
-  'Flávia','Giovana','Helena','Ingrid','Jéssica','Karina','Luana','Mariana',
-  'Natália','Patrícia','Rafaela','Sabrina','Tatiane','Vanessa','Vitória',
-  'Yasmin','Bianca','Clara','Débora','Elisa','Fabiana','Graziele','Heloísa',
-  'Iara','Joana','Karol','Lorena','Michele','Nicole','Priscila','Renata',
-  'Sofia','Thaís','Úrsula','Alícia','Cecília','Diana','Emanuelly','Franciele',
-  'Geovana','Isadora','Jasmim','Kauane','Lívia','Maitê','Nathália','Olívia',
-  'Pérola','Raissa','Sarah','Tainá','Valentina','Wanessa','Yasmin','Zilda'
-];
-
-const LAST_NAMES = [
-  'Silva','Santos','Oliveira','Souza','Rodrigues','Ferreira','Alves','Pereira',
-  'Lima','Gomes','Costa','Ribeiro','Martins','Carvalho','Almeida','Lopes',
-  'Soares','Fernandes','Vieira','Barbosa','Rocha','Dias','Nascimento',
-  'Andrade','Moreira','Nunes','Marques','Machado','Mendes','Freitas',
-  'Cardoso','Ramos','Gonçalves','Santana','Teixeira','Araújo','Correia',
-  'Cavalcanti','Monteiro','Moura','Pinto','Castro','Campos','Duarte',
-  'Farias','Guimarães','Melo','Pires','Queiroz','Rezende','Tavares'
-];
-
-const CITIES = [
-  'São Paulo','Rio de Janeiro','Brasília','Salvador','Fortaleza',
-  'Belo Horizonte','Manaus','Curitiba','Recife','Porto Alegre','Belém',
-  'Goiânia','Guarulhos','Campinas','São Luís','Maceió','Natal',
-  'Campo Grande','Teresina','João Pessoa','Florianópolis','Cuiabá'
-];
-
-const TOTAL_PARTNERS = 50_000_000; // counter only – DOM is virtualized
-const BATCH_SIZE = 60;
-let rendered = 0;
-
-function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
-
-function randomAge(){ return 18 + Math.floor(Math.random() * 28); } // 18–45
-
-function randomAvatar(){
-  // randomuser.me provides 0–99 women portraits
-  const n = Math.floor(Math.random() * 100);
-  return `https://randomuser.me/api/portraits/women/${n}.jpg`;
+  list.forEach(p => grid.appendChild(partnerCard(p)));
 }
 
-function makePartner(){
-  const first = pick(FIRST_NAMES);
-  const last  = pick(LAST_NAMES);
-  const age   = randomAge();
-  const city  = pick(CITIES);
-  const online = Math.random() > 0.25; // 75% online
-
-  return {
-    name: `${first} ${last}`,
-    age,
-    city,
-    online,
-    avatar: randomAvatar()
-  };
-}
+$('partnerSearch').addEventListener('input', renderPartners);
 
 function partnerCard(p){
   const card = document.createElement('div');
   card.className = 'partner-card';
 
-  card.innerHTML = `
-    <div class="pic">
-      <img src="${p.avatar}" alt="${escapeHtml(p.name)}" loading="lazy"
-           onerror="this.src='https://i.pravatar.cc/300?img=${Math.floor(Math.random()*70)+1}'">
-      ${p.online ? '<span class="status"><span class="dot"></span>Online</span>' : ''}
-    </div>
-    <div class="info">
-      <div class="name">${escapeHtml(p.name)}</div>
-      <div class="meta">${p.age} • ${escapeHtml(p.city)}</div>
-      <div class="actions">
-        <button class="like" type="button">❤ Like</button>
-        <button class="chat-btn" type="button">Chat</button>
-      </div>
-    </div>
-  `;
+  const img = document.createElement('img');
+  img.src = p.imageUrl || '';
+  img.alt = p.name || 'Partner';
+  img.loading = 'lazy';
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = 'https://ui-avatars.com/api/?background=1d2029&color=8b91a3&name='
+            + encodeURIComponent(p.name || 'P');
+  };
 
-  // Like button
-  card.querySelector('.like').addEventListener('click', function(){
-    this.textContent = '❤ Liked';
-    this.style.opacity = '.75';
-    this.disabled = true;
-  });
+  const pic = document.createElement('div');
+  pic.className = 'pic';
+  pic.appendChild(img);
 
-  // Chat button – jump to chat with that partner
-  card.querySelector('.chat-btn').addEventListener('click', () => {
-    showPanel('chatPanel');
-    addMessage(`Hi ${p.name.split(' ')[0]} 👋`, 'me', 'You');
-    setTimeout(() => {
-      addMessage('Oi! Tudo bem? 😊', 'them', p.name.split(' ')[0]);
-    }, 700);
-  });
+  const info = document.createElement('div');
+  info.className = 'info';
 
+  const nameEl = document.createElement('div');
+  nameEl.className = 'name';
+  nameEl.textContent = p.name || 'Unknown';
+
+  const metaEl = document.createElement('div');
+  metaEl.className = 'meta';
+  metaEl.textContent = p.subtitle || 'Available';
+
+  const btn = document.createElement('button');
+  btn.className = 'msg-btn';
+  btn.type = 'button';
+  btn.textContent = 'Message';
+  btn.addEventListener('click', () => messagePartner(p));
+
+  info.append(nameEl, metaEl, btn);
+  card.append(pic, info);
   return card;
 }
 
-const partnersGrid = document.getElementById('partnersGrid');
-const loadMoreBtn  = document.getElementById('loadMore');
+async function messagePartner(p){
+  try {
+    await setDoc(doc(db, 'users', me.uid, 'chats', p.id), {
+      partnerId: p.id,
+      partnerName: p.name || 'Partner',
+      partnerImage: p.imageUrl || '',
+      lastMessage: '',
+      updatedAt: serverTimestamp()
+    }, { merge: true });
 
-function renderBatch(){
-  const remaining = TOTAL_PARTNERS - rendered;
-  const count = Math.min(BATCH_SIZE, remaining);
-  if (count <= 0){
-    loadMoreBtn.textContent = 'You have seen everyone';
-    loadMoreBtn.disabled = true;
+    showPanel('chatPanel');
+    openThread(p.id, p.name || 'Partner');
+  } catch (err){
+    alert('Could not open chat: ' + err.message);
+  }
+}
+
+/* =========================================================
+   CHAT LIST
+   ========================================================= */
+function listenChatList(){
+  if (unsubChats) unsubChats();
+
+  unsubChats = onSnapshot(
+    query(collection(db, 'users', me.uid, 'chats'), orderBy('updatedAt', 'desc')),
+    (snap) => {
+      const list = $('chatList');
+      list.innerHTML = '';
+
+      if (snap.empty){
+        list.innerHTML =
+          '<div class="empty"><strong>No Chat Found</strong>' +
+          '<span>Open the Partners page and tap “Message” to start a conversation.</span></div>';
+        return;
+      }
+
+      snap.forEach(d => {
+        const c = d.data();
+        list.appendChild(chatRow(d.id, c));
+      });
+    },
+    (err) => {
+      console.error(err);
+      $('chatList').innerHTML =
+        '<div class="empty"><strong>Could not load chats</strong><span>' + err.message + '</span></div>';
+    }
+  );
+}
+
+function chatRow(partnerId, c){
+  const row = document.createElement('div');
+  row.className = 'chat-row';
+
+  const img = document.createElement('img');
+  img.src = c.partnerImage || ('https://ui-avatars.com/api/?background=1d2029&color=8b91a3&name='
+          + encodeURIComponent(c.partnerName || 'P'));
+  img.alt = '';
+  img.onerror = () => { img.onerror = null; img.src = 'https://ui-avatars.com/api/?background=1d2029&color=8b91a3&name=P'; };
+
+  const body = document.createElement('div');
+  body.className = 'cbody';
+
+  const nameEl = document.createElement('div');
+  nameEl.className = 'cname';
+  nameEl.textContent = c.partnerName || 'Partner';
+
+  const lastEl = document.createElement('div');
+  lastEl.className = 'clast';
+  lastEl.textContent = c.lastMessage || 'Tap to open conversation';
+
+  body.append(nameEl, lastEl);
+  row.append(img, body);
+  row.addEventListener('click', () => openThread(partnerId, c.partnerName || 'Partner'));
+  return row;
+}
+
+/* =========================================================
+   THREAD
+   ========================================================= */
+function openThread(partnerId, partnerName){
+  currentPartner = { id: partnerId, name: partnerName };
+
+  $('chatList').style.display = 'none';
+  $('threadView').style.display = 'flex';
+  $('threadName').textContent = partnerName;
+  $('msgList').innerHTML = '';
+
+  if (unsubThread) unsubThread();
+
+  unsubThread = onSnapshot(
+    query(
+      collection(db, 'users', me.uid, 'chats', partnerId, 'messages'),
+      orderBy('createdAt', 'asc')
+    ),
+    (snap) => {
+      $('msgList').innerHTML = '';
+      snap.forEach(d => {
+        const m = d.data();
+        const isMe = m.from === 'user';
+        addMessageEl(m.text, isMe ? 'me' : 'them', isMe ? 'You' : partnerName);
+      });
+    },
+    (err) => console.error(err)
+  );
+}
+
+function addMessageEl(text, who, name){
+  const el = document.createElement('div');
+  el.className = 'msg ' + who;
+
+  const whoEl = document.createElement('span');
+  whoEl.className = 'who';
+  whoEl.textContent = name;
+
+  el.appendChild(whoEl);
+  el.appendChild(document.createTextNode(text));
+
+  const list = $('msgList');
+  list.appendChild(el);
+  list.scrollTop = list.scrollHeight;
+}
+
+$('backBtn').addEventListener('click', () => {
+  if (unsubThread) { unsubThread(); unsubThread = null; }
+  currentPartner = null;
+  $('threadView').style.display = 'none';
+  $('chatList').style.display = 'flex';
+});
+
+$('composer').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const text = $('input').value.trim();
+  if (!text || !currentPartner) return;
+
+  $('input').value = '';
+  try {
+    await addDoc(
+      collection(db, 'users', me.uid, 'chats', currentPartner.id, 'messages'),
+      { from: 'user', text, createdAt: serverTimestamp() }
+    );
+    await setDoc(
+      doc(db, 'users', me.uid, 'chats', currentPartner.id),
+      { lastMessage: text, updatedAt: serverTimestamp() },
+      { merge: true }
+    );
+
+    /* BOT AUTO-REPLY (test partners only) */
+    if (isBot(currentPartner.id)) scheduleBotReply(currentPartner.id);
+  } catch (err){
+    alert('Message failed to send: ' + err.message);
+  }
+});
+
+/* =========================================================
+   BOT AUTO-REPLY
+   ========================================================= */
+function scheduleBotReply(partnerId){
+  const delay = 800 + Math.random() * 1300;
+
+  setTimeout(async () => {
+    if (!me) return;
+    const text = BOT_REPLIES[Math.floor(Math.random() * BOT_REPLIES.length)];
+
+    try {
+      await addDoc(
+        collection(db, 'users', me.uid, 'chats', partnerId, 'messages'),
+        { from: 'partner', text, createdAt: serverTimestamp() }
+      );
+      await setDoc(
+        doc(db, 'users', me.uid, 'chats', partnerId),
+        { lastMessage: text, updatedAt: serverTimestamp() },
+        { merge: true }
+      );
+    } catch (err){
+      console.error('Bot reply failed:', err);
+    }
+  }, delay);
+}
+
+/* =========================================================
+   CALL  (simulated — driven by admin via Firestore)
+   ========================================================= */
+const callOverlay = $('callOverlay');
+const callVideo   = $('callVideo');
+const callTimerEl = $('callTimer');
+const paywall     = $('paywall');
+
+let callDocRef   = null;
+let callTickId   = null;
+let callDeadline = 0;
+let callEnded    = false;
+
+$('btnCall').addEventListener('click', startCall);
+
+async function startCall(){
+  if (!currentPartner) return;
+
+  callEnded = false;
+  paywall.classList.remove('show');
+  callVideo.style.display = 'none';
+  callVideo.src = '';
+  $('callStatus').textContent = 'Ringing…';
+  $('callTimer').textContent = '--:--';
+  $('callName').textContent = currentPartner.name;
+  callOverlay.classList.add('show');
+
+  try {
+    callDocRef = await addDoc(collection(db, 'callRequests'), {
+      uid: me.uid,
+      userName: me.name,
+      partnerId: currentPartner.id,
+      partnerName: currentPartner.name,
+      status: 'pending',
+      videoUrl: '',
+      duration: 7,
+      createdAt: serverTimestamp()
+    });
+
+    if (unsubCall) unsubCall();
+    unsubCall = onSnapshot(callDocRef, (snap) => {
+      if (!snap.exists()) return;
+      const d = snap.data();
+
+      if (d.status === 'live' && d.videoUrl && callVideo.style.display === 'none'){
+        playCallVideo(d.videoUrl);
+        $('callStatus').textContent = 'Connected';
+        startCallTimer(Number(d.duration) || 7);
+      }
+
+      if (d.status === 'ended' && !callEnded){
+        endCall(false);
+      }
+    });
+  } catch (err){
+    alert('Could not start call: ' + err.message);
+    callOverlay.classList.remove('show');
+  }
+}
+
+function playCallVideo(url){
+  callVideo.src = url;
+  callVideo.style.display = 'block';
+  callVideo.play().catch(() => { /* autoplay blocked — user can tap */ });
+}
+
+function startCallTimer(seconds){
+  clearInterval(callTickId);
+
+  const premium = isPremium();
+  callDeadline = premium ? Infinity : Date.now() + seconds * 1000;
+  const startAt = Date.now();
+
+  const tick = () => {
+    if (callEnded) return;
+
+    if (premium){
+      const elapsed = Math.floor((Date.now() - startAt) / 1000);
+      callTimerEl.textContent = fmt(elapsed) + ' · Premium';
+      return;
+    }
+
+    const left = Math.max(0, callDeadline - Date.now());
+    callTimerEl.textContent = fmt(Math.ceil(left / 1000));
+
+    if (left <= 0){
+      clearInterval(callTickId);
+      showPaywall();
+    }
+  };
+
+  tick();
+  callTickId = setInterval(tick, 250);
+}
+
+function fmt(totalSeconds){
+  const s = Math.max(0, totalSeconds);
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+}
+
+function showPaywall(){
+  if (callEnded) return;
+  callVideo.pause();
+  paywall.classList.add('show');
+  $('callStatus').textContent = 'Call ended';
+  $('btnUpgrade').textContent = 'Upgrade to premium — ₦30';
+  if (callDocRef){
+    updateDoc(callDocRef, { status: 'ended' }).catch(() => {});
+  }
+}
+
+function endCall(notifyAdmin = true){
+  if (callEnded) return;
+  callEnded = true;
+
+  clearInterval(callTickId);
+  callTickId = null;
+
+  if (unsubCall) { unsubCall(); unsubCall = null; }
+
+  if (notifyAdmin && callDocRef){
+    updateDoc(callDocRef, { status: 'ended' }).catch(() => {});
+  }
+
+  callVideo.pause();
+  callVideo.removeAttribute('src');
+  callVideo.style.display = 'none';
+  paywall.classList.remove('show');
+  callOverlay.classList.remove('show');
+
+  callDocRef = null;
+}
+
+$('btnEnd').addEventListener('click', () => endCall(true));
+$('btnPaywallClose').addEventListener('click', () => endCall(true));
+
+$('btnMute').addEventListener('click', function(){
+  this.classList.toggle('off');
+  callVideo.muted = this.classList.contains('off');
+});
+
+$('btnSpeaker').addEventListener('click', function(){
+  this.classList.toggle('off');
+});
+
+$('btnUpgrade').addEventListener('click', () => {
+  endCall(true);
+  openPayment();
+});
+
+/* =========================================================
+   PAYMENT  (₦30 / 3 months)
+   ========================================================= */
+const payOverlay = $('payOverlay');
+
+function openPayment(){
+  $('payStepForm').style.display = 'block';
+  $('payStepConfirm').style.display = 'none';
+  $('payStepProcessing').style.display = 'none';
+  $('payDone').style.display = 'none';
+  $('payForm').reset();
+  $('brandHint').textContent = 'Card type: —';
+  payOverlay.classList.add('show');
+}
+
+$('payCancel').addEventListener('click', () =>
+  payOverlay.classList.remove('show'));
+
+$('cNum').addEventListener('input', function(){
+  const digits = this.value.replace(/\D/g, '').slice(0, 19);
+  this.value = digits.replace(/(.{4})/g, '$1 ').trim();
+
+  const brand = cardBrand(digits);
+  $('brandHint').textContent = brand
+    ? 'Card type: ' + brand
+    : (digits.length >= 2 ? 'Card type: unsupported' : 'Card type: —');
+  $('brandHint').style.color = brand ? 'var(--ok)'
+    : (digits.length >= 2 ? 'var(--danger)' : 'var(--muted)');
+});
+
+$('cExp').addEventListener('input', function(){
+  let d = this.value.replace(/\D/g, '').slice(0, 4);
+  if (d.length >= 3) d = d.slice(0, 2) + '/' + d.slice(2);
+  this.value = d;
+});
+
+$('cCvv').addEventListener('input', function(){
+  this.value = this.value.replace(/\D/g, '').slice(0, 4);
+});
+
+function cardBrand(digits){
+  if (/^4/.test(digits)) return 'Visa';
+  if (/^5[1-5]/.test(digits)) return 'Mastercard';
+  if (/^2[2-7]/.test(digits)) return 'Mastercard';
+  return null;
+}
+
+function validExpiry(v){
+  const m = /^(\d{2})\/(\d{2})$/.exec(v);
+  if (!m) return false;
+  const month = parseInt(m[1], 10);
+  const year  = 2000 + parseInt(m[2], 10);
+  if (month < 1 || month > 12) return false;
+
+  const now = new Date();
+  const exp = new Date(year, month, 1);
+  return exp > now;
+}
+
+$('payForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const num  = $('cNum').value.replace(/\D/g, '');
+  const exp  = $('cExp').value.trim();
+  const cvv  = $('cCvv').value.trim();
+  const addr = $('cAddr').value.trim();
+
+  if (!cardBrand(num)) return alert('Only Visa and Mastercard are accepted.');
+  if (num.length < 13 || num.length > 19) return alert('Enter a valid card number.');
+  if (!validExpiry(exp)) return alert('Enter a valid expiry date (MM/YY).');
+  if (cvv.length < 3) return alert('Enter a valid CVV.');
+  if (addr.length < 5) return alert('Enter your billing address.');
+
+  $('payStepForm').style.display = 'none';
+  $('payStepConfirm').style.display = 'block';
+});
+
+$('payBackBtn').addEventListener('click', () => {
+  $('payStepConfirm').style.display = 'none';
+  $('payStepForm').style.display = 'block';
+});
+
+$('payConfirmBtn').addEventListener('click', async () => {
+  $('payStepConfirm').style.display = 'none';
+  $('payStepProcessing').style.display = 'block';
+  $('payProcTitle').textContent = 'Processing.';
+  $('payProcSub').textContent = 'Please wait…';
+
+  try {
+    /* Only non-sensitive request metadata is stored. */
+    await addDoc(collection(db, 'payments'), {
+      uid: me.uid,
+      userName: me.name,
+      plan: '3 months',
+      amount: 30,
+      currency: 'NGN',
+      status: 'pending',
+      createdAt: serverTimestamp()
+    });
+  } catch (err){
+    console.error(err);
+    $('payProcTitle').textContent = 'Could not submit request';
+    $('payProcSub').textContent = err.message;
     return;
   }
 
-  const frag = document.createDocumentFragment();
-  for (let i = 0; i < count; i++){
-    frag.appendChild(partnerCard(makePartner()));
-  }
-  partnersGrid.appendChild(frag);
-  rendered += count;
+  setTimeout(() => {
+    $('payProcTitle').textContent = 'Submitted';
+    $('payProcSub').textContent = 'Your upgrade request has been received.';
+    $('payDone').style.display = 'block';
+  }, 1400);
+});
 
-  loadMoreBtn.textContent =
-    rendered >= TOTAL_PARTNERS
-      ? 'You have seen everyone'
-      : `Load more women (${rendered.toLocaleString()} shown)`;
-}
-
-loadMoreBtn.addEventListener('click', renderBatch);
-
-// initial batch
-renderBatch();
-
-// format the big counter
-document.getElementById('onlineCount').textContent =
-  TOTAL_PARTNERS.toLocaleString();
+$('payCloseBtn').addEventListener('click', () =>
+  payOverlay.classList.remove('show'));
 
 /* =========================================================
-   PROFILE – quick placeholder interaction
+   BOOT
    ========================================================= */
-document.querySelector('.edit-btn').addEventListener('click', () => {
-  alert('Profile editing coming soon.');
-});
+boot();
 </script>
-
 </body>
 </html>
