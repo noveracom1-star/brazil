@@ -1,653 +1,834 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Black &amp; White</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video</title>
 <style>
-  /* ============ RESET ============ */
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
+  :root{
+    --bg:#0e0f13;
+    --panel:#16181f;
+    --panel-2:#1d2029;
+    --line:#282c38;
+    --text:#e8eaf0;
+    --muted:#8b91a3;
+    --accent:#4f8cff;
+    --heart:#ff4d8d;
   }
 
-  html, body {
-    height: 100%;
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    display:flex;
+    flex-direction:column;
+    height:100vh;
+    height:100dvh;
+    overflow:hidden;
   }
 
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: #ffffff;
-    color: #000000;
-    min-height: 100vh;
-    overflow-x: hidden;
+  /* ---------- HEADER ---------- */
+  header{
+    flex:0 0 auto;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:12px 18px;
+    background:var(--panel);
+    border-bottom:1px solid var(--line);
+    z-index:10;
   }
 
-  /* ============ FLOATING TOP-LEFT BUTTONS ============ */
-  .topbar {
-    position: fixed;
-    top: 18px;
-    left: 18px;
-    z-index: 100;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+  .brand{
+    font-size:20px;
+    font-weight:700;
+    letter-spacing:.5px;
+  }
+  .brand span{color:var(--accent)}
+
+  /* Top tabs – desktop */
+  .tabs{
+    margin-left:auto;
+    display:flex;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px;
+    gap:4px;
   }
 
-  .nav-btn {
-    background: #ffffff;
-    color: #000000;
-    border: 2px solid #000000;
-    border-radius: 999px;
-    padding: 10px 20px;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-    box-shadow: 0 2px 0 #000000;
-    white-space: nowrap;
-    font-family: inherit;
+  .tab{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    text-decoration:none;
+    border:0;
+    background:transparent;
+    color:var(--muted);
+    font-size:14px;
+    font-weight:600;
+    padding:8px 18px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:.18s ease;
+    font-family:inherit;
+    white-space:nowrap;
   }
 
-  .nav-btn:hover {
-    background: #000000;
-    color: #ffffff;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 0 #000000;
+  .tab:hover{color:var(--text)}
+
+  .tab.active{
+    background:var(--accent);
+    color:#fff;
+    box-shadow:0 2px 10px rgba(79,140,255,.35);
   }
 
-  .nav-btn:active {
-    transform: translateY(0);
-    box-shadow: 0 1px 0 #000000;
+  .tab svg{width:16px;height:16px}
+
+  /* ---------- MAIN ---------- */
+  main{
+    flex:1;
+    min-height:0;
+    display:flex;
+    position:relative;
   }
 
-  .nav-btn.active {
-    background: #000000;
-    color: #ffffff;
+  .panel{
+    flex:1;
+    min-height:0;
+    display:none;
+    flex-direction:column;
+  }
+  .panel.active{display:flex}
+
+  /* ---------- CHAT ---------- */
+  .messages{
+    flex:1;
+    min-height:0;
+    overflow-y:auto;
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
   }
 
-  /* Profile icon button */
-  .icon-btn {
-    width: 46px;
-    height: 46px;
-    padding: 0;
-    display: grid;
-    place-items: center;
+  .msg{
+    max-width:70%;
+    padding:10px 14px;
+    border-radius:14px;
+    font-size:14px;
+    line-height:1.45;
+    word-wrap:break-word;
+    animation:pop .15s ease;
   }
 
-  .icon-btn svg {
-    display: block;
+  @keyframes pop{
+    from{opacity:0;transform:translateY(6px)}
+    to{opacity:1;transform:none}
   }
 
-  /* ============ LAYOUT ============ */
-  main {
-    padding: 100px 22px 60px;
-    max-width: 940px;
-    margin: 0 auto;
+  .msg.me{
+    align-self:flex-end;
+    background:var(--accent);
+    color:#fff;
+    border-bottom-right-radius:4px;
   }
 
-  .page {
-    display: none;
-    animation: fadeIn 0.35s ease;
+  .msg.them{
+    align-self:flex-start;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-bottom-left-radius:4px;
   }
 
-  .page.active {
-    display: block;
+  .msg .who{
+    display:block;
+    font-size:11px;
+    opacity:.7;
+    margin-bottom:3px;
   }
 
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: translateY(0); }
+  .composer{
+    flex:0 0 auto;
+    display:flex;
+    gap:10px;
+    padding:12px;
+    background:var(--panel);
+    border-top:1px solid var(--line);
   }
 
-  .page-title {
-    font-size: 26px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-    margin-bottom: 6px;
+  .composer input{
+    flex:1;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    color:var(--text);
+    border-radius:10px;
+    padding:12px 14px;
+    font-size:14px;
+    outline:none;
   }
 
-  .page-sub {
-    font-size: 14px;
-    color: #555555;
-    margin-bottom: 22px;
+  .composer input:focus{border-color:var(--accent)}
+
+  .composer button{
+    background:var(--accent);
+    border:0;
+    color:#fff;
+    font-weight:600;
+    padding:0 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:14px;
   }
 
-  /* ============ VIDEO PAGE ============ */
-  .video-frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #000000;
-    border: 2px solid #000000;
-    border-radius: 16px;
-    overflow: hidden;
-    display: grid;
-    place-items: center;
+  .composer button:active{transform:scale(.97)}
+
+  /* ---------- FIND PARTNER ---------- */
+  .partners-head{
+    flex:0 0 auto;
+    padding:16px 18px 10px;
+    border-bottom:1px solid var(--line);
+    background:var(--panel);
   }
 
-  .video-frame video,
-  .video-frame iframe {
-    width: 100%;
-    height: 100%;
-    display: block;
-    border: 0;
-    object-fit: contain;
-    background: #000000;
+  .partners-head h2{
+    margin:0 0 4px;
+    font-size:18px;
+    font-weight:700;
   }
 
-  .video-empty {
-    text-align: center;
-    color: #000000;
-    background: #ffffff;
-    padding: 26px 22px;
-    border: 2px dashed #000000;
-    border-radius: 14px;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.6;
+  .partners-head p{
+    margin:0;
+    font-size:13px;
+    color:var(--muted);
   }
 
-  .video-empty span {
-    display: block;
-    margin-top: 6px;
-    font-size: 13px;
-    font-weight: 400;
-    color: #555555;
+  .partners-head .count{
+    color:var(--heart);
+    font-weight:700;
   }
 
-  /* ============ CHAT PAGE ============ */
-  .chat-box {
-    border: 2px solid #000000;
-    border-radius: 16px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    height: 480px;
-    background: #ffffff;
+  .partners-scroll{
+    flex:1;
+    min-height:0;
+    overflow-y:auto;
+    padding:14px;
   }
 
-  .chat-messages {
-    flex: 1;
-    overflow-y: auto;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    scroll-behavior: smooth;
+  .partners-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:12px;
   }
 
-  .msg {
-    max-width: 75%;
-    padding: 10px 14px;
-    border-radius: 16px;
-    font-size: 14px;
-    line-height: 1.45;
-    word-wrap: break-word;
+  .partner-card{
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:.15s ease;
+    animation:pop .2s ease;
   }
 
-  .msg.them {
-    align-self: flex-start;
-    background: #ffffff;
-    color: #000000;
-    border: 2px solid #000000;
-    border-bottom-left-radius: 4px;
+  .partner-card:hover{
+    border-color:var(--accent);
+    transform:translateY(-2px);
   }
 
-  .msg.me {
-    align-self: flex-end;
-    background: #000000;
-    color: #ffffff;
-    border: 2px solid #000000;
-    border-bottom-right-radius: 4px;
+  .partner-card .pic{
+    position:relative;
+    width:100%;
+    aspect-ratio:1/1;
+    background:#000;
   }
 
-  .chat-form {
-    display: flex;
-    gap: 0;
-    border-top: 2px solid #000000;
+  .partner-card .pic img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
   }
 
-  .chat-form input {
-    flex: 1;
-    border: 0;
-    outline: 0;
-    padding: 16px 18px;
-    font-size: 14px;
-    font-family: inherit;
-    background: #ffffff;
-    color: #000000;
+  .partner-card .status{
+    position:absolute;
+    left:8px;
+    bottom:8px;
+    display:flex;
+    align-items:center;
+    gap:5px;
+    background:rgba(0,0,0,.65);
+    padding:3px 8px;
+    border-radius:999px;
+    font-size:10px;
+    font-weight:600;
+    backdrop-filter:blur(4px);
   }
 
-  .chat-form input::placeholder {
-    color: #999999;
+  .partner-card .dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#2ecc71;
+    box-shadow:0 0 6px #2ecc71;
   }
 
-  .chat-form button {
-    border: 0;
-    border-left: 2px solid #000000;
-    background: #000000;
-    color: #ffffff;
-    padding: 0 26px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: inherit;
-    transition: background 0.2s ease, color 0.2s ease;
+  .partner-card .info{
+    padding:10px 10px 12px;
+    display:flex;
+    flex-direction:column;
+    gap:3px;
   }
 
-  .chat-form button:hover {
-    background: #ffffff;
-    color: #000000;
+  .partner-card .name{
+    font-size:13px;
+    font-weight:700;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
   }
 
-  /* ============ FIND PARTNER PAGE ============ */
-  .partner-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 16px;
+  .partner-card .meta{
+    font-size:11px;
+    color:var(--muted);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
   }
 
-  .partner-card {
-    border: 2px solid #000000;
-    border-radius: 16px;
-    padding: 20px;
-    background: #ffffff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  .partner-card .actions{
+    display:flex;
+    gap:6px;
+    margin-top:8px;
   }
 
-  .partner-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 6px 0 #000000;
+  .partner-card .actions button{
+    flex:1;
+    border:0;
+    border-radius:8px;
+    padding:7px 0;
+    font-size:11px;
+    font-weight:600;
+    cursor:pointer;
+    font-family:inherit;
+    transition:.15s ease;
   }
 
-  .avatar {
-    width: 62px;
-    height: 62px;
-    border-radius: 50%;
-    background: #000000;
-    color: #ffffff;
-    display: grid;
-    place-items: center;
-    font-size: 22px;
-    font-weight: 800;
-    margin-bottom: 12px;
+  .partner-card .like{
+    background:var(--heart);
+    color:#fff;
   }
 
-  .partner-name {
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 4px;
+  .partner-card .chat-btn{
+    background:var(--accent);
+    color:#fff;
   }
 
-  .partner-status {
-    font-size: 12px;
-    color: #555555;
-    margin-bottom: 16px;
+  .partner-card .actions button:active{transform:scale(.96)}
+
+  .load-more{
+    display:block;
+    margin:18px auto 6px;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    color:var(--text);
+    font-weight:600;
+    font-size:13px;
+    padding:10px 26px;
+    border-radius:999px;
+    cursor:pointer;
+    font-family:inherit;
   }
 
-  .connect-btn {
-    width: 100%;
-    padding: 10px 16px;
-    border: 2px solid #000000;
-    border-radius: 999px;
-    background: #ffffff;
-    color: #000000;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: inherit;
-    transition: background 0.2s ease, color 0.2s ease;
+  .load-more:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ---------- PROFILE ---------- */
+  .profile-wrap{
+    flex:1;
+    min-height:0;
+    overflow-y:auto;
+    padding:24px 18px;
   }
 
-  .connect-btn:hover {
-    background: #000000;
-    color: #ffffff;
+  .profile-card{
+    max-width:420px;
+    margin:0 auto 22px;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:26px 20px;
+    text-align:center;
   }
 
-  /* ============ PROFILE PAGE ============ */
-  .profile-card {
-    border: 2px solid #000000;
-    border-radius: 16px;
-    padding: 32px 24px;
-    text-align: center;
-    background: #ffffff;
+  .profile-avatar{
+    width:96px;
+    height:96px;
+    border-radius:50%;
+    margin:0 auto 14px;
+    background:linear-gradient(135deg,var(--accent),var(--heart));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:38px;
+    font-weight:700;
+    color:#fff;
+    border:3px solid var(--panel);
+    box-shadow:0 0 0 2px var(--line);
   }
 
-  .profile-avatar {
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
-    background: #000000;
-    color: #ffffff;
-    display: grid;
-    place-items: center;
-    font-size: 34px;
-    font-weight: 800;
-    margin: 0 auto 16px;
+  .profile-card h3{
+    margin:0 0 4px;
+    font-size:19px;
   }
 
-  .profile-name {
-    font-size: 22px;
-    font-weight: 800;
-    margin-bottom: 4px;
+  .profile-card .tag{
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:16px;
   }
 
-  .profile-role {
-    font-size: 13px;
-    color: #555555;
-    margin-bottom: 24px;
+  .profile-stats{
+    display:flex;
+    justify-content:center;
+    gap:24px;
+    margin-bottom:18px;
   }
 
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    border-top: 2px solid #000000;
-    padding-top: 24px;
+  .profile-stats div{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
   }
 
-  .stat-value {
-    font-size: 22px;
-    font-weight: 800;
+  .profile-stats .num{
+    font-size:17px;
+    font-weight:700;
   }
 
-  .stat-label {
-    font-size: 12px;
-    color: #555555;
-    margin-top: 2px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+  .profile-stats .lbl{
+    font-size:11px;
+    color:var(--muted);
   }
 
-  /* ============ SCROLLBAR (monochrome) ============ */
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { background: #ffffff; }
-  ::-webkit-scrollbar-thumb { background: #000000; border-radius: 8px; }
+  .profile-card .edit-btn{
+    width:100%;
+    background:var(--accent);
+    border:0;
+    color:#fff;
+    font-weight:600;
+    padding:11px;
+    border-radius:10px;
+    cursor:pointer;
+    font-family:inherit;
+    font-size:14px;
+  }
 
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 600px) {
-    .topbar { top: 12px; left: 12px; gap: 8px; right: 12px; }
-    .nav-btn { padding: 8px 14px; font-size: 12.5px; }
-    .icon-btn { width: 40px; height: 40px; }
-    main { padding: 92px 14px 40px; }
-    .page-title { font-size: 22px; }
-    .chat-box { height: 420px; }
+  .settings-list{
+    max-width:420px;
+    margin:0 auto;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+  }
+
+  .settings-list button{
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:transparent;
+    border:0;
+    border-bottom:1px solid var(--line);
+    color:var(--text);
+    font-size:14px;
+    padding:15px 16px;
+    cursor:pointer;
+    text-align:left;
+    font-family:inherit;
+  }
+
+  .settings-list button:last-child{border-bottom:0}
+  .settings-list button:hover{background:var(--panel)}
+  .settings-list svg{width:18px;height:18px;color:var(--muted);flex:0 0 auto}
+
+  /* ---------- BOTTOM NAV (mobile) ---------- */
+  .bottom-nav{
+    display:none;
+    flex:0 0 auto;
+    background:var(--panel);
+    border-top:1px solid var(--line);
+    padding:6px 4px;
+    gap:2px;
+    z-index:20;
+  }
+
+  .bottom-nav .nav-item{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    border:0;
+    background:transparent;
+    color:var(--muted);
+    text-decoration:none;
+    font-family:inherit;
+    font-size:10px;
+    font-weight:600;
+    padding:8px 2px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.15s ease;
+    white-space:nowrap;
+  }
+
+  .bottom-nav .nav-item svg{width:20px;height:20px}
+
+  .bottom-nav .nav-item.active{
+    color:var(--accent);
+    background:rgba(79,140,255,.10);
+  }
+
+  .bottom-nav .nav-item .badge{
+    font-size:9px;
+    background:var(--heart);
+    color:#fff;
+    padding:1px 5px;
+    border-radius:999px;
+    line-height:1.4;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:720px){
+    header .tabs{display:none}
+    .bottom-nav{display:flex}
+    .partners-grid{grid-template-columns:repeat(2,1fr)}
+    .msg{max-width:85%}
+    .brand{font-size:18px}
+  }
+
+  @media(min-width:721px){
+    .bottom-nav{display:none}
   }
 </style>
 </head>
 <body>
 
-  <!-- ============ FLOATING BUTTONS (TOP LEFT) ============ -->
-  <div class="topbar">
-    <button class="nav-btn active" data-page="video">Video</button>
-    <button class="nav-btn" data-page="chat">Chat</button>
-    <button class="nav-btn" data-page="partner">Find Partner</button>
+<header>
+  <div class="brand">Video<span>.</span></div>
 
-    <button class="nav-btn icon-btn" data-page="profile" aria-label="Profile" title="Profile">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
-           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-        <circle cx="12" cy="7" r="4"></circle>
-      </svg>
+  <div class="tabs" id="topTabs">
+    <button class="tab active" data-panel="chatPanel" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Chat
+    </button>
+    <button class="tab" data-panel="partnersPanel" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Find Partner
+    </button>
+    <a class="tab" href="video.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      Watch Porn Video
+    </a>
+    <button class="tab" data-panel="profilePanel" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+      Profile
     </button>
   </div>
+</header>
 
-  <!-- ============ PAGES ============ -->
-  <main>
+<main>
+  <!-- ================= CHAT ================= -->
+  <section id="chatPanel" class="panel active">
+    <div class="messages" id="messages"></div>
 
-    <!-- ---------- VIDEO PAGE (FIRST / DEFAULT) ---------- -->
-    <section class="page active" id="page-video">
-      <h1 class="page-title">Video</h1>
-      <p class="page-sub">Your video plays right here.</p>
+    <form class="composer" id="composer">
+      <input id="input" type="text" placeholder="Write a message…" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+  </section>
 
-      <div class="video-frame" id="videoFrame"></div>
-    </section>
+  <!-- ================= FIND PARTNER ================= -->
+  <section id="partnersPanel" class="panel">
+    <div class="partners-head">
+      <h2>Find Partner</h2>
+      <p><span class="count" id="onlineCount">50,000,000</span> Brazilian women online near you</p>
+    </div>
 
-    <!-- ---------- CHAT PAGE ---------- -->
-    <section class="page" id="page-chat">
-      <h1 class="page-title">Chat</h1>
-      <p class="page-sub">Send a message to start the conversation.</p>
+    <div class="partners-scroll" id="partnersScroll">
+      <div class="partners-grid" id="partnersGrid"></div>
+      <button class="load-more" id="loadMore" type="button">Load more women</button>
+    </div>
+  </section>
 
-      <div class="chat-box">
-        <div class="chat-messages" id="chatMessages"></div>
-        <form class="chat-form" id="chatForm" autocomplete="off">
-          <input type="text" id="chatInput" placeholder="Type a message..." />
-          <button type="submit">Send</button>
-        </form>
-      </div>
-    </section>
-
-    <!-- ---------- FIND PARTNER PAGE ---------- -->
-    <section class="page" id="page-partner">
-      <h1 class="page-title">Find Partner</h1>
-      <p class="page-sub">Connect with people online right now.</p>
-
-      <div class="partner-grid" id="partnerGrid"></div>
-    </section>
-
-    <!-- ---------- PROFILE PAGE ---------- -->
-    <section class="page" id="page-profile">
-      <h1 class="page-title">Profile</h1>
-      <p class="page-sub">Your account details.</p>
-
+  <!-- ================= PROFILE ================= -->
+  <section id="profilePanel" class="panel">
+    <div class="profile-wrap">
       <div class="profile-card">
-        <div class="profile-avatar">JD</div>
-        <div class="profile-name">John Doe</div>
-        <div class="profile-role">Member since 2024</div>
+        <div class="profile-avatar">Y</div>
+        <h3>You</h3>
+        <div class="tag">Guest account</div>
 
-        <div class="stats">
-          <div>
-            <div class="stat-value">12</div>
-            <div class="stat-label">Videos</div>
-          </div>
-          <div>
-            <div class="stat-value">34</div>
-            <div class="stat-label">Chats</div>
-          </div>
-          <div>
-            <div class="stat-value">5</div>
-            <div class="stat-label">Partners</div>
-          </div>
+        <div class="profile-stats">
+          <div><span class="num">12</span><span class="lbl">Likes</span></div>
+          <div><span class="num">3</span><span class="lbl">Chats</span></div>
+          <div><span class="num">1</span><span class="lbl">Partners</span></div>
         </div>
-      </div>
-    </section>
 
-  </main>
+        <button class="edit-btn" type="button">Edit profile</button>
+      </div>
+
+      <div class="settings-list">
+        <button type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </button>
+        <button type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Notifications
+        </button>
+        <button type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Privacy
+        </button>
+        <button type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Log out
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= BOTTOM NAV (mobile) ================= -->
+<nav class="bottom-nav" id="bottomNav">
+  <button class="nav-item active" data-panel="chatPanel" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Chat
+  </button>
+  <button class="nav-item" data-panel="partnersPanel" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Find Partner
+  </button>
+  <a class="nav-item" href="video.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    Watch Porn Video
+  </a>
+  <button class="nav-item" data-panel="profilePanel" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+    Profile
+  </button>
+</nav>
 
 <script>
-/* ==========================================================
-   ⬇⬇⬇  VIDEO / SITE LINK  ⬇⬇⬇
-   Default is englabet.com. Replace with any URL you want:
-     - Website      : "https://xnxx.com"
-     - YouTube      : "https://www.youtube.com/watch?v=XXXXXXX"
-     - Direct video : "https://example.com/video.mp4"
-   ========================================================== */
+/* =========================================================
+   PANEL SWITCHING
+   ========================================================= */
+const panels = document.querySelectorAll('.panel');
+const allNavButtons = document.querySelectorAll('[data-panel]');
 
-const VIDEO_URL = "https://xnxx.com";
+function showPanel(panelId){
+  panels.forEach(p => p.classList.toggle('active', p.id === panelId));
 
-/* ⬆⬆⬆  VIDEO / SITE LINK  ⬆⬆⬆
-   ========================================================== */
-
-
-/* ----------------------------------------------------------
-   1. PAGE NAVIGATION
-   ---------------------------------------------------------- */
-const navButtons = document.querySelectorAll('.nav-btn');
-const pages = document.querySelectorAll('.page');
-
-navButtons.forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    const target = btn.getAttribute('data-page');
-
-    navButtons.forEach(function (b) {
-      b.classList.toggle('active', b === btn);
-    });
-
-    pages.forEach(function (p) {
-      p.classList.toggle('active', p.id === 'page-' + target);
-    });
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  // sync active state on both top tabs and bottom nav
+  document.querySelectorAll('.tab[data-panel]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.panel === panelId);
   });
+  document.querySelectorAll('.nav-item[data-panel]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.panel === panelId);
+  });
+
+  // "Watch Porn Video" links are never active on this page
+  document.querySelectorAll('.tab:not([data-panel]), .nav-item:not([data-panel])')
+    .forEach(el => el.classList.remove('active'));
+}
+
+allNavButtons.forEach(btn => {
+  btn.addEventListener('click', () => showPanel(btn.dataset.panel));
 });
 
+/* =========================================================
+   CHAT
+   ========================================================= */
+const messagesEl = document.getElementById('messages');
+const composer   = document.getElementById('composer');
+const input      = document.getElementById('input');
 
-/* ----------------------------------------------------------
-   2. VIDEO / SITE LOADER
-   - Direct video files (.mp4/.webm/.ogg) -> <video>
-   - YouTube / Vimeo -> iframe embed
-   - Any other URL (like englabet.com) -> iframe
-   ---------------------------------------------------------- */
-function convertToEmbed(url) {
-  var match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/);
-  if (match) return 'https://www.youtube.com/embed/' + match[1];
-
-  var vimeo = url.match(/vimeo\.com\/(\d+)/);
-  if (vimeo) return 'https://player.vimeo.com/video/' + vimeo[1];
-
-  return url;
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
 }
 
-function isDirectVideoFile(url) {
-  return /\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(url);
+function addMessage(text, who = 'me', name = 'You'){
+  const el = document.createElement('div');
+  el.className = 'msg ' + who;
+  el.innerHTML = `<span class="who">${escapeHtml(name)}</span>${escapeHtml(text)}`;
+  messagesEl.appendChild(el);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
 }
 
-function loadVideo() {
-  var frame = document.getElementById('videoFrame');
-  var url = (VIDEO_URL || '').trim();
-
-  // No link -> placeholder
-  if (!url) {
-    frame.innerHTML =
-      '<div class="video-empty">' +
-        'No link added yet.' +
-        '<span>Paste a URL at: const VIDEO_URL = "";</span>' +
-      '</div>';
-    return;
-  }
-
-  frame.innerHTML = '';
-
-  // Direct video file -> <video>
-  if (isDirectVideoFile(url)) {
-    var video = document.createElement('video');
-    video.src = url;
-    video.controls = true;
-    video.playsInline = true;
-    video.preload = 'metadata';
-    frame.appendChild(video);
-    return;
-  }
-
-  // Everything else -> iframe
-  var iframe = document.createElement('iframe');
-  iframe.src = convertToEmbed(url);
-  iframe.setAttribute('allow',
-    'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen');
-  iframe.setAttribute('allowfullscreen', '');
-  iframe.setAttribute('frameborder', '0');
-  iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
-  frame.appendChild(iframe);
-}
-
-loadVideo();
-
-
-/* ----------------------------------------------------------
-   3. CHAT
-   ---------------------------------------------------------- */
-const chatMessages = document.getElementById('chatMessages');
-const chatForm = document.getElementById('chatForm');
-const chatInput = document.getElementById('chatInput');
-
-const autoReplies = [
-  'Hey! How are you?',
-  'That sounds interesting.',
-  'Tell me more about it.',
-  'Nice! I am online now.',
-  'Sure, let us connect.'
-];
-
-function addMessage(text, type) {
-  const bubble = document.createElement('div');
-  bubble.className = 'msg ' + type;
-  bubble.textContent = text;
-  chatMessages.appendChild(bubble);
-  chatMessages.scrollTop = chatMessages.scrollHeight;
-}
-
-addMessage('Hi there! Welcome to the chat.', 'them');
-
-chatForm.addEventListener('submit', function (e) {
+composer.addEventListener('submit', e => {
   e.preventDefault();
-
-  const text = chatInput.value.trim();
+  const text = input.value.trim();
   if (!text) return;
 
-  addMessage(text, 'me');
-  chatInput.value = '';
+  addMessage(text, 'me', 'You');
+  input.value = '';
 
-  setTimeout(function () {
-    const reply = autoReplies[Math.floor(Math.random() * autoReplies.length)];
-    addMessage(reply, 'them');
-  }, 700);
+  // simple echo reply – replace with real backend later
+  setTimeout(() => addMessage(text, 'them', 'Guest'), 600);
 });
 
+addMessage('Welcome to the chat 👋', 'them', 'System');
 
-/* ----------------------------------------------------------
-   4. FIND PARTNER
-   ---------------------------------------------------------- */
-const partners = [
-  { name: 'Alex Carter',  status: 'Online',  initials: 'AC' },
-  { name: 'Mia Johnson',  status: 'Online',  initials: 'MJ' },
-  { name: 'Daniel Reed',  status: 'Away',    initials: 'DR' },
-  { name: 'Sophia Lee',   status: 'Online',  initials: 'SL' },
-  { name: 'Ethan Brooks', status: 'Offline', initials: 'EB' },
-  { name: 'Olivia Grant', status: 'Online',  initials: 'OG' }
+/* =========================================================
+   FIND PARTNER – Brazilian women
+   ========================================================= */
+const FIRST_NAMES = [
+  'Ana','Maria','Júlia','Beatriz','Larissa','Camila','Fernanda','Gabriela',
+  'Isabela','Letícia','Amanda','Bruna','Carolina','Daniela','Eduarda',
+  'Flávia','Giovana','Helena','Ingrid','Jéssica','Karina','Luana','Mariana',
+  'Natália','Patrícia','Rafaela','Sabrina','Tatiane','Vanessa','Vitória',
+  'Yasmin','Bianca','Clara','Débora','Elisa','Fabiana','Graziele','Heloísa',
+  'Iara','Joana','Karol','Lorena','Michele','Nicole','Priscila','Renata',
+  'Sofia','Thaís','Úrsula','Alícia','Cecília','Diana','Emanuelly','Franciele',
+  'Geovana','Isadora','Jasmim','Kauane','Lívia','Maitê','Nathália','Olívia',
+  'Pérola','Raissa','Sarah','Tainá','Valentina','Wanessa','Yasmin','Zilda'
 ];
 
-const partnerGrid = document.getElementById('partnerGrid');
+const LAST_NAMES = [
+  'Silva','Santos','Oliveira','Souza','Rodrigues','Ferreira','Alves','Pereira',
+  'Lima','Gomes','Costa','Ribeiro','Martins','Carvalho','Almeida','Lopes',
+  'Soares','Fernandes','Vieira','Barbosa','Rocha','Dias','Nascimento',
+  'Andrade','Moreira','Nunes','Marques','Machado','Mendes','Freitas',
+  'Cardoso','Ramos','Gonçalves','Santana','Teixeira','Araújo','Correia',
+  'Cavalcanti','Monteiro','Moura','Pinto','Castro','Campos','Duarte',
+  'Farias','Guimarães','Melo','Pires','Queiroz','Rezende','Tavares'
+];
 
-partners.forEach(function (person) {
+const CITIES = [
+  'São Paulo','Rio de Janeiro','Brasília','Salvador','Fortaleza',
+  'Belo Horizonte','Manaus','Curitiba','Recife','Porto Alegre','Belém',
+  'Goiânia','Guarulhos','Campinas','São Luís','Maceió','Natal',
+  'Campo Grande','Teresina','João Pessoa','Florianópolis','Cuiabá'
+];
+
+const TOTAL_PARTNERS = 50_000_000; // counter only – DOM is virtualized
+const BATCH_SIZE = 60;
+let rendered = 0;
+
+function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+
+function randomAge(){ return 18 + Math.floor(Math.random() * 28); } // 18–45
+
+function randomAvatar(){
+  // randomuser.me provides 0–99 women portraits
+  const n = Math.floor(Math.random() * 100);
+  return `https://randomuser.me/api/portraits/women/${n}.jpg`;
+}
+
+function makePartner(){
+  const first = pick(FIRST_NAMES);
+  const last  = pick(LAST_NAMES);
+  const age   = randomAge();
+  const city  = pick(CITIES);
+  const online = Math.random() > 0.25; // 75% online
+
+  return {
+    name: `${first} ${last}`,
+    age,
+    city,
+    online,
+    avatar: randomAvatar()
+  };
+}
+
+function partnerCard(p){
   const card = document.createElement('div');
   card.className = 'partner-card';
 
-  const avatar = document.createElement('div');
-  avatar.className = 'avatar';
-  avatar.textContent = person.initials;
+  card.innerHTML = `
+    <div class="pic">
+      <img src="${p.avatar}" alt="${escapeHtml(p.name)}" loading="lazy"
+           onerror="this.src='https://i.pravatar.cc/300?img=${Math.floor(Math.random()*70)+1}'">
+      ${p.online ? '<span class="status"><span class="dot"></span>Online</span>' : ''}
+    </div>
+    <div class="info">
+      <div class="name">${escapeHtml(p.name)}</div>
+      <div class="meta">${p.age} • ${escapeHtml(p.city)}</div>
+      <div class="actions">
+        <button class="like" type="button">❤ Like</button>
+        <button class="chat-btn" type="button">Chat</button>
+      </div>
+    </div>
+  `;
 
-  const name = document.createElement('div');
-  name.className = 'partner-name';
-  name.textContent = person.name;
-
-  const status = document.createElement('div');
-  status.className = 'partner-status';
-  status.textContent = person.status;
-
-  const button = document.createElement('button');
-  button.className = 'connect-btn';
-  button.textContent = 'Connect';
-
-  button.addEventListener('click', function () {
-    button.textContent = 'Request Sent';
-    button.disabled = true;
-    button.style.opacity = '0.6';
-    button.style.cursor = 'default';
+  // Like button
+  card.querySelector('.like').addEventListener('click', function(){
+    this.textContent = '❤ Liked';
+    this.style.opacity = '.75';
+    this.disabled = true;
   });
 
-  card.appendChild(avatar);
-  card.appendChild(name);
-  card.appendChild(status);
-  card.appendChild(button);
-  partnerGrid.appendChild(card);
+  // Chat button – jump to chat with that partner
+  card.querySelector('.chat-btn').addEventListener('click', () => {
+    showPanel('chatPanel');
+    addMessage(`Hi ${p.name.split(' ')[0]} 👋`, 'me', 'You');
+    setTimeout(() => {
+      addMessage('Oi! Tudo bem? 😊', 'them', p.name.split(' ')[0]);
+    }, 700);
+  });
+
+  return card;
+}
+
+const partnersGrid = document.getElementById('partnersGrid');
+const loadMoreBtn  = document.getElementById('loadMore');
+
+function renderBatch(){
+  const remaining = TOTAL_PARTNERS - rendered;
+  const count = Math.min(BATCH_SIZE, remaining);
+  if (count <= 0){
+    loadMoreBtn.textContent = 'You have seen everyone';
+    loadMoreBtn.disabled = true;
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < count; i++){
+    frag.appendChild(partnerCard(makePartner()));
+  }
+  partnersGrid.appendChild(frag);
+  rendered += count;
+
+  loadMoreBtn.textContent =
+    rendered >= TOTAL_PARTNERS
+      ? 'You have seen everyone'
+      : `Load more women (${rendered.toLocaleString()} shown)`;
+}
+
+loadMoreBtn.addEventListener('click', renderBatch);
+
+// initial batch
+renderBatch();
+
+// format the big counter
+document.getElementById('onlineCount').textContent =
+  TOTAL_PARTNERS.toLocaleString();
+
+/* =========================================================
+   PROFILE – quick placeholder interaction
+   ========================================================= */
+document.querySelector('.edit-btn').addEventListener('click', () => {
+  alert('Profile editing coming soon.');
 });
 </script>
 
