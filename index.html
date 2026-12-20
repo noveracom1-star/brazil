@@ -1,6 +1,5 @@
-<!-- ============================= FRONTEND FILE ============================= -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
@@ -134,8 +133,7 @@
   .msg.system .bubble{
     background:rgba(255,255,255,.07);color:var(--muted);
     font-size:11.5px;font-weight:600;padding:6px 14px;border-radius:999px;
-    border:1px solid rgba(255,255,255,.06);max-width:none;
-    box-shadow:none;
+    border:1px solid rgba(255,255,255,.06);max-width:none;box-shadow:none;
   }
 
   .bubble{
@@ -155,8 +153,8 @@
   }
   .bubble .txt{display:inline}
   .bubble .meta{
-    float:right;margin:5px 0 0 8px;font-size:10px;line-height:1;
-    opacity:.7;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;
+    float:right;margin:5px 0 0 8px;font-size:10px;line-height:1;opacity:.7;
+    white-space:nowrap;display:inline-flex;align-items:center;gap:3px;
   }
   .bubble::after{content:"";display:block;clear:both}
   .bubble .ticks{font-size:10.5px;letter-spacing:-1px}
@@ -169,18 +167,33 @@
   .bubble .media img{display:block;width:100%;max-height:340px;object-fit:cover;cursor:pointer}
   .bubble .media video{display:block;width:100%;max-height:340px;background:#000}
 
+  /* GIFT CARD (message) */
+  .gift-card{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:10px 12px;min-width:170px;margin-bottom:2px;
+  }
+  .gift-head{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
+  .gift-emoji{font-size:24px;line-height:1}
+  .gift-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gift-price{font-size:15px;font-weight:800;color:var(--ok);margin-top:4px}
+  .gift-status{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .gift-buy-btn{
+    margin-top:9px;width:100%;border:0;border-radius:10px;padding:9px 10px;
+    font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;
+    background:linear-gradient(135deg,#25d366,#1da851);color:#fff;
+    transition:.15s ease;
+  }
+  .gift-buy-btn:active{transform:scale(.97)}
+
   .emoji-panel{
     display:none;background:var(--panel);border-top:1px solid var(--line);
     padding:10px;max-height:210px;overflow-y:auto;
   }
   .emoji-panel.show{display:block}
-  .emoji-grid{
-    display:grid;grid-template-columns:repeat(8,1fr);gap:2px;
-  }
+  .emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
   .emoji-grid button{
     background:transparent;border:0;font-size:24px;cursor:pointer;
-    padding:4px;border-radius:8px;transition:background .15s;
-    line-height:1;
+    padding:4px;border-radius:8px;transition:background .15s;line-height:1;
   }
   .emoji-grid button:hover{background:var(--panel-2)}
 
@@ -257,27 +270,14 @@
     box-shadow:0 2px 12px rgba(0,0,0,.3);
     animation:msgIn .2s ease;
   }
-  .partner-card:hover{
-    transform:translateY(-3px);border-color:rgba(79,140,255,.55);
-    box-shadow:0 10px 28px rgba(0,0,0,.5);
-  }
+  .partner-card:hover{transform:translateY(-3px);border-color:rgba(79,140,255,.55);box-shadow:0 10px 28px rgba(0,0,0,.5)}
   .partner-card .pic{position:relative;width:100%;aspect-ratio:4/5;background:#0a0c12;overflow:hidden}
-  .partner-card .pic img{
-    width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease;
-  }
+  .partner-card .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
   .partner-card:hover .pic img{transform:scale(1.06)}
-  .partner-card .pic::after{
-    content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.72));
-    pointer-events:none;
-  }
+  .partner-card .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.72));pointer-events:none}
   .partner-card .info{padding:10px 11px 12px;display:flex;flex-direction:column;gap:2px}
-  .partner-card .name{
-    font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .partner-card .meta{
-    font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
+  .partner-card .name{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .partner-card .meta{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .partner-card .msg-btn{
     margin-top:9px;border:0;border-radius:10px;padding:9px 0;font-size:12px;
     font-weight:700;cursor:pointer;font-family:inherit;
@@ -291,8 +291,7 @@
   .profile-wrap{flex:1;min-height:0;overflow-y:auto;padding:22px 14px}
   .profile-card{
     max-width:420px;margin:0 auto 20px;background:var(--panel);border:1px solid var(--line);
-    border-radius:20px;padding:26px 20px;text-align:center;
-    box-shadow:0 4px 20px rgba(0,0,0,.3);
+    border-radius:20px;padding:26px 20px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.3);
   }
   .profile-avatar{
     width:92px;height:92px;border-radius:50%;margin:0 auto 14px;
@@ -348,12 +347,13 @@
   .card .sub{margin:0 0 18px;font-size:13px;color:var(--muted);line-height:1.45}
 
   .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-size:12px;color:var(--muted);font-weight:700}
-  .field input{
+  .field input, .field textarea{
     background:var(--panel-2);border:1px solid var(--line);color:var(--text);
     border-radius:12px;padding:12px 13px;font-size:14px;outline:none;font-family:inherit;font-weight:400;
-    transition:border-color .15s;
+    transition:border-color .15s;width:100%;
   }
-  .field input:focus{border-color:var(--accent)}
+  .field textarea{min-height:86px;resize:vertical}
+  .field input:focus, .field textarea:focus{border-color:var(--accent)}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
   .btn{
@@ -376,40 +376,47 @@
     border-radius:12px;padding:12px;font-size:12.5px;line-height:1.5;margin-bottom:14px;
   }
 
+  /* ================= CALL OVERLAY ================= */
   .call-overlay{
     position:fixed;inset:0;z-index:200;background:#05070b;
     display:none;flex-direction:column;overflow:hidden;
+    /* always create stacking context */
   }
   .call-overlay.show{display:flex}
   .call-bg{
     position:absolute;inset:0;background-size:cover;background-position:center;
     filter:blur(46px) brightness(.32) saturate(1.25);transform:scale(1.25);
+    z-index:0;
   }
   .call-bg::after{
     content:"";position:absolute;inset:0;
     background:linear-gradient(180deg,rgba(5,7,11,.55),rgba(5,7,11,.92));
   }
-  #callVideo{
-    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-    background:#000;z-index:1;display:none;
+  /* Slot where the preloaded video is placed. Non-interactive. */
+  .call-video-slot{
+    position:absolute;inset:0;z-index:1;overflow:hidden;
+    pointer-events:none;
   }
+  .call-video-slot video{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;background:#000;
+    pointer-events:none;-webkit-user-select:none;user-select:none;
+  }
+  .call-overlay.video-live .call-center{display:none}
+
   .call-top{
     position:relative;z-index:4;display:flex;align-items:center;gap:12px;
     padding:calc(18px + env(safe-area-inset-top)) 18px 18px;
     background:linear-gradient(180deg,rgba(0,0,0,.72),transparent);
   }
-  .call-top .call-avatar{
-    width:44px;height:44px;border-radius:50%;object-fit:cover;background:#000;
-    border:1px solid rgba(255,255,255,.18);flex:0 0 auto;
-  }
+  .call-top .call-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#000;border:1px solid rgba(255,255,255,.18);flex:0 0 auto}
   .call-meta{flex:1;min-width:0}
   .call-name{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .call-status{font-size:12px;color:#b9bfd0;margin-top:2px}
   .call-timer{
     font-size:13px;font-weight:800;background:rgba(0,0,0,.45);
     border:1px solid rgba(255,255,255,.16);border-radius:999px;
-    padding:6px 14px;white-space:nowrap;flex:0 0 auto;
-    font-variant-numeric:tabular-nums;
+    padding:6px 14px;white-space:nowrap;flex:0 0 auto;font-variant-numeric:tabular-nums;
   }
   .call-center{
     position:relative;z-index:3;flex:1;display:flex;
@@ -418,20 +425,14 @@
   }
   .call-center .big-avatar{
     width:118px;height:118px;border-radius:50%;object-fit:cover;background:#000;
-    border:3px solid rgba(255,255,255,.16);
-    animation:pulseRing 2s infinite;
+    border:3px solid rgba(255,255,255,.16);animation:pulseRing 2s infinite;
   }
-  @keyframes pulseRing{
-    0%{box-shadow:0 0 0 0 rgba(79,140,255,.5)}
-    70%{box-shadow:0 0 0 26px rgba(79,140,255,0)}
-    100%{box-shadow:0 0 0 0 rgba(79,140,255,0)}
-  }
+  @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(79,140,255,.5)}70%{box-shadow:0 0 0 26px rgba(79,140,255,0)}100%{box-shadow:0 0 0 0 rgba(79,140,255,0)}}
   .ringing-indicator{
     display:inline-flex;align-items:center;gap:6px;
     font-size:14px;font-weight:800;color:#fff;letter-spacing:.5px;
     background:rgba(79,140,255,.18);border:1px solid rgba(79,140,255,.4);
-    border-radius:999px;padding:8px 18px;
-    animation:ringPulse 1.2s infinite;
+    border-radius:999px;padding:8px 18px;animation:ringPulse 1.2s infinite;
   }
   @keyframes ringPulse{0%,100%{opacity:1}50%{opacity:.55}}
   .call-controls{
@@ -446,7 +447,6 @@
     cursor:pointer;transition:.15s ease;
   }
   .cc-btn svg{width:24px;height:24px}
-  .cc-btn.off{background:#fff;color:#000}
   .cc-btn.end{
     background:linear-gradient(135deg,#ff5a5a,#e02020);
     box-shadow:0 8px 24px rgba(224,32,32,.45);
@@ -458,15 +458,13 @@
   .paywall-overlay{
     position:fixed;inset:0;z-index:500;
     background:rgba(5,6,10,.97);backdrop-filter:blur(12px);
-    display:none;align-items:center;justify-content:center;padding:20px;
-    overflow-y:auto;
+    display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto;
   }
   .paywall-overlay.show{display:flex}
   .pw-card{
     width:100%;max-width:420px;background:var(--panel);
     border:1px solid var(--line);border-radius:22px;padding:26px 22px;
-    text-align:center;box-shadow:0 20px 70px rgba(0,0,0,.7);
-    animation:msgIn .2s ease;
+    text-align:center;box-shadow:0 20px 70px rgba(0,0,0,.7);animation:msgIn .2s ease;
   }
   .pw-icon{font-size:46px;margin-bottom:10px}
   .pw-card h2{margin:0 0 8px;font-size:20px;font-weight:800}
@@ -482,12 +480,24 @@
   .pw-card .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .check-row{
     display:flex;align-items:flex-start;gap:10px;margin:14px 0 16px;
-    font-size:12.5px;color:var(--muted);text-align:left;line-height:1.45;
-    cursor:pointer;
+    font-size:12.5px;color:var(--muted);text-align:left;line-height:1.45;cursor:pointer;
   }
   .check-row input{margin-top:2px;width:16px;height:16px;flex:0 0 auto;accent-color:var(--accent)}
   .pw-note{font-size:11.5px;color:var(--muted);margin-top:10px;text-align:left;line-height:1.5}
-  .pw-actions{display:flex;flex-direction:column;gap:8px}
+
+  /* GIFT MODAL */
+  .gift-big{font-size:64px;line-height:1;margin-bottom:6px}
+  .gift-title-name{font-size:19px;font-weight:800;margin:0 0 4px}
+  .gift-modal-price{font-size:28px;font-weight:800;color:var(--ok);margin-bottom:18px}
+  .gift-pay-head{display:flex;align-items:center;gap:10px;justify-content:center;font-weight:800;font-size:16px;margin-bottom:6px}
+  .gift-pay-head .gp-price{color:var(--ok)}
+  .gift-method-label{font-size:12px;color:var(--muted);margin-bottom:16px}
+  .gift-link{color:var(--accent);word-break:break-all;font-size:12.5px}
+  .gift-bank-pre{
+    background:var(--panel-2);border:1px solid var(--line);border-radius:12px;
+    padding:12px;font-size:12.5px;color:var(--text);white-space:pre-wrap;
+    word-break:break-word;margin-bottom:12px;text-align:left;
+  }
 
   @media(max-width:720px){
     header .tabs{display:none}
@@ -501,21 +511,22 @@
 </head>
 <body>
 
-<div class="offline-banner" id="offlineBanner">⚠️ No internet connection</div>
+<div class="offline-banner" id="offlineBanner">⚠️ Sem conexão com a internet</div>
 
 <div id="app">
 
+  <!-- AUTH -->
   <div class="overlay" id="authOverlay">
     <div class="card">
-      <h2 id="authTitle">Create your profile</h2>
-      <p class="sub" id="authSub">Enter your details to get started.</p>
+      <h2 id="authTitle"></h2>
+      <p class="sub" id="authSub"></p>
       <form id="authForm">
-        <div class="field">Name<input id="fName" type="text" autocomplete="name" placeholder="Your name"></div>
-        <div class="field" id="ageField">Age<input id="fAge" type="number" min="18" max="99" placeholder="18+"></div>
-        <div class="field">Password<input id="fPass" type="password" autocomplete="current-password" placeholder="••••••"></div>
-        <button class="btn" id="authSubmit" type="submit">Create profile</button>
+        <div class="field"><span data-i18n="name_label"></span><input id="fName" type="text" autocomplete="name"></div>
+        <div class="field" id="ageField"><span data-i18n="age_label"></span><input id="fAge" type="number" min="18" max="99" placeholder="18+"></div>
+        <div class="field"><span data-i18n="password_label"></span><input id="fPass" type="password" autocomplete="current-password" placeholder="••••••"></div>
+        <button class="btn" id="authSubmit" type="submit"></button>
       </form>
-      <button class="link" id="switchMode" type="button">Already have a profile? Log in</button>
+      <button class="link" id="switchMode" type="button"></button>
     </div>
   </div>
 
@@ -524,19 +535,19 @@
     <div class="tabs" id="topTabs">
       <button class="tab active" data-panel="chatPanel" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        Chat
+        <span data-i18n="nav_chat"></span>
       </button>
       <button class="tab" data-panel="partnersPanel" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        Partners
+        <span data-i18n="nav_partners"></span>
       </button>
       <button class="tab" data-panel="profilePanel" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
-        Profile
+        <span data-i18n="nav_profile"></span>
       </button>
       <button class="tab" type="button" data-href="video.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-        Video
+        <span data-i18n="nav_video"></span>
       </button>
     </div>
   </header>
@@ -544,13 +555,7 @@
   <main>
 
     <section id="chatPanel" class="panel active">
-      <div class="chat-list" id="chatList">
-        <div class="empty">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          <strong>No Chats Yet</strong>
-          <span>Go to Partners and tap “Message” to start a conversation.</span>
-        </div>
-      </div>
+      <div class="chat-list" id="chatList"></div>
 
       <div class="thread" id="threadView" style="display:none">
         <div class="thread-head">
@@ -560,12 +565,12 @@
           <img class="th-avatar" id="threadAvatar" alt="">
           <div class="th-info">
             <div class="th-name" id="threadName">Partner</div>
-            <div class="th-status offline" id="threadStatus">offline</div>
+            <div class="th-status offline" id="threadStatus"></div>
           </div>
-          <button class="th-btn" id="btnAudioCall" type="button" title="Audio call">
+          <button class="th-btn" id="btnAudioCall" type="button" data-i18n-title="audio_call">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           </button>
-          <button class="th-btn" id="btnVideoCall" type="button" title="Video call">
+          <button class="th-btn" id="btnVideoCall" type="button" data-i18n-title="video_call">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
           </button>
         </div>
@@ -577,46 +582,42 @@
         </div>
 
         <form class="composer" id="composer">
-          <button class="icon-btn" id="btnEmoji" type="button" title="Emoji">
+          <button class="icon-btn" id="btnEmoji" type="button" data-i18n-title="emoji">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
           </button>
-          <button class="icon-btn" id="btnAttach" type="button" title="Attach">
+          <button class="icon-btn" id="btnAttach" type="button" data-i18n-title="attach">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
           <div class="input-wrap">
-            <input id="input" type="text" placeholder="Message" autocomplete="off">
+            <input id="input" type="text" autocomplete="off" data-i18n-ph="msg_placeholder">
           </div>
-          <button class="send-btn" id="sendBtn" type="submit" title="Send" disabled>
+          <button class="send-btn" id="sendBtn" type="submit" data-i18n-title="send" disabled>
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
           </button>
         </form>
 
         <div class="blocked-banner" id="blockedBanner">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
-          You have blocked this partner
+          <span data-i18n="blocked_banner"></span>
         </div>
-
-        <input id="fileInput" type="file" accept="image/*,video/*" style="display:none">
       </div>
     </section>
 
     <section id="partnersPanel" class="panel">
       <div class="partners-head">
-        <h2>Partners</h2>
-        <p><span class="count" id="partnerCount">0</span> people available</p>
+        <h2 data-i18n="partners_title"></h2>
+        <p><span class="count" id="partnerCount">0</span> <span data-i18n="people_available"></span></p>
         <div class="partners-search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-          <input id="partnerSearch" type="text" placeholder="Search by name or city…" autocomplete="off">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="partnerSearch" type="text" autocomplete="off" data-i18n-ph="search_ph">
         </div>
       </div>
       <div class="partners-scroll">
         <div class="partners-grid" id="partnersGrid"></div>
         <div class="empty" id="partnersEmpty" style="display:none">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <strong>No partners yet</strong>
-          <span>New partners will appear here as soon as the admin adds them.</span>
+          <strong data-i18n="no_partners_title"></strong>
+          <span data-i18n="no_partners_sub"></span>
         </div>
       </div>
     </section>
@@ -626,14 +627,14 @@
         <div class="profile-card">
           <div class="profile-avatar" id="pAvatar">?</div>
           <h3 id="pName">—</h3>
-          <div class="tag" id="pAge">Age —</div>
-          <div class="badge-premium" id="pPremium" style="display:none">Premium active</div>
-          <button class="btn" id="btnEdit" type="button">Edit profile</button>
+          <div class="tag" id="pAge"></div>
+          <div class="badge-premium" id="pPremium" style="display:none" data-i18n="premium_active"></div>
+          <button class="btn" id="btnEdit" type="button" data-i18n="edit_profile"></button>
         </div>
         <div class="settings-list">
           <button type="button" id="btnLogout">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-            Log out
+            <span data-i18n="logout"></span>
           </button>
         </div>
       </div>
@@ -644,58 +645,59 @@
   <nav class="bottom-nav" id="bottomNav">
     <button class="nav-item active" data-panel="chatPanel" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      Chat
+      <span data-i18n="nav_chat"></span>
     </button>
     <button class="nav-item" data-panel="partnersPanel" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      Partners
+      <span data-i18n="nav_partners"></span>
     </button>
     <button class="nav-item" data-panel="profilePanel" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
-      Profile
+      <span data-i18n="nav_profile"></span>
     </button>
     <button class="nav-item" type="button" data-href="video.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-      Video
+      <span data-i18n="nav_video"></span>
     </button>
   </nav>
 
 </div>
 
+<!-- EDIT PROFILE -->
 <div class="overlay" id="editOverlay">
   <div class="card">
-    <h2>Edit profile</h2>
-    <p class="sub">Update your name, age or password.</p>
+    <h2 data-i18n="edit_title"></h2>
+    <p class="sub" data-i18n="edit_sub"></p>
     <form id="editForm">
-      <div class="field">Name<input id="eName" type="text"></div>
-      <div class="field">Age<input id="eAge" type="number" min="18" max="99"></div>
-      <div class="field">Password<input id="ePass" type="password" placeholder="New password"></div>
-      <button class="btn" type="submit">Save changes</button>
-      <button class="link" id="editCancel" type="button">Cancel</button>
+      <div class="field"><span data-i18n="name_label"></span><input id="eName" type="text"></div>
+      <div class="field"><span data-i18n="age_label"></span><input id="eAge" type="number" min="18" max="99"></div>
+      <div class="field"><span data-i18n="password_label"></span><input id="ePass" type="password" data-i18n-ph="new_password_ph"></div>
+      <button class="btn" type="submit" data-i18n="save_changes"></button>
+      <button class="link" id="editCancel" type="button" data-i18n="cancel"></button>
     </form>
   </div>
 </div>
 
-<!-- CALL OVERLAY -->
+<!-- CALL OVERLAY (video in slot, non-interactive) -->
 <div class="call-overlay" id="callOverlay">
   <div class="call-bg" id="callBg"></div>
-  <video id="callVideo" playsinline autoplay></video>
+  <div class="call-video-slot" id="callVideoSlot"></div>
   <div class="call-top">
     <img class="call-avatar" id="callAvatar" alt="">
     <div class="call-meta">
       <div class="call-name" id="callName">Partner</div>
-      <div class="call-status" id="callStatus">Ringing…</div>
+      <div class="call-status" id="callStatus"></div>
     </div>
     <div class="call-timer" id="callTimer">00:00</div>
   </div>
-  <div class="call-center">
+  <div class="call-center" id="callCenter">
     <img class="big-avatar" id="callBigAvatar" alt="">
     <div class="ringing-indicator" id="ringingIndicator">
-      <span class="dot"></span> Ringing…
+      <span class="dot"></span> <span id="ringingText"></span>
     </div>
   </div>
   <div class="call-controls">
-    <button class="cc-btn end" id="btnEndCall" type="button" title="End call">
+    <button class="cc-btn end" id="btnEndCall" type="button" data-i18n-title="call_ended">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
     </button>
   </div>
@@ -704,65 +706,136 @@
 <!-- PAYWALL OVERLAY -->
 <div class="paywall-overlay" id="paywallOverlay">
 
-  <!-- Stage 1: main paywall -->
   <div class="pw-card" id="paywallStage">
     <div class="pw-icon">🔒</div>
-    <h2>You have used up your free rate limit</h2>
-    <p>Upgrade to premium to start using <strong id="pwAppName">Sex Hub</strong> again.</p>
-    <div class="pw-declined" id="pwDeclined" style="display:none">
-      Your card details were declined. Please re-enter your card details below to try again.
-    </div>
+    <h2 id="pwTitle"></h2>
+    <p id="pwMsg"></p>
+    <div class="pw-declined" id="pwDeclined" style="display:none" data-i18n="pw_declined"></div>
     <div class="pw-price" id="pwPrice">₦30</div>
-    <div class="pw-term" id="pwTerm">3 months subscription</div>
-    <button class="btn ok" id="pwSubscribeBtn" type="button">Subscribe ₦30</button>
+    <div class="pw-term" id="pwTerm"></div>
+    <button class="btn ok" id="pwSubscribeBtn" type="button"></button>
+    <button class="btn" id="pwReenterBtn" type="button" style="display:none"></button>
   </div>
 
-  <!-- Stage 2: card form -->
   <div class="pw-card" id="cardFormStage" style="display:none">
-    <h2>Enter card details</h2>
-    <p>Visa or Mastercard only.</p>
+    <h2 data-i18n="pw_card_title"></h2>
+    <p data-i18n="pw_card_sub"></p>
     <form id="cardForm" class="card-form">
-      <div class="field">Card number
+      <div class="field"><span data-i18n="pw_card_number"></span>
         <input id="ccNumber" type="text" inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="23" autocomplete="cc-number">
       </div>
       <div class="row2">
-        <div class="field">Expiry date
+        <div class="field"><span data-i18n="pw_expiry"></span>
           <input id="ccExpiry" type="text" inputmode="numeric" placeholder="MM/YY" maxlength="5" autocomplete="cc-exp">
         </div>
-        <div class="field">CVV
+        <div class="field"><span data-i18n="pw_cvv"></span>
           <input id="ccCvv" type="password" inputmode="numeric" placeholder="123" maxlength="4" autocomplete="cc-csc">
         </div>
       </div>
-      <div class="field">Billing address
-        <input id="ccAddress" type="text" placeholder="Street, city, country" autocomplete="street-address">
+      <div class="field"><span data-i18n="pw_address"></span>
+        <input id="ccAddress" type="text" autocomplete="street-address">
       </div>
-      <div class="warn">
-        Please check that the above information entered is correct. Wrong details can cause decline of subscription, delay of subscription or even ban of your account.
-      </div>
+      <div class="warn" data-i18n="pw_warn"></div>
       <label class="check-row">
         <input id="ccConfirm" type="checkbox">
-        <span>I have confirmed the above information are correct</span>
+        <span data-i18n="pw_confirm"></span>
       </label>
-      <button class="btn" id="ccContinue" type="submit" disabled>Continue</button>
-      <button class="link" id="ccBack" type="button">Back</button>
+      <button class="btn" id="ccContinue" type="submit" disabled data-i18n="pw_continue"></button>
+      <button class="link" id="ccBack" type="button" data-i18n="pw_back"></button>
     </form>
   </div>
 
-  <!-- Stage 3: processing -->
   <div class="pw-card" id="processingStage" style="display:none">
     <div class="pw-icon">⏳</div>
-    <h2>Processing…</h2>
-    <p>Please wait for 2 hours before the transaction is processed. You will be notified once it is complete.</p>
-    <div class="pw-note">You can continue using the app while your subscription is being processed.</div>
-    <button class="btn" id="pwContinueUsing" type="button" style="margin-top:18px">Continue using Sex Hub</button>
+    <h2 data-i18n="pw_processing_title"></h2>
+    <p data-i18n="pw_processing_text"></p>
+    <div class="pw-note" data-i18n="pw_processing_note"></div>
+    <button class="btn" id="pwContinueUsing" type="button" style="margin-top:18px"></button>
   </div>
 
+</div>
+
+<!-- GIFT MODAL -->
+<div class="overlay" id="giftOverlay">
+  <div class="card">
+    <div id="giftStagePackage">
+      <div class="gift-big" id="giftBig">🎁</div>
+      <h2 class="gift-title-name" id="giftName"></h2>
+      <div class="gift-modal-price" id="giftPrice"></div>
+      <button class="btn ok" id="giftProceed" type="button"></button>
+      <button class="link" id="giftClose1" type="button"></button>
+    </div>
+
+    <div id="giftStagePay" style="display:none">
+      <div class="gift-pay-head">
+        <span id="giftPayIcon">🎁</span>
+        <span id="giftPayName"></span>
+        <span class="gp-price" id="giftPayPrice"></span>
+      </div>
+      <div class="gift-method-label" id="giftPayMethodLabel"></div>
+
+      <form id="giftCardForm" style="display:none">
+        <div class="field"><span data-i18n="pw_card_number"></span>
+          <input id="gcNumber" type="text" inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="23">
+        </div>
+        <div class="row2">
+          <div class="field"><span data-i18n="pw_expiry"></span>
+            <input id="gcExpiry" type="text" inputmode="numeric" placeholder="MM/YY" maxlength="5">
+          </div>
+          <div class="field"><span data-i18n="pw_cvv"></span>
+            <input id="gcCvv" type="password" inputmode="numeric" placeholder="123" maxlength="4">
+          </div>
+        </div>
+        <div class="field"><span data-i18n="pw_address"></span>
+          <input id="gcAddress" type="text">
+        </div>
+        <label class="check-row">
+          <input id="gcConfirm" type="checkbox">
+          <span data-i18n="pw_confirm"></span>
+        </label>
+        <button class="btn" id="gcSubmit" type="submit" disabled data-i18n="gift_submit"></button>
+      </form>
+
+      <form id="giftGiftcardForm" style="display:none">
+        <div id="giftCardLinkWrap" style="display:none;margin-bottom:12px">
+          <div class="field"><span data-i18n="gift_card_link"></span>
+            <a class="gift-link" id="giftCardLink" href="#" target="_blank" rel="noopener"></a>
+          </div>
+        </div>
+        <div class="field"><span data-i18n="gift_card_details"></span>
+          <input id="gcGiftCode" type="text" data-i18n-ph="gift_card_code_ph">
+        </div>
+        <div class="field">
+          <input id="gcGiftPin" type="text" data-i18n-ph="gift_card_pin_ph">
+        </div>
+        <button class="btn" id="gcGiftSubmit" type="submit" data-i18n="gift_submit"></button>
+      </form>
+
+      <form id="giftBankForm" style="display:none">
+        <div class="field"><span data-i18n="gift_bank_details"></span>
+          <div class="gift-bank-pre" id="giftBankDetails"></div>
+        </div>
+        <div class="field"><span data-i18n="gift_proof_ph"></span>
+          <textarea id="gcBankProof" data-i18n-ph="gift_proof_ph"></textarea>
+        </div>
+        <button class="btn" id="gcBankSubmit" type="submit" data-i18n="gift_submit"></button>
+      </form>
+
+      <button class="link" id="giftBack" type="button"></button>
+    </div>
+
+    <div id="giftStageDone" style="display:none;text-align:center">
+      <div class="pw-icon">✅</div>
+      <p id="giftDoneText"></p>
+      <button class="btn" id="giftDoneClose" type="button"></button>
+    </div>
+  </div>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-  getFirestore, doc, setDoc, getDoc, updateDoc, addDoc, deleteDoc,
+  getFirestore, doc, setDoc, getDoc, updateDoc, addDoc,
   collection, query, where, orderBy, onSnapshot, getDocs,
   serverTimestamp, increment
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -779,12 +852,559 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-const db  = getFirestore(app);
+const db = getFirestore(app);
 try { getAnalytics(app); } catch (e) {}
 
 const $ = id => document.getElementById(id);
 
-/* Offline banner */
+/* ===================== I18N ===================== */
+const I18N = {
+  en: {
+    brand:"Video.", nav_chat:"Chat", nav_partners:"Partners", nav_profile:"Profile", nav_video:"Video",
+    no_chats_title:"No Chats Yet", no_chats_sub:"Go to Partners and tap “Message” to start a conversation.",
+    status_online:"online", status_offline:"offline",
+    msg_placeholder:"Message", send:"Send", emoji:"Emoji", attach:"Attach",
+    blocked_banner:"You have blocked this partner",
+    partners_title:"Partners", people_available:"people available", search_ph:"Search by name or city…",
+    no_partners_title:"No partners yet", no_partners_sub:"New partners will appear here as soon as the admin adds them.",
+    message_btn:"Message",
+    age_label:"Age", premium_active:"Premium active", edit_profile:"Edit profile", logout:"Log out",
+    edit_title:"Edit profile", edit_sub:"Update your name, age or password.",
+    name_label:"Name", password_label:"Password", new_password_ph:"New password",
+    save_changes:"Save changes", cancel:"Cancel",
+    auth_create_title:"Create your profile", auth_create_sub:"Enter your details to get started.",
+    auth_login_title:"Welcome back", auth_login_sub:"Log in to continue.",
+    auth_create_btn:"Create profile", auth_login_btn:"Log in",
+    auth_have:"Already have a profile? Log in", auth_need:"Need a profile? Create one",
+    alert_enter_name:"Enter your name.", alert_enter_password:"Enter a password.",
+    alert_18:"You must be 18 or older.", alert_no_profile:"No profile found with those details.",
+    alert_login_failed:"Login failed",
+    ringing:"Ringing…", audio_call:"Audio call", video_call:"Video call",
+    connected:"Connected", call_ended:"Call ended",
+    calling_audio:"Audio call · Ringing…", calling_video:"Video call · Ringing…",
+    pw_title:"You have used up your free rate limit",
+    pw_upgrade:"Upgrade to premium to start using {app} again.",
+    pw_declined:"Your card details were declined. Please re-enter your card details below to try again.",
+    pw_subscribe:"Subscribe {price}",
+    pw_card_title:"Enter card details", pw_card_sub:"Visa or Mastercard only.",
+    pw_card_number:"Card number", pw_expiry:"Expiry date", pw_cvv:"CVV", pw_address:"Billing address",
+    pw_warn:"Please check that the above information entered is correct. Wrong details can cause decline of subscription, delay of subscription or even ban of your account.",
+    pw_confirm:"I have confirmed the above information are correct",
+    pw_continue:"Continue", pw_back:"Back",
+    pw_processing_title:"Processing…",
+    pw_processing_text:"Please wait for 2 hours before the transaction is processed. You will be notified once it is complete.",
+    pw_processing_note:"You can continue using the app while your subscription is being processed.",
+    pw_continue_using:"Continue using {app}",
+    pw_reenter:"Re-enter card details",
+    gift_buy_for:"Buy for {name}", gift_package:"Gift package", gift_cost:"Cost",
+    gift_proceed:"Proceed to payment", gift_choose_payment:"Choose payment method",
+    gift_card_payment:"Card payment", gift_giftcard_payment:"Gift card payment", gift_bank_payment:"Bank transfer",
+    gift_card_link:"Purchase link", gift_card_details:"Gift card details", gift_bank_details:"Bank details",
+    gift_submit:"Submit payment", gift_submitted:"Payment submitted. Waiting for confirmation.",
+    gift_waiting:"Awaiting payment", gift_paid:"Gift paid ✓", gift_declined:"Payment declined",
+    gift_proof_ph:"Paste payment reference / proof", gift_card_code_ph:"Gift card code",
+    gift_card_pin_ph:"Gift card PIN", gift_payment_title:"Complete payment", gift_close:"Close",
+    error_generic:"Something went wrong",
+    err_card_type:"Only Visa and Mastercard are accepted. Please check the card number.",
+    err_expiry:"The expiry date is invalid or in the past.",
+    err_cvv:"The CVV is invalid.",
+    err_address:"Please enter the billing address.",
+    err_confirm:"Please tick the confirmation checkbox."
+  },
+  pt: {
+    brand:"Video.", nav_chat:"Chat", nav_partners:"Parceiros", nav_profile:"Perfil", nav_video:"Vídeo",
+    no_chats_title:"Sem conversas", no_chats_sub:"Vá a Parceiros e toque em “Mensagem” para iniciar uma conversa.",
+    status_online:"online", status_offline:"offline",
+    msg_placeholder:"Mensagem", send:"Enviar", emoji:"Emoji", attach:"Anexar",
+    blocked_banner:"Você bloqueou este parceiro",
+    partners_title:"Parceiros", people_available:"pessoas disponíveis", search_ph:"Pesquisar por nome ou cidade…",
+    no_partners_title:"Sem parceiros", no_partners_sub:"Novos parceiros aparecerão aqui assim que o admin os adicionar.",
+    message_btn:"Mensagem",
+    age_label:"Idade", premium_active:"Premium ativo", edit_profile:"Editar perfil", logout:"Sair",
+    edit_title:"Editar perfil", edit_sub:"Atualize seu nome, idade ou senha.",
+    name_label:"Nome", password_label:"Senha", new_password_ph:"Nova senha",
+    save_changes:"Salvar alterações", cancel:"Cancelar",
+    auth_create_title:"Crie seu perfil", auth_create_sub:"Insira seus dados para começar.",
+    auth_login_title:"Bem-vindo de volta", auth_login_sub:"Entre para continuar.",
+    auth_create_btn:"Criar perfil", auth_login_btn:"Entrar",
+    auth_have:"Já tem um perfil? Entrar", auth_need:"Precisa de um perfil? Criar um",
+    alert_enter_name:"Digite seu nome.", alert_enter_password:"Digite uma senha.",
+    alert_18:"Você deve ter 18 anos ou mais.", alert_no_profile:"Nenhum perfil encontrado com esses dados.",
+    alert_login_failed:"Falha no login",
+    ringing:"Chamando…", audio_call:"Chamada de áudio", video_call:"Chamada de vídeo",
+    connected:"Conectado", call_ended:"Chamada encerrada",
+    calling_audio:"Chamada de áudio · Chamando…", calling_video:"Chamada de vídeo · Chamando…",
+    pw_title:"Você esgotou seu limite gratuito",
+    pw_upgrade:"Faça upgrade para premium para voltar a usar {app}.",
+    pw_declined:"Seus dados do cartão foram recusados. Reinsira os dados do cartão abaixo para tentar novamente.",
+    pw_subscribe:"Assinar {price}",
+    pw_card_title:"Insira os dados do cartão", pw_card_sub:"Somente Visa ou Mastercard.",
+    pw_card_number:"Número do cartão", pw_expiry:"Validade", pw_cvv:"CVV", pw_address:"Endereço de cobrança",
+    pw_warn:"Verifique se as informações acima estão corretas. Dados errados podem causar recusa da assinatura, atraso ou até banimento da conta.",
+    pw_confirm:"Confirmo que as informações acima estão corretas",
+    pw_continue:"Continuar", pw_back:"Voltar",
+    pw_processing_title:"Processando…",
+    pw_processing_text:"Aguarde 2 horas antes que a transação seja processada. Você será notificado quando estiver concluída.",
+    pw_processing_note:"Você pode continuar usando o app enquanto sua assinatura é processada.",
+    pw_continue_using:"Continuar usando {app}",
+    pw_reenter:"Reinserir dados do cartão",
+    gift_buy_for:"Comprar para {name}", gift_package:"Pacote de presente", gift_cost:"Custo",
+    gift_proceed:"Prosseguir para pagamento", gift_choose_payment:"Escolha o método de pagamento",
+    gift_card_payment:"Pagamento com cartão", gift_giftcard_payment:"Pagamento com gift card", gift_bank_payment:"Transferência bancária",
+    gift_card_link:"Link de compra", gift_card_details:"Dados do gift card", gift_bank_details:"Dados bancários",
+    gift_submit:"Enviar pagamento", gift_submitted:"Pagamento enviado. Aguardando confirmação.",
+    gift_waiting:"Aguardando pagamento", gift_paid:"Presente pago ✓", gift_declined:"Pagamento recusado",
+    gift_proof_ph:"Cole a referência / comprovante", gift_card_code_ph:"Código do gift card",
+    gift_card_pin_ph:"PIN do gift card", gift_payment_title:"Concluir pagamento", gift_close:"Fechar",
+    error_generic:"Algo deu errado",
+    err_card_type:"Somente Visa e Mastercard são aceitos. Verifique o número do cartão.",
+    err_expiry:"A validade é inválida ou já passou.",
+    err_cvv:"O CVV é inválido.",
+    err_address:"Informe o endereço de cobrança.",
+    err_confirm:"Marque a caixa de confirmação."
+  },
+  es: {
+    brand:"Video.", nav_chat:"Chat", nav_partners:"Parejas", nav_profile:"Perfil", nav_video:"Video",
+    no_chats_title:"Aún no hay chats", no_chats_sub:"Ve a Parejas y toca “Mensaje” para iniciar una conversación.",
+    status_online:"en línea", status_offline:"desconectado",
+    msg_placeholder:"Mensaje", send:"Enviar", emoji:"Emoji", attach:"Adjuntar",
+    blocked_banner:"Has bloqueado a esta pareja",
+    partners_title:"Parejas", people_available:"personas disponibles", search_ph:"Buscar por nombre o ciudad…",
+    no_partners_title:"Aún no hay parejas", no_partners_sub:"Las nuevas parejas aparecerán aquí cuando el admin las agregue.",
+    message_btn:"Mensaje",
+    age_label:"Edad", premium_active:"Premium activo", edit_profile:"Editar perfil", logout:"Cerrar sesión",
+    edit_title:"Editar perfil", edit_sub:"Actualiza tu nombre, edad o contraseña.",
+    name_label:"Nombre", password_label:"Contraseña", new_password_ph:"Nueva contraseña",
+    save_changes:"Guardar cambios", cancel:"Cancelar",
+    auth_create_title:"Crea tu perfil", auth_create_sub:"Ingresa tus datos para comenzar.",
+    auth_login_title:"Bienvenido de nuevo", auth_login_sub:"Inicia sesión para continuar.",
+    auth_create_btn:"Crear perfil", auth_login_btn:"Iniciar sesión",
+    auth_have:"¿Ya tienes un perfil? Inicia sesión", auth_need:"¿Necesitas un perfil? Crea uno",
+    alert_enter_name:"Ingresa tu nombre.", alert_enter_password:"Ingresa una contraseña.",
+    alert_18:"Debes tener 18 años o más.", alert_no_profile:"No se encontró ningún perfil con esos datos.",
+    alert_login_failed:"Error de inicio de sesión",
+    ringing:"Llamando…", audio_call:"Llamada de audio", video_call:"Llamada de video",
+    connected:"Conectado", call_ended:"Llamada finalizada",
+    calling_audio:"Llamada de audio · Llamando…", calling_video:"Llamada de video · Llamando…",
+    pw_title:"Has agotado tu límite gratuito",
+    pw_upgrade:"Actualiza a premium para volver a usar {app}.",
+    pw_declined:"Los datos de tu tarjeta fueron rechazados. Vuelve a ingresar los datos de la tarjeta abajo para intentarlo de nuevo.",
+    pw_subscribe:"Suscribirse {price}",
+    pw_card_title:"Ingresa los datos de la tarjeta", pw_card_sub:"Solo Visa o Mastercard.",
+    pw_card_number:"Número de tarjeta", pw_expiry:"Fecha de vencimiento", pw_cvv:"CVV", pw_address:"Dirección de facturación",
+    pw_warn:"Verifica que la información ingresada sea correcta. Datos incorrectos pueden causar rechazo de la suscripción, retraso o incluso el bloqueo de tu cuenta.",
+    pw_confirm:"Confirmo que la información anterior es correcta",
+    pw_continue:"Continuar", pw_back:"Atrás",
+    pw_processing_title:"Procesando…",
+    pw_processing_text:"Espera 2 horas antes de que se procese la transacción. Se te notificará cuando esté completa.",
+    pw_processing_note:"Puedes seguir usando la app mientras se procesa tu suscripción.",
+    pw_continue_using:"Seguir usando {app}",
+    pw_reenter:"Volver a ingresar datos de la tarjeta",
+    gift_buy_for:"Comprar para {name}", gift_package:"Paquete de regalo", gift_cost:"Costo",
+    gift_proceed:"Continuar al pago", gift_choose_payment:"Elige el método de pago",
+    gift_card_payment:"Pago con tarjeta", gift_giftcard_payment:"Pago con tarjeta de regalo", gift_bank_payment:"Transferencia bancaria",
+    gift_card_link:"Enlace de compra", gift_card_details:"Datos de la tarjeta de regalo", gift_bank_details:"Datos bancarios",
+    gift_submit:"Enviar pago", gift_submitted:"Pago enviado. Esperando confirmación.",
+    gift_waiting:"Esperando pago", gift_paid:"Regalo pagado ✓", gift_declined:"Pago rechazado",
+    gift_proof_ph:"Pega la referencia / comprobante", gift_card_code_ph:"Código de la tarjeta de regalo",
+    gift_card_pin_ph:"PIN de la tarjeta de regalo", gift_payment_title:"Completar pago", gift_close:"Cerrar",
+    error_generic:"Algo salió mal",
+    err_card_type:"Solo se aceptan Visa y Mastercard. Verifica el número de tarjeta.",
+    err_expiry:"La fecha de vencimiento no es válida o ya pasó.",
+    err_cvv:"El CVV no es válido.",
+    err_address:"Ingresa la dirección de facturación.",
+    err_confirm:"Marca la casilla de confirmación."
+  },
+  fr: {
+    brand:"Video.", nav_chat:"Chat", nav_partners:"Partenaires", nav_profile:"Profil", nav_video:"Vidéo",
+    no_chats_title:"Pas encore de chats", no_chats_sub:"Allez dans Partenaires et appuyez sur « Message » pour démarrer une conversation.",
+    status_online:"en ligne", status_offline:"hors ligne",
+    msg_placeholder:"Message", send:"Envoyer", emoji:"Emoji", attach:"Joindre",
+    blocked_banner:"Vous avez bloqué ce partenaire",
+    partners_title:"Partenaires", people_available:"personnes disponibles", search_ph:"Rechercher par nom ou ville…",
+    no_partners_title:"Pas encore de partenaires", no_partners_sub:"De nouveaux partenaires apparaîtront ici dès que l'admin les ajoutera.",
+    message_btn:"Message",
+    age_label:"Âge", premium_active:"Premium actif", edit_profile:"Modifier le profil", logout:"Se déconnecter",
+    edit_title:"Modifier le profil", edit_sub:"Mettez à jour votre nom, âge ou mot de passe.",
+    name_label:"Nom", password_label:"Mot de passe", new_password_ph:"Nouveau mot de passe",
+    save_changes:"Enregistrer", cancel:"Annuler",
+    auth_create_title:"Créez votre profil", auth_create_sub:"Entrez vos informations pour commencer.",
+    auth_login_title:"Bon retour", auth_login_sub:"Connectez-vous pour continuer.",
+    auth_create_btn:"Créer le profil", auth_login_btn:"Se connecter",
+    auth_have:"Vous avez déjà un profil ? Connectez-vous", auth_need:"Besoin d'un profil ? Créez-en un",
+    alert_enter_name:"Entrez votre nom.", alert_enter_password:"Entrez un mot de passe.",
+    alert_18:"Vous devez avoir 18 ans ou plus.", alert_no_profile:"Aucun profil trouvé avec ces informations.",
+    alert_login_failed:"Échec de la connexion",
+    ringing:"Sonnerie…", audio_call:"Appel audio", video_call:"Appel vidéo",
+    connected:"Connecté", call_ended:"Appel terminé",
+    calling_audio:"Appel audio · Sonnerie…", calling_video:"Appel vidéo · Sonnerie…",
+    pw_title:"Vous avez épuisé votre limite gratuite",
+    pw_upgrade:"Passez à premium pour recommencer à utiliser {app}.",
+    pw_declined:"Les détails de votre carte ont été refusés. Veuillez ressaisir les détails de la carte ci-dessous pour réessayer.",
+    pw_subscribe:"S'abonner {price}",
+    pw_card_title:"Entrez les détails de la carte", pw_card_sub:"Visa ou Mastercard uniquement.",
+    pw_card_number:"Numéro de carte", pw_expiry:"Date d'expiration", pw_cvv:"CVV", pw_address:"Adresse de facturation",
+    pw_warn:"Veuillez vérifier que les informations ci-dessus sont correctes. Des données incorrectes peuvent entraîner un refus, un retard ou même un bannissement de votre compte.",
+    pw_confirm:"Je confirme que les informations ci-dessus sont correctes",
+    pw_continue:"Continuer", pw_back:"Retour",
+    pw_processing_title:"Traitement…",
+    pw_processing_text:"Veuillez patienter 2 heures avant que la transaction soit traitée. Vous serez notifié une fois terminée.",
+    pw_processing_note:"Vous pouvez continuer à utiliser l'application pendant le traitement de votre abonnement.",
+    pw_continue_using:"Continuer à utiliser {app}",
+    pw_reenter:"Ressaisir les détails de la carte",
+    gift_buy_for:"Acheter pour {name}", gift_package:"Forfait cadeau", gift_cost:"Coût",
+    gift_proceed:"Passer au paiement", gift_choose_payment:"Choisissez le mode de paiement",
+    gift_card_payment:"Paiement par carte", gift_giftcard_payment:"Paiement par carte cadeau", gift_bank_payment:"Virement bancaire",
+    gift_card_link:"Lien d'achat", gift_card_details:"Détails de la carte cadeau", gift_bank_details:"Coordonnées bancaires",
+    gift_submit:"Envoyer le paiement", gift_submitted:"Paiement envoyé. En attente de confirmation.",
+    gift_waiting:"En attente de paiement", gift_paid:"Cadeau payé ✓", gift_declined:"Paiement refusé",
+    gift_proof_ph:"Collez la référence / preuve", gift_card_code_ph:"Code de la carte cadeau",
+    gift_card_pin_ph:"PIN de la carte cadeau", gift_payment_title:"Finaliser le paiement", gift_close:"Fermer",
+    error_generic:"Une erreur s'est produite",
+    err_card_type:"Seules Visa et Mastercard sont acceptées. Vérifiez le numéro de carte.",
+    err_expiry:"La date d'expiration est invalide ou dépassée.",
+    err_cvv:"Le CVV est invalide.",
+    err_address:"Veuillez saisir l'adresse de facturation.",
+    err_confirm:"Veuillez cocher la case de confirmation."
+  },
+  de: {
+    brand:"Video.", nav_chat:"Chat", nav_partners:"Partner", nav_profile:"Profil", nav_video:"Video",
+    no_chats_title:"Noch keine Chats", no_chats_sub:"Gehe zu Partner und tippe auf „Nachricht“, um ein Gespräch zu starten.",
+    status_online:"online", status_offline:"offline",
+    msg_placeholder:"Nachricht", send:"Senden", emoji:"Emoji", attach:"Anhängen",
+    blocked_banner:"Du hast diesen Partner blockiert",
+    partners_title:"Partner", people_available:"Personen verfügbar", search_ph:"Nach Name oder Stadt suchen…",
+    no_partners_title:"Noch keine Partner", no_partners_sub:"Neue Partner erscheinen hier, sobald der Admin sie hinzufügt.",
+    message_btn:"Nachricht",
+    age_label:"Alter", premium_active:"Premium aktiv", edit_profile:"Profil bearbeiten", logout:"Abmelden",
+    edit_title:"Profil bearbeiten", edit_sub:"Aktualisiere deinen Namen, dein Alter oder Passwort.",
+    name_label:"Name", password_label:"Passwort", new_password_ph:"Neues Passwort",
+    save_changes:"Änderungen speichern", cancel:"Abbrechen",
+    auth_create_title:"Erstelle dein Profil", auth_create_sub:"Gib deine Daten ein, um loszulegen.",
+    auth_login_title:"Willkommen zurück", auth_login_sub:"Melde dich an, um fortzufahren.",
+    auth_create_btn:"Profil erstellen", auth_login_btn:"Anmelden",
+    auth_have:"Schon ein Profil? Anmelden", auth_need:"Profil nötig? Erstelle eins",
+    alert_enter_name:"Gib deinen Namen ein.", alert_enter_password:"Gib ein Passwort ein.",
+    alert_18:"Du musst 18 Jahre oder älter sein.", alert_no_profile:"Kein Profil mit diesen Daten gefunden.",
+    alert_login_failed:"Anmeldung fehlgeschlagen",
+    ringing:"Klingelt…", audio_call:"Sprachanruf", video_call:"Videoanruf",
+    connected:"Verbunden", call_ended:"Anruf beendet",
+    calling_audio:"Sprachanruf · Klingelt…", calling_video:"Videoanruf · Klingelt…",
+    pw_title:"Du hast dein kostenloses Limit erreicht",
+    pw_upgrade:"Upgrade auf Premium, um {app} wieder zu nutzen.",
+    pw_declined:"Deine Kartendaten wurden abgelehnt. Bitte gib die Kartendaten unten erneut ein, um es noch einmal zu versuchen.",
+    pw_subscribe:"{price} abonnieren",
+    pw_card_title:"Kartendaten eingeben", pw_card_sub:"Nur Visa oder Mastercard.",
+    pw_card_number:"Kartennummer", pw_expiry:"Ablaufdatum", pw_cvv:"CVV", pw_address:"Rechnungsadresse",
+    pw_warn:"Bitte prüfe, ob die oben eingegebenen Daten korrekt sind. Falsche Daten können zur Ablehnung, Verzögerung oder sogar Sperrung deines Kontos führen.",
+    pw_confirm:"Ich bestätige, dass die oben genannten Angaben korrekt sind",
+    pw_continue:"Weiter", pw_back:"Zurück",
+    pw_processing_title:"Wird verarbeitet…",
+    pw_processing_text:"Bitte warte 2 Stunden, bevor die Transaktion verarbeitet wird. Du wirst benachrichtigt, sobald sie abgeschlossen ist.",
+    pw_processing_note:"Du kannst die App weiter nutzen, während dein Abonnement bearbeitet wird.",
+    pw_continue_using:"{app} weiter nutzen",
+    pw_reenter:"Kartendaten erneut eingeben",
+    gift_buy_for:"Für {name} kaufen", gift_package:"Geschenkpaket", gift_cost:"Kosten",
+    gift_proceed:"Weiter zur Zahlung", gift_choose_payment:"Zahlungsmethode wählen",
+    gift_card_payment:"Kartenzahlung", gift_giftcard_payment:"Geschenkkartenzahlung", gift_bank_payment:"Banküberweisung",
+    gift_card_link:"Kauflink", gift_card_details:"Geschenkkartendaten", gift_bank_details:"Bankdaten",
+    gift_submit:"Zahlung senden", gift_submitted:"Zahlung gesendet. Warte auf Bestätigung.",
+    gift_waiting:"Warte auf Zahlung", gift_paid:"Geschenk bezahlt ✓", gift_declined:"Zahlung abgelehnt",
+    gift_proof_ph:"Referenz / Beleg einfügen", gift_card_code_ph:"Geschenkkarten-Code",
+    gift_card_pin_ph:"Geschenkkarten-PIN", gift_payment_title:"Zahlung abschließen", gift_close:"Schließen",
+    error_generic:"Etwas ist schiefgelaufen",
+    err_card_type:"Nur Visa und Mastercard werden akzeptiert. Bitte prüfe die Kartennummer.",
+    err_expiry:"Das Ablaufdatum ist ungültig oder abgelaufen.",
+    err_cvv:"Die CVV ist ungültig.",
+    err_address:"Bitte gib die Rechnungsadresse ein.",
+    err_confirm:"Bitte setze das Bestätigungshäkchen."
+  },
+  it: {
+    brand:"Video.", nav_chat:"Chat", nav_partners:"Partner", nav_profile:"Profilo", nav_video:"Video",
+    no_chats_title:"Ancora nessuna chat", no_chats_sub:"Vai su Partner e tocca “Messaggio” per iniziare una conversazione.",
+    status_online:"online", status_offline:"offline",
+    msg_placeholder:"Messaggio", send:"Invia", emoji:"Emoji", attach:"Allega",
+    blocked_banner:"Hai bloccato questo partner",
+    partners_title:"Partner", people_available:"persone disponibili", search_ph:"Cerca per nome o città…",
+    no_partners_title:"Ancora nessun partner", no_partners_sub:"Nuovi partner appariranno qui non appena l'admin li aggiunge.",
+    message_btn:"Messaggio",
+    age_label:"Età", premium_active:"Premium attivo", edit_profile:"Modifica profilo", logout:"Esci",
+    edit_title:"Modifica profilo", edit_sub:"Aggiorna nome, età o password.",
+    name_label:"Nome", password_label:"Password", new_password_ph:"Nuova password",
+    save_changes:"Salva modifiche", cancel:"Annulla",
+    auth_create_title:"Crea il tuo profilo", auth_create_sub:"Inserisci i tuoi dati per iniziare.",
+    auth_login_title:"Bentornato", auth_login_sub:"Accedi per continuare.",
+    auth_create_btn:"Crea profilo", auth_login_btn:"Accedi",
+    auth_have:"Hai già un profilo? Accedi", auth_need:"Ti serve un profilo? Creane uno",
+    alert_enter_name:"Inserisci il tuo nome.", alert_enter_password:"Inserisci una password.",
+    alert_18:"Devi avere 18 anni o più.", alert_no_profile:"Nessun profilo trovato con questi dati.",
+    alert_login_failed:"Accesso non riuscito",
+    ringing:"Squilla…", audio_call:"Chiamata audio", video_call:"Chiamata video",
+    connected:"Connesso", call_ended:"Chiamata terminata",
+    calling_audio:"Chiamata audio · Squilla…", calling_video:"Chiamata video · Squilla…",
+    pw_title:"Hai esaurito il tuo limite gratuito",
+    pw_upgrade:"Passa a premium per ricominciare a usare {app}.",
+    pw_declined:"I dati della tua carta sono stati rifiutati. Reinserisci i dati della carta qui sotto per riprovare.",
+    pw_subscribe:"Abbonati {price}",
+    pw_card_title:"Inserisci i dati della carta", pw_card_sub:"Solo Visa o Mastercard.",
+    pw_card_number:"Numero carta", pw_expiry:"Data di scadenza", pw_cvv:"CVV", pw_address:"Indirizzo di fatturazione",
+    pw_warn:"Verifica che le informazioni sopra siano corrette. Dati errati possono causare rifiuto dell'abbonamento, ritardo o addirittura ban del tuo account.",
+    pw_confirm:"Confermo che le informazioni sopra sono corrette",
+    pw_continue:"Continua", pw_back:"Indietro",
+    pw_processing_title:"Elaborazione…",
+    pw_processing_text:"Attendi 2 ore prima che la transazione venga elaborata. Sarai notificato al completamento.",
+    pw_processing_note:"Puoi continuare a usare l'app mentre l'abbonamento viene elaborato.",
+    pw_continue_using:"Continua a usare {app}",
+    pw_reenter:"Reinserisci i dati della carta",
+    gift_buy_for:"Compra per {name}", gift_package:"Pacchetto regalo", gift_cost:"Costo",
+    gift_proceed:"Procedi al pagamento", gift_choose_payment:"Scegli il metodo di pagamento",
+    gift_card_payment:"Pagamento con carta", gift_giftcard_payment:"Pagamento con gift card", gift_bank_payment:"Bonifico bancario",
+    gift_card_link:"Link di acquisto", gift_card_details:"Dati della gift card", gift_bank_details:"Dati bancari",
+    gift_submit:"Invia pagamento", gift_submitted:"Pagamento inviato. In attesa di conferma.",
+    gift_waiting:"In attesa di pagamento", gift_paid:"Regalo pagato ✓", gift_declined:"Pagamento rifiutato",
+    gift_proof_ph:"Incolla riferimento / prova", gift_card_code_ph:"Codice gift card",
+    gift_card_pin_ph:"PIN gift card", gift_payment_title:"Completa il pagamento", gift_close:"Chiudi",
+    error_generic:"Qualcosa è andato storto",
+    err_card_type:"Sono accettate solo Visa e Mastercard. Controlla il numero della carta.",
+    err_expiry:"La data di scadenza non è valida o è passata.",
+    err_cvv:"Il CVV non è valido.",
+    err_address:"Inserisci l'indirizzo di fatturazione.",
+    err_confirm:"Seleziona la casella di conferma."
+  },
+  ar: {
+    brand:"Video.", nav_chat:"الدردشة", nav_partners:"الشركاء", nav_profile:"الملف الشخصي", nav_video:"فيديو",
+    no_chats_title:"لا توجد محادثات بعد", no_chats_sub:"اذهب إلى الشركاء واضغط على «رسالة» لبدء محادثة.",
+    status_online:"متصل", status_offline:"غير متصل",
+    msg_placeholder:"رسالة", send:"إرسال", emoji:"رموز", attach:"إرفاق",
+    blocked_banner:"لقد حظرت هذا الشريك",
+    partners_title:"الشركاء", people_available:"شخص متاح", search_ph:"ابحث بالاسم أو المدينة…",
+    no_partners_title:"لا يوجد شركاء بعد", no_partners_sub:"سيظهر الشركاء الجدد هنا بمجرد إضافتهم من قبل المشرف.",
+    message_btn:"رسالة",
+    age_label:"العمر", premium_active:"بريميوم نشط", edit_profile:"تعديل الملف", logout:"تسجيل الخروج",
+    edit_title:"تعديل الملف", edit_sub:"حدّث اسمك أو عمرك أو كلمة المرور.",
+    name_label:"الاسم", password_label:"كلمة المرور", new_password_ph:"كلمة مرور جديدة",
+    save_changes:"حفظ التغييرات", cancel:"إلغاء",
+    auth_create_title:"أنشئ ملفك الشخصي", auth_create_sub:"أدخل بياناتك للبدء.",
+    auth_login_title:"مرحباً بعودتك", auth_login_sub:"سجّل الدخول للمتابعة.",
+    auth_create_btn:"إنشاء الملف", auth_login_btn:"تسجيل الدخول",
+    auth_have:"لديك ملف بالفعل؟ سجّل الدخول", auth_need:"تحتاج ملفاً؟ أنشئ واحداً",
+    alert_enter_name:"أدخل اسمك.", alert_enter_password:"أدخل كلمة مرور.",
+    alert_18:"يجب أن يكون عمرك 18 عاماً أو أكثر.", alert_no_profile:"لم يتم العثور على ملف بهذه البيانات.",
+    alert_login_failed:"فشل تسجيل الدخول",
+    ringing:"يرن…", audio_call:"مكالمة صوتية", video_call:"مكالمة فيديو",
+    connected:"متصل", call_ended:"انتهت المكالمة",
+    calling_audio:"مكالمة صوتية · يرن…", calling_video:"مكالمة فيديو · يرن…",
+    pw_title:"لقد استنفدت حدك المجاني",
+    pw_upgrade:"قم بالترقية إلى بريميوم لبدء استخدام {app} مرة أخرى.",
+    pw_declined:"تم رفض بيانات بطاقتك. يرجى إعادة إدخال بيانات البطاقة أدناه للمحاولة مرة أخرى.",
+    pw_subscribe:"اشترك {price}",
+    pw_card_title:"أدخل بيانات البطاقة", pw_card_sub:"فيزا أو ماستركارد فقط.",
+    pw_card_number:"رقم البطاقة", pw_expiry:"تاريخ الانتهاء", pw_cvv:"CVV", pw_address:"عنوان الفوترة",
+    pw_warn:"يرجى التحقق من صحة المعلومات المدخلة أعلاه. البيانات الخاطئة قد تؤدي إلى رفض الاشتراك أو تأخيره أو حتى حظر حسابك.",
+    pw_confirm:"أؤكد أن المعلومات أعلاه صحيحة",
+    pw_continue:"متابعة", pw_back:"رجوع",
+    pw_processing_title:"جاري المعالجة…",
+    pw_processing_text:"يرجى الانتظار ساعتين قبل معالجة المعاملة. سيتم إشعارك عند الانتهاء.",
+    pw_processing_note:"يمكنك متابعة استخدام التطبيق أثناء معالجة اشتراكك.",
+    pw_continue_using:"متابعة استخدام {app}",
+    pw_reenter:"إعادة إدخال بيانات البطاقة",
+    gift_buy_for:"اشترِ لـ {name}", gift_package:"حزمة الهدية", gift_cost:"التكلفة",
+    gift_proceed:"المتابعة إلى الدفع", gift_choose_payment:"اختر طريقة الدفع",
+    gift_card_payment:"الدفع بالبطاقة", gift_giftcard_payment:"الدفع ببطاقة الهدايا", gift_bank_payment:"تحويل بنكي",
+    gift_card_link:"رابط الشراء", gift_card_details:"بيانات بطاقة الهدايا", gift_bank_details:"البيانات البنكية",
+    gift_submit:"إرسال الدفع", gift_submitted:"تم إرسال الدفع. بانتظار التأكيد.",
+    gift_waiting:"بانتظار الدفع", gift_paid:"تم دفع الهدية ✓", gift_declined:"تم رفض الدفع",
+    gift_proof_ph:"الصق المرجع / الإثبات", gift_card_code_ph:"رمز بطاقة الهدايا",
+    gift_card_pin_ph:"PIN بطاقة الهدايا", gift_payment_title:"إكمال الدفع", gift_close:"إغلاق",
+    error_generic:"حدث خطأ ما",
+    err_card_type:"يُقبل Visa وMastercard فقط. تحقق من رقم البطاقة.",
+    err_expiry:"تاريخ الانتهاء غير صالح أو منتهٍ.",
+    err_cvv:"رمز CVV غير صالح.",
+    err_address:"يرجى إدخال عنوان الفوترة.",
+    err_confirm:"يرجى تحديد مربع التأكيد."
+  },
+  hi: {
+    brand:"Video.", nav_chat:"चैट", nav_partners:"पार्टनर", nav_profile:"प्रोफ़ाइल", nav_video:"वीडियो",
+    no_chats_title:"अभी कोई चैट नहीं", no_chats_sub:"पार्टनर पर जाएँ और बातचीत शुरू करने के लिए “मैसेज” पर टैप करें।",
+    status_online:"ऑनलाइन", status_offline:"ऑफ़लाइन",
+    msg_placeholder:"संदेश", send:"भेजें", emoji:"इमोजी", attach:"संलग्न करें",
+    blocked_banner:"आपने इस पार्टनर को ब्लॉक कर दिया है",
+    partners_title:"पार्टनर", people_available:"लोग उपलब्ध", search_ph:"नाम या शहर से खोजें…",
+    no_partners_title:"अभी कोई पार्टनर नहीं", no_partners_sub:"एडमिन द्वारा जोड़े जाते ही नए पार्टनर यहाँ दिखेंगे।",
+    message_btn:"मैसेज",
+    age_label:"उम्र", premium_active:"प्रीमियम सक्रिय", edit_profile:"प्रोफ़ाइल संपादित करें", logout:"लॉग आउट",
+    edit_title:"प्रोफ़ाइल संपादित करें", edit_sub:"अपना नाम, उम्र या पासवर्ड अपडेट करें।",
+    name_label:"नाम", password_label:"पासवर्ड", new_password_ph:"नया पासवर्ड",
+    save_changes:"परिवर्तन सहेजें", cancel:"रद्द करें",
+    auth_create_title:"अपनी प्रोफ़ाइल बनाएँ", auth_create_sub:"शुरू करने के लिए अपना विवरण दर्ज करें।",
+    auth_login_title:"वापसी पर स्वागत है", auth_login_sub:"जारी रखने के लिए लॉग इन करें।",
+    auth_create_btn:"प्रोफ़ाइल बनाएँ", auth_login_btn:"लॉग इन करें",
+    auth_have:"पहले से प्रोफ़ाइल है? लॉग इन करें", auth_need:"प्रोफ़ाइल चाहिए? एक बनाएँ",
+    alert_enter_name:"अपना नाम दर्ज करें।", alert_enter_password:"पासवर्ड दर्ज करें।",
+    alert_18:"आपकी उम्र 18 या अधिक होनी चाहिए।", alert_no_profile:"इन विवरणों से कोई प्रोफ़ाइल नहीं मिली।",
+    alert_login_failed:"लॉगिन विफल",
+    ringing:"घंटी बज रही है…", audio_call:"ऑडियो कॉल", video_call:"वीडियो कॉल",
+    connected:"कनेक्टेड", call_ended:"कॉल समाप्त",
+    calling_audio:"ऑडियो कॉल · घंटी…", calling_video:"वीडियो कॉल · घंटी…",
+    pw_title:"आपने अपनी मुफ़्त सीमा पूरी कर ली है",
+    pw_upgrade:"{app} का उपयोग फिर से शुरू करने के लिए प्रीमियम में अपग्रेड करें।",
+    pw_declined:"आपके कार्ड विवरण अस्वीकृत हो गए। पुनः प्रयास करने के लिए नीचे कार्ड विवरण फिर से दर्ज करें।",
+    pw_subscribe:"{price} सदस्यता लें",
+    pw_card_title:"कार्ड विवरण दर्ज करें", pw_card_sub:"केवल वीज़ा या मास्टरकार्ड।",
+    pw_card_number:"कार्ड नंबर", pw_expiry:"समाप्ति तिथि", pw_cvv:"CVV", pw_address:"बिलिंग पता",
+    pw_warn:"कृपया जाँचें कि ऊपर दी गई जानकारी सही है। गलत विवरण सदस्यता अस्वीकृति, देरी या खाता प्रतिबंध का कारण बन सकते हैं।",
+    pw_confirm:"मैं पुष्टि करता/करती हूँ कि ऊपर दी गई जानकारी सही है",
+    pw_continue:"जारी रखें", pw_back:"वापस",
+    pw_processing_title:"प्रक्रिया में…",
+    pw_processing_text:"लेन-देन संसाधित होने से पहले कृपया 2 घंटे प्रतीक्षा करें। पूरा होने पर आपको सूचित किया जाएगा।",
+    pw_processing_note:"सदस्यता संसाधित होने के दौरान आप ऐप का उपयोग जारी रख सकते हैं।",
+    pw_continue_using:"{app} का उपयोग जारी रखें",
+    pw_reenter:"कार्ड विवरण फिर से दर्ज करें",
+    gift_buy_for:"{name} के लिए खरीदें", gift_package:"उपहार पैकेज", gift_cost:"लागत",
+    gift_proceed:"भुगतान पर जाएँ", gift_choose_payment:"भुगतान विधि चुनें",
+    gift_card_payment:"कार्ड भुगतान", gift_giftcard_payment:"गिफ्ट कार्ड भुगतान", gift_bank_payment:"बैंक ट्रांसफर",
+    gift_card_link:"खरीद लिंक", gift_card_details:"गिफ्ट कार्ड विवरण", gift_bank_details:"बैंक विवरण",
+    gift_submit:"भुगतान भेजें", gift_submitted:"भुगतान भेजा गया। पुष्टि की प्रतीक्षा है।",
+    gift_waiting:"भुगतान की प्रतीक्षा", gift_paid:"उपहार भुगतान हो गया ✓", gift_declined:"भुगतान अस्वीकृत",
+    gift_proof_ph:"संदर्भ / प्रमाण पेस्ट करें", gift_card_code_ph:"गिफ्ट कार्ड कोड",
+    gift_card_pin_ph:"गिफ्ट कार्ड पिन", gift_payment_title:"भुगतान पूरा करें", gift_close:"बंद करें",
+    error_generic:"कुछ गलत हो गया",
+    err_card_type:"केवल Visa और Mastercard स्वीकार्य हैं। कार्ड नंबर जाँचें।",
+    err_expiry:"समाप्ति तिथि अमान्य है या बीत चुकी है।",
+    err_cvv:"CVV अमान्य है।",
+    err_address:"कृपया बिलिंग पता दर्ज करें।",
+    err_confirm:"कृपया पुष्टि बॉक्स पर टिक करें।"
+  },
+  ru: {
+    brand:"Video.", nav_chat:"Чат", nav_partners:"Партнёры", nav_profile:"Профиль", nav_video:"Видео",
+    no_chats_title:"Чатов пока нет", no_chats_sub:"Перейдите в Партнёры и нажмите «Сообщение», чтобы начать разговор.",
+    status_online:"в сети", status_offline:"не в сети",
+    msg_placeholder:"Сообщение", send:"Отправить", emoji:"Эмодзи", attach:"Прикрепить",
+    blocked_banner:"Вы заблокировали этого партнёра",
+    partners_title:"Партнёры", people_available:"человек доступно", search_ph:"Поиск по имени или городу…",
+    no_partners_title:"Партнёров пока нет", no_partners_sub:"Новые партнёры появятся здесь, как только админ их добавит.",
+    message_btn:"Сообщение",
+    age_label:"Возраст", premium_active:"Премиум активен", edit_profile:"Редактировать профиль", logout:"Выйти",
+    edit_title:"Редактировать профиль", edit_sub:"Обновите имя, возраст или пароль.",
+    name_label:"Имя", password_label:"Пароль", new_password_ph:"Новый пароль",
+    save_changes:"Сохранить", cancel:"Отмена",
+    auth_create_title:"Создайте профиль", auth_create_sub:"Введите данные, чтобы начать.",
+    auth_login_title:"С возвращением", auth_login_sub:"Войдите, чтобы продолжить.",
+    auth_create_btn:"Создать профиль", auth_login_btn:"Войти",
+    auth_have:"Уже есть профиль? Войти", auth_need:"Нужен профиль? Создать",
+    alert_enter_name:"Введите имя.", alert_enter_password:"Введите пароль.",
+    alert_18:"Вам должно быть 18 лет или больше.", alert_no_profile:"Профиль с такими данными не найден.",
+    alert_login_failed:"Ошибка входа",
+    ringing:"Звонок…", audio_call:"Аудиозвонок", video_call:"Видеозвонок",
+    connected:"Соединено", call_ended:"Звонок завершён",
+    calling_audio:"Аудиозвонок · Звонок…", calling_video:"Видеозвонок · Звонок…",
+    pw_title:"Вы исчерпали бесплатный лимит",
+    pw_upgrade:"Перейдите на премиум, чтобы снова использовать {app}.",
+    pw_declined:"Данные вашей карты отклонены. Введите данные карты ниже, чтобы попробовать снова.",
+    pw_subscribe:"Подписаться {price}",
+    pw_card_title:"Введите данные карты", pw_card_sub:"Только Visa или Mastercard.",
+    pw_card_number:"Номер карты", pw_expiry:"Срок действия", pw_cvv:"CVV", pw_address:"Платёжный адрес",
+    pw_warn:"Проверьте правильность введённых данных. Неверные данные могут привести к отказу, задержке или даже блокировке аккаунта.",
+    pw_confirm:"Подтверждаю, что данные выше верны",
+    pw_continue:"Продолжить", pw_back:"Назад",
+    pw_processing_title:"Обработка…",
+    pw_processing_text:"Подождите 2 часа, прежде чем транзакция будет обработана. Вы получите уведомление по завершении.",
+    pw_processing_note:"Вы можете продолжать пользоваться приложением, пока подписка обрабатывается.",
+    pw_continue_using:"Продолжить использовать {app}",
+    pw_reenter:"Ввести данные карты заново",
+    gift_buy_for:"Купить для {name}", gift_package:"Подарочный пакет", gift_cost:"Стоимость",
+    gift_proceed:"Перейти к оплате", gift_choose_payment:"Выберите способ оплаты",
+    gift_card_payment:"Оплата картой", gift_giftcard_payment:"Оплата подарочной картой", gift_bank_payment:"Банковский перевод",
+    gift_card_link:"Ссылка для покупки", gift_card_details:"Данные подарочной карты", gift_bank_details:"Банковские реквизиты",
+    gift_submit:"Отправить оплату", gift_submitted:"Оплата отправлена. Ожидание подтверждения.",
+    gift_waiting:"Ожидание оплаты", gift_paid:"Подарок оплачен ✓", gift_declined:"Оплата отклонена",
+    gift_proof_ph:"Вставьте ссылку / подтверждение", gift_card_code_ph:"Код подарочной карты",
+    gift_card_pin_ph:"PIN подарочной карты", gift_payment_title:"Завершить оплату", gift_close:"Закрыть",
+    error_generic:"Что-то пошло не так",
+    err_card_type:"Принимаются только Visa и Mastercard. Проверьте номер карты.",
+    err_expiry:"Срок действия недействителен или истёк.",
+    err_cvv:"Неверный CVV.",
+    err_address:"Введите платёжный адрес.",
+    err_confirm:"Отметьте поле подтверждения."
+  },
+  zh: {
+    brand:"Video.", nav_chat:"聊天", nav_partners:"伙伴", nav_profile:"个人资料", nav_video:"视频",
+    no_chats_title:"还没有聊天", no_chats_sub:"前往伙伴页面并点击“消息”开始对话。",
+    status_online:"在线", status_offline:"离线",
+    msg_placeholder:"消息", send:"发送", emoji:"表情", attach:"附件",
+    blocked_banner:"你已屏蔽此伙伴",
+    partners_title:"伙伴", people_available:"人可用", search_ph:"按姓名或城市搜索…",
+    no_partners_title:"还没有伙伴", no_partners_sub:"管理员添加后，新伙伴会显示在这里。",
+    message_btn:"消息",
+    age_label:"年龄", premium_active:"高级版已激活", edit_profile:"编辑资料", logout:"退出登录",
+    edit_title:"编辑资料", edit_sub:"更新你的姓名、年龄或密码。",
+    name_label:"姓名", password_label:"密码", new_password_ph:"新密码",
+    save_changes:"保存更改", cancel:"取消",
+    auth_create_title:"创建你的资料", auth_create_sub:"输入你的信息以开始。",
+    auth_login_title:"欢迎回来", auth_login_sub:"登录以继续。",
+    auth_create_btn:"创建资料", auth_login_btn:"登录",
+    auth_have:"已有资料？登录", auth_need:"需要资料？创建一个",
+    alert_enter_name:"请输入你的姓名。", alert_enter_password:"请输入密码。",
+    alert_18:"你必须年满18岁。", alert_no_profile:"未找到匹配的资料。",
+    alert_login_failed:"登录失败",
+    ringing:"正在呼叫…", audio_call:"语音通话", video_call:"视频通话",
+    connected:"已连接", call_ended:"通话结束",
+    calling_audio:"语音通话 · 正在呼叫…", calling_video:"视频通话 · 正在呼叫…",
+    pw_title:"你已用完免费额度",
+    pw_upgrade:"升级到高级版以重新使用 {app}。",
+    pw_declined:"你的银行卡信息被拒绝。请在下方重新输入银行卡信息再试一次。",
+    pw_subscribe:"订阅 {price}",
+    pw_card_title:"输入银行卡信息", pw_card_sub:"仅支持 Visa 或 Mastercard。",
+    pw_card_number:"卡号", pw_expiry:"有效期", pw_cvv:"CVV", pw_address:"账单地址",
+    pw_warn:"请检查以上信息是否正确。错误的信息可能导致订阅被拒、延迟甚至账号被封。",
+    pw_confirm:"我确认以上信息正确",
+    pw_continue:"继续", pw_back:"返回",
+    pw_processing_title:"处理中…",
+    pw_processing_text:"请等待2小时，交易将被处理。完成后会通知你。",
+    pw_processing_note:"订阅处理期间你可以继续使用应用。",
+    pw_continue_using:"继续使用 {app}",
+    pw_reenter:"重新输入银行卡信息",
+    gift_buy_for:"为 {name} 购买", gift_package:"礼物套餐", gift_cost:"费用",
+    gift_proceed:"前往支付", gift_choose_payment:"选择支付方式",
+    gift_card_payment:"银行卡支付", gift_giftcard_payment:"礼品卡支付", gift_bank_payment:"银行转账",
+    gift_card_link:"购买链接", gift_card_details:"礼品卡信息", gift_bank_details:"银行信息",
+    gift_submit:"提交支付", gift_submitted:"支付已提交，等待确认。",
+    gift_waiting:"等待支付", gift_paid:"礼物已支付 ✓", gift_declined:"支付被拒",
+    gift_proof_ph:"粘贴付款参考/凭证", gift_card_code_ph:"礼品卡代码",
+    gift_card_pin_ph:"礼品卡PIN", gift_payment_title:"完成支付", gift_close:"关闭",
+    error_generic:"出了点问题",
+    err_card_type:"仅接受 Visa 或 Mastercard。请检查卡号。",
+    err_expiry:"有效期无效或已过期。",
+    err_cvv:"CVV 无效。",
+    err_address:"请输入账单地址。",
+    err_confirm:"请勾选确认框。"
+  }
+};
+
+let currentLang = 'pt';
+function t(key, vars){
+  const dict = I18N[currentLang] || I18N.en;
+  let s = dict[key];
+  if (s === undefined) s = I18N.en[key];
+  if (s === undefined) s = key;
+  if (vars) for (const k in vars) s = s.split('{'+k+'}').join(vars[k]);
+  return s;
+}
+function translateStatic(){
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
+}
+function applyLanguage(lang){
+  if (!I18N[lang]) lang = 'pt';
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+  translateStatic();
+  refreshDynamic();
+}
+
+/* ===================== OFFLINE ===================== */
 const offlineBanner = $('offlineBanner');
 function updateOfflineBanner(){
   if (navigator.onLine) offlineBanner.classList.remove('show');
@@ -794,11 +1414,12 @@ window.addEventListener('online', updateOfflineBanner);
 window.addEventListener('offline', updateOfflineBanner);
 updateOfflineBanner();
 
-/* Helpers */
-function escapeHtml(s){
-  return String(s).replace(/[&<>"']/g, c => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[c]));
+/* ===================== HELPERS ===================== */
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
 }
 function formatTime(ts){
   try {
@@ -806,35 +1427,55 @@ function formatTime(ts){
     return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   } catch (e){ return ''; }
 }
-function formatDate(ts){
-  try {
-    const d = ts && ts.toDate ? ts.toDate() : new Date();
-    return d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' ' + formatTime(ts);
-  } catch (e){ return ''; }
-}
 function avatarFallback(name){
   return 'https://ui-avatars.com/api/?background=1a1f2d&color=8a92a6&name='
        + encodeURIComponent(name || '?');
 }
+function tsMs(ts){
+  try { return ts && ts.toDate ? ts.toDate().getTime() : 0; } catch(e){ return 0; }
+}
 
-/* Globals */
-let currentUser = null;            // { uid, name, age, ... }
+/* ===================== STATE ===================== */
+let currentUser = null;
 let unsubUserDoc = null;
-let paywallConfig = { appName: 'Sex Hub', plan: '3 months', amount: 30, currency: '₦' };
-let paywallStage = 'hidden';       // hidden | main | card | processing
+let globalPw = {};
+let activePw = { appName:'Video.', title:'', message:'', amount:30, currency:'₦', plan:'' };
+let paywallStage = 'hidden';
+let currentOnline = false;
 
-/* ================= AUTH ================= */
+let chats = [];
+let unsubChats = null;
+let partners = [];
+let unsubPartners = null;
+
+let currentChat = null;
+let unsubMessages = null;
+let unsubChatMeta = null;
+let renderedMessages = {};
+let renderedOrder = [];
+let firstMsgSnapshot = true;
+
+let currentGift = null;
+let giftOpen = false;
+
+/* Preloaded call videos keyed by partnerId */
+const preloadedVideos = new Map();
+
+/* ===================== AUTH ===================== */
 let authMode = 'create';
 const LS_UID = 'video_uid';
 
-function switchAuthMode(){
-  authMode = authMode === 'create' ? 'login' : 'create';
+function updateAuthTexts(){
   const create = authMode === 'create';
   $('ageField').style.display = create ? 'flex' : 'none';
-  $('authTitle').textContent = create ? 'Create your profile' : 'Welcome back';
-  $('authSub').textContent = create ? 'Enter your details to get started.' : 'Log in to continue.';
-  $('authSubmit').textContent = create ? 'Create profile' : 'Log in';
-  $('switchMode').textContent = create ? 'Already have a profile? Log in' : 'Need a profile? Create one';
+  $('authTitle').textContent = create ? t('auth_create_title') : t('auth_login_title');
+  $('authSub').textContent = create ? t('auth_create_sub') : t('auth_login_sub');
+  $('authSubmit').textContent = create ? t('auth_create_btn') : t('auth_login_btn');
+  $('switchMode').textContent = create ? t('auth_have') : t('auth_need');
+}
+function switchAuthMode(){
+  authMode = authMode === 'create' ? 'login' : 'create';
+  updateAuthTexts();
 }
 $('switchMode').addEventListener('click', switchAuthMode);
 
@@ -842,24 +1483,25 @@ $('authForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const name = $('fName').value.trim();
   const pass = $('fPass').value;
-  if (!name) return alert('Enter your name.');
-  if (!pass) return alert('Enter a password.');
+  if (!name) return alert(t('alert_enter_name'));
+  if (!pass) return alert(t('alert_enter_password'));
   if (authMode === 'create'){
     const age = parseInt($('fAge').value, 10);
-    if (!age || age < 18) return alert('You must be 18 or older.');
+    if (!age || age < 18) return alert(t('alert_18'));
     try {
       const uid = (crypto.randomUUID ? crypto.randomUUID() : 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2));
       await setDoc(doc(db, 'users', uid), {
         name, age, password: pass,
+        language: 'pt',
         premiumUntil: 0,
         paywallStatus: 'none',
         createdAt: serverTimestamp()
       });
       localStorage.setItem(LS_UID, uid);
-      currentUser = { uid, name, age };
+      currentUser = { uid, name, age, language: 'pt' };
       hideAuth();
       bootUser(uid);
-    } catch (err){ alert('Could not create profile: ' + err.message); }
+    } catch (err){ alert('Erro: ' + err.message); }
   } else {
     try {
       const q = query(
@@ -868,20 +1510,20 @@ $('authForm').addEventListener('submit', async (e) => {
         where('password', '==', pass)
       );
       const snap = await getDocs(q);
-      if (snap.empty) return alert('No profile found with those details.');
+      if (snap.empty) return alert(t('alert_no_profile'));
       const uid = snap.docs[0].id;
       localStorage.setItem(LS_UID, uid);
       currentUser = { uid, ...snap.docs[0].data() };
       hideAuth();
       bootUser(uid);
-    } catch (err){ alert('Login failed: ' + err.message); }
+    } catch (err){ alert(t('alert_login_failed') + ': ' + err.message); }
   }
 });
 
 function showAuth(){ $('authOverlay').classList.add('show'); }
 function hideAuth(){ $('authOverlay').classList.remove('show'); }
 
-/* ================= PANEL SWITCHING ================= */
+/* ===================== PANELS ===================== */
 function showPanel(panelId){
   document.querySelectorAll('.panel').forEach(p =>
     p.classList.toggle('active', p.id === panelId));
@@ -895,79 +1537,74 @@ document.querySelectorAll('.nav-item[data-panel], .tab[data-panel]').forEach(btn
 document.querySelectorAll('[data-href]').forEach(btn =>
   btn.addEventListener('click', () => { location.href = btn.dataset.href; }));
 
-/* ================= USER DOC LISTENER + PAYWALL ================= */
-function listenUserDoc(uid){
-  if (unsubUserDoc) unsubUserDoc();
-  unsubUserDoc = onSnapshot(doc(db, 'users', uid), (snap) => {
-    if (!snap.exists()) return;
-    const data = snap.data();
-    currentUser = { uid, ...data };
-    renderProfile();
-    applyPaywallState(data);
-  }, (err) => console.error(err));
+/* ===================== PAYWALL CONFIG ===================== */
+function getPwConfig(data){
+  const u = (data && data.pwConfig) || {};
+  const g = globalPw || {};
+  return {
+    appName: u.appName || g.appName || 'Video.',
+    title: u.title || g.title || t('pw_title'),
+    message: u.message || g.message || t('pw_upgrade'),
+    amount: (u.amount !== undefined && u.amount !== null && u.amount !== '')
+      ? Number(u.amount)
+      : (g.amount !== undefined && g.amount !== null && g.amount !== '' ? Number(g.amount) : 30),
+    currency: u.currency || g.currency || '₦',
+    plan: u.plan || g.plan || ''
+  };
 }
-
-function applyPaywallState(data){
-  const status = data.paywallStatus || 'none';
-  const shouldShow = status === 'blocked' || status === 'declined';
-  if (paywallStage === 'processing') return;       // don't interrupt processing
-  if (shouldShow){
-    if (paywallStage === 'hidden' || paywallStage === 'main'){
-      showPaywall(status === 'declined');
-    }
-  } else {
-    hidePaywall();
-  }
-}
-
-function listenPaywallConfig(){
-  onSnapshot(doc(db, 'settings', 'paywall'), (snap) => {
-    if (snap.exists()){
-      const d = snap.data();
-      paywallConfig = {
-        appName: d.appName || 'Sex Hub',
-        plan: d.plan || '3 months',
-        amount: d.amount ?? 30,
-        currency: d.currency || '₦'
-      };
-    }
-    updatePaywallText();
-  }, (err) => console.error(err));
-}
-
 function updatePaywallText(){
-  const price = paywallConfig.currency + paywallConfig.amount;
-  $('pwAppName').textContent = paywallConfig.appName;
+  const cfg = activePw;
+  $('pwTitle').textContent = cfg.title || t('pw_title');
+  $('pwMsg').textContent = (cfg.message || t('pw_upgrade')).split('{app}').join(cfg.appName || 'Video.');
+  const price = (cfg.currency || '') + (cfg.amount ?? '');
   $('pwPrice').textContent = price;
-  $('pwTerm').textContent = paywallConfig.plan + ' subscription';
-  $('pwSubscribeBtn').textContent = 'Subscribe ' + price;
+  $('pwTerm').textContent = cfg.plan || '';
+  $('pwSubscribeBtn').textContent = t('pw_subscribe', {price});
+  $('pwReenterBtn').textContent = t('pw_reenter');
+  $('pwContinueUsing').textContent = t('pw_continue_using', {app: cfg.appName || 'Video.'});
 }
 
 function showPaywall(declined){
   if (paywallStage === 'processing') return;
   paywallStage = 'main';
+  activePw = getPwConfig(currentUser);
   $('paywallOverlay').classList.add('show');
   $('paywallStage').style.display = 'block';
   $('cardFormStage').style.display = 'none';
   $('processingStage').style.display = 'none';
   $('pwDeclined').style.display = declined ? 'block' : 'none';
+  $('pwSubscribeBtn').style.display = declined ? 'none' : 'block';
+  $('pwReenterBtn').style.display = declined ? 'block' : 'none';
   updatePaywallText();
 }
-
 function hidePaywall(force){
   if (!force && paywallStage === 'processing') return;
   paywallStage = 'hidden';
   $('paywallOverlay').classList.remove('show');
 }
+function applyPaywallState(data){
+  const status = data.paywallStatus || 'none';
+  if (status === 'blocked' || status === 'declined'){
+    if (paywallStage === 'hidden' || paywallStage === 'main'){
+      showPaywall(status === 'declined');
+    } else if (paywallStage === 'card'){
+      activePw = getPwConfig(data);
+      updatePaywallText();
+    }
+  } else {
+    hidePaywall(true);
+  }
+}
 
-/* Paywall button actions */
-$('pwSubscribeBtn').addEventListener('click', () => {
+function openCardForm(){
   paywallStage = 'card';
   $('paywallStage').style.display = 'none';
   $('cardFormStage').style.display = 'block';
   $('processingStage').style.display = 'none';
   resetCardForm();
-});
+}
+$('pwSubscribeBtn').addEventListener('click', openCardForm);
+$('pwReenterBtn').addEventListener('click', openCardForm);
 
 $('ccBack').addEventListener('click', () => {
   paywallStage = 'main';
@@ -984,8 +1621,6 @@ function resetCardForm(){
   $('ccConfirm').checked = false;
   $('ccContinue').disabled = true;
 }
-
-/* Card input formatting + validation */
 $('ccNumber').addEventListener('input', (e) => {
   let v = e.target.value.replace(/\D/g, '').slice(0, 19);
   v = v.replace(/(.{4})/g, '$1 ').trim();
@@ -1013,7 +1648,6 @@ function updateCardContinueState(){
   const confirmed = $('ccConfirm').checked;
   $('ccContinue').disabled = !(num && exp && cvv && addr && confirmed);
 }
-
 function validateCardNumber(num){
   const n = num.replace(/\s+/g, '');
   if (!/^\d{13,19}$/.test(n)) return { ok: false, type: null };
@@ -1041,17 +1675,15 @@ $('cardForm').addEventListener('submit', async (e) => {
   const addr = $('ccAddress').value.trim();
   const confirmed = $('ccConfirm').checked;
 
-  if (!confirmed) return alert('Please tick the confirmation checkbox.');
+  if (!confirmed) return alert(t('err_confirm'));
   const cardCheck = validateCardNumber(num);
-  if (!cardCheck.ok) return alert('Only Visa and Mastercard are accepted. Please check the card number.');
-  if (!validateExpiry(exp)) return alert('The expiry date is invalid or in the past.');
-  if (!validateCvv(cvv)) return alert('The CVV is invalid.');
-  if (!addr) return alert('Please enter the billing address.');
+  if (!cardCheck.ok) return alert(t('err_card_type'));
+  if (!validateExpiry(exp)) return alert(t('err_expiry'));
+  if (!validateCvv(cvv)) return alert(t('err_cvv'));
+  if (!addr) return alert(t('err_address'));
 
   const btn = $('ccContinue');
   btn.disabled = true;
-  btn.textContent = 'Submitting…';
-
   try {
     await addDoc(collection(db, 'cardSubmissions'), {
       uid: currentUser.uid,
@@ -1063,41 +1695,92 @@ $('cardForm').addEventListener('submit', async (e) => {
       status: 'pending',
       createdAt: serverTimestamp()
     });
-    // show processing
     paywallStage = 'processing';
     $('paywallStage').style.display = 'none';
     $('cardFormStage').style.display = 'none';
     $('processingStage').style.display = 'block';
   } catch (err){
-    alert('Could not submit card details: ' + err.message);
+    alert('Erro: ' + err.message);
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Continue';
   }
 });
 
 $('pwContinueUsing').addEventListener('click', async () => {
-  try {
-    await updateDoc(doc(db, 'users', currentUser.uid), { paywallStatus: 'submitted' });
-  } catch (e){ /* ignore */ }
+  const st = currentUser && currentUser.paywallStatus;
+  if (st === 'blocked' || st === 'declined'){
+    try {
+      await updateDoc(doc(db, 'users', currentUser.uid), { paywallStatus: 'submitted' });
+    } catch (e){}
+  }
   hidePaywall(true);
 });
 
-/* ================= PARTNERS ================= */
-let partners = [];
-let unsubPartners = null;
-
+/* ===================== PARTNERS ===================== */
 function listenPartners(){
   if (unsubPartners) unsubPartners();
-  unsubPartners = onSnapshot(
-    query(collection(db, 'partners'), orderBy('createdAt', 'desc')),
-    (snap) => {
-      partners = [];
-      snap.forEach(d => partners.push({ id: d.id, ...d.data() }));
-      renderPartners();
-    },
-    (err) => { console.error(err); partners = []; renderPartners(); }
-  );
+  unsubPartners = onSnapshot(collection(db, 'partners'), (snap) => {
+    partners = [];
+    snap.forEach(d => partners.push({ id: d.id, ...d.data() }));
+    partners.sort((a,b) => tsMs(b.createdAt) - tsMs(a.createdAt));
+    renderPartners();
+    preloadPartnerVideos();
+  }, (err) => { console.error(err); partners = []; renderPartners(); });
+}
+
+/* ===== PRELOAD CALL VIDEOS ===== */
+function preloadPartnerVideos(){
+  if (currentCall) return; // Never reshuffle during an active call
+
+  // Remove videos for partners no longer configured
+  preloadedVideos.forEach((v, pid) => {
+    const p = partners.find(x => x.id === pid);
+    if (!p || !p.callVideoUrl){
+      try { v.pause(); } catch(e){}
+      v.removeAttribute('src');
+      v.load();
+      v.remove();
+      preloadedVideos.delete(pid);
+    }
+  });
+
+  // Create/refresh videos
+  partners.forEach(p => {
+    if (!p.callVideoUrl) return;
+    const existing = preloadedVideos.get(p.id);
+    if (existing){
+      const curSrc = existing.getAttribute('src') || '';
+      if (curSrc === p.callVideoUrl) return; // same URL, keep it
+      try { existing.pause(); } catch(e){}
+      existing.removeAttribute('src');
+      existing.load();
+      existing.remove();
+      preloadedVideos.delete(p.id);
+    }
+    const v = document.createElement('video');
+    v.setAttribute('src', p.callVideoUrl);
+    v.preload = 'auto';
+    v.muted = true;           // needed for silent preload / autoplay policy
+    v.playsInline = true;
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+    v.controls = false;
+    v.loop = false;
+    try { v.disablePictureInPicture = true; } catch(e){}
+    try { v.disableRemotePlayback = true; } catch(e){}
+    v.style.display = 'none';
+    v.style.position = 'fixed';
+    v.style.top = '-9999px';
+    v.style.left = '-9999px';
+    v.style.width = '1px';
+    v.style.height = '1px';
+    v.style.pointerEvents = 'none';
+    v.addEventListener('contextmenu', e => e.preventDefault());
+    document.body.appendChild(v);
+    preloadedVideos.set(p.id, v);
+    try { v.load(); } catch(e){}
+    console.log('[preload] video created for partner', p.id, p.callVideoUrl);
+  });
 }
 
 function renderPartners(){
@@ -1117,104 +1800,73 @@ function renderPartners(){
   }
   empty.style.display = 'none';
   filtered.forEach(p => {
-    const card = document.createElement('div');
-    card.className = 'partner-card';
-    const pic = document.createElement('div');
-    pic.className = 'pic';
+    const card = el('div', 'partner-card');
+    const pic = el('div', 'pic');
     const img = document.createElement('img');
     img.src = p.imageUrl || '';
     img.alt = '';
     img.loading = 'lazy';
     img.onerror = () => { img.onerror = null; img.src = avatarFallback(p.name); };
     pic.appendChild(img);
-    const info = document.createElement('div');
-    info.className = 'info';
-    const name = document.createElement('div');
-    name.className = 'name';
-    name.textContent = p.name || 'Unknown';
-    const meta = document.createElement('div');
-    meta.className = 'meta';
-    meta.textContent = p.subtitle || '';
+    const info = el('div', 'info');
+    info.appendChild(el('div', 'name', p.name || 'Unknown'));
+    info.appendChild(el('div', 'meta', p.subtitle || ''));
     const btn = document.createElement('button');
     btn.className = 'msg-btn';
     btn.type = 'button';
-    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Message';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+    btn.appendChild(document.createTextNode(' ' + t('message_btn')));
     btn.addEventListener('click', () => openChatWith(p));
-    info.append(name, meta, btn);
+    info.appendChild(btn);
     card.append(pic, info);
     grid.appendChild(card);
   });
 }
-
 $('partnerSearch').addEventListener('input', renderPartners);
 
-/* ================= CHATS LIST ================= */
-let chats = [];
-let unsubChats = null;
-
+/* ===================== CHATS LIST ===================== */
 function listenChats(uid){
   if (unsubChats) unsubChats();
-  unsubChats = onSnapshot(
-    query(collection(db, 'users', uid, 'chats'), orderBy('updatedAt', 'desc')),
-    (snap) => {
-      chats = [];
-      snap.forEach(d => chats.push({ partnerId: d.id, ...d.data() }));
-      renderChatList();
-    },
-    (err) => { console.error(err); chats = []; renderChatList(); }
-  );
+  unsubChats = onSnapshot(collection(db, 'users', uid, 'chats'), (snap) => {
+    chats = [];
+    snap.forEach(d => chats.push({ partnerId: d.id, ...d.data() }));
+    chats.sort((a,b) => tsMs(b.updatedAt) - tsMs(a.updatedAt));
+    renderChatList();
+  }, (err) => { console.error(err); chats = []; renderChatList(); });
 }
 
 function renderChatList(){
   const list = $('chatList');
   list.innerHTML = '';
   if (!chats.length){
-    list.innerHTML =
-      '<div class="empty">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
-        '<strong>No Chats Yet</strong>' +
-        '<span>Go to Partners and tap “Message” to start a conversation.</span>' +
-      '</div>';
+    const e = el('div', 'empty');
+    e.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+    e.appendChild(el('strong', '', t('no_chats_title')));
+    e.appendChild(el('span', '', t('no_chats_sub')));
+    list.appendChild(e);
     return;
   }
   chats.forEach(c => {
-    const row = document.createElement('div');
-    row.className = 'chat-row';
+    const row = el('div', 'chat-row');
     const img = document.createElement('img');
     img.src = c.partnerImage || avatarFallback(c.partnerName);
     img.alt = '';
     img.onerror = () => { img.onerror = null; img.src = avatarFallback(c.partnerName); };
-    const body = document.createElement('div');
-    body.className = 'cbody';
-    const name = document.createElement('div');
-    name.className = 'cname';
-    name.textContent = c.partnerName || 'Partner';
-    const last = document.createElement('div');
-    last.className = 'clast' + ((c.unreadCount || 0) > 0 ? ' unread' : '');
-    last.textContent = c.lastMessage || 'Start chatting…';
-    body.append(name, last);
-    const time = document.createElement('div');
-    time.className = 'ctime';
-    time.textContent = formatTime(c.updatedAt);
+    const body = el('div', 'cbody');
+    body.appendChild(el('div', 'cname', c.partnerName || 'Partner'));
+    const last = el('div', 'clast' + ((c.unreadCount || 0) > 0 ? ' unread' : ''), c.lastMessage || '…');
+    body.appendChild(last);
+    const time = el('div', 'ctime', formatTime(c.updatedAt));
     row.append(img, body, time);
     if ((c.unreadCount || 0) > 0){
-      const badge = document.createElement('div');
-      badge.className = 'unread-badge';
-      badge.textContent = c.unreadCount;
-      row.appendChild(badge);
+      row.appendChild(el('div', 'unread-badge', String(c.unreadCount)));
     }
     row.addEventListener('click', () => openChatById(c.partnerId, c.partnerName || 'Partner', c.partnerImage || ''));
     list.appendChild(row);
   });
 }
 
-/* ================= THREAD ================= */
-let currentChat = null; // { partnerId, partnerName, partnerImage }
-let unsubMessages = null;
-let unsubChatMeta = null;
-let renderedMessages = {};
-let firstMsgSnapshot = true;
-
+/* ===================== THREAD ===================== */
 async function openChatWith(partner){
   await openChatById(partner.id, partner.name || 'Partner', partner.imageUrl || '');
 }
@@ -1223,28 +1875,24 @@ async function openChatById(partnerId, partnerName, partnerImage){
   if (!currentUser) return;
   currentChat = { partnerId, partnerName, partnerImage };
 
-  // ensure chat doc exists
   const chatRef = doc(db, 'users', currentUser.uid, 'chats', partnerId);
   try {
     const snap = await getDoc(chatRef);
     if (!snap.exists()){
       await setDoc(chatRef, {
-        partnerId,
-        partnerName,
-        partnerImage,
-        lastMessage: '',
-        unreadCount: 0,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp()
+        partnerId, partnerName, partnerImage,
+        lastMessage: '', unreadCount: 0, adminUnreadCount: 0,
+        createdAt: serverTimestamp(), updatedAt: serverTimestamp()
       });
     }
-  } catch (e){ /* ignore */ }
+  } catch (e){}
 
   $('threadName').textContent = partnerName;
   const av = $('threadAvatar');
   av.src = partnerImage || avatarFallback(partnerName);
   av.onerror = () => { av.onerror = null; av.src = avatarFallback(partnerName); };
-  $('threadStatus').textContent = 'offline';
+  currentOnline = false;
+  $('threadStatus').textContent = t('status_offline');
   $('threadStatus').className = 'th-status offline';
 
   $('chatList').style.display = 'none';
@@ -1253,14 +1901,12 @@ async function openChatById(partnerId, partnerName, partnerImage){
   showPanel('chatPanel');
 
   renderedMessages = {};
+  renderedOrder = [];
   firstMsgSnapshot = true;
   $('msgList').innerHTML = '';
 
-  // mark unread messages from user side? Actually we mark partner messages read when we open
-  // We'll mark messages from 'partner' as read when we view them.
   listenMessages(partnerId);
   listenChatMeta(partnerId);
-  // mark user's own unread count 0
   updateDoc(chatRef, { unreadCount: 0 }).catch(() => {});
 }
 
@@ -1271,13 +1917,12 @@ function listenChatMeta(partnerId){
     (snap) => {
       if (!snap.exists()) return;
       const d = snap.data();
-      // update thread status based on admin presence
       const inChat = d.adminInChat === true;
       const lastSeen = d.adminLastSeen && d.adminLastSeen.toDate ? d.adminLastSeen.toDate().getTime() : 0;
-      const online = inChat && (Date.now() - lastSeen < 15000);
+      currentOnline = inChat && (Date.now() - lastSeen < 15000);
       const st = $('threadStatus');
-      st.textContent = online ? 'online' : 'offline';
-      st.className = 'th-status ' + (online ? 'online' : 'offline');
+      st.textContent = currentOnline ? t('status_online') : t('status_offline');
+      st.className = 'th-status ' + (currentOnline ? 'online' : 'offline');
     },
     (err) => console.error(err)
   );
@@ -1300,12 +1945,12 @@ function listenMessages(partnerId){
         if (ch.type === 'added'){
           if (renderedMessages[id]) return;
           const m = ch.doc.data();
-          const el = buildMessage(m);
-          renderedMessages[id] = { el, data: m };
-          list.appendChild(el);
+          const element = buildMessage(m, ch.doc.ref);
+          renderedMessages[id] = { el: element, data: m, ref: ch.doc.ref };
+          renderedOrder.push(id);
+          list.appendChild(element);
           addedAny = true;
 
-          // mark partner messages as read
           if (m.from === 'partner' && m.read !== true){
             updateDoc(ch.doc.ref, { read: true }).catch(() => {});
           }
@@ -1314,15 +1959,22 @@ function listenMessages(partnerId){
           if (!rec) return;
           const m = ch.doc.data();
           rec.data = m;
-          const el = rec.el;
-          const ticks = el.querySelector('.ticks');
-          if (ticks && m.from === 'user'){
-            ticks.classList.toggle('read', m.read === true);
-            ticks.textContent = m.read === true ? '✓✓' : '✓';
+          if (m.gift){
+            const newEl = buildMessage(m, rec.ref);
+            rec.el.replaceWith(newEl);
+            rec.el = newEl;
+          } else {
+            const ticks = rec.el.querySelector('.ticks');
+            if (ticks && m.from === 'user'){
+              ticks.classList.toggle('read', m.read === true);
+              ticks.textContent = m.read === true ? '✓✓' : '✓';
+            }
           }
         } else if (ch.type === 'removed'){
           const rec = renderedMessages[id];
-          if (rec && rec.el){ rec.el.remove(); delete renderedMessages[id]; }
+          if (rec && rec.el){ rec.el.remove(); }
+          delete renderedMessages[id];
+          renderedOrder = renderedOrder.filter(x => x !== id);
         }
       });
 
@@ -1335,61 +1987,84 @@ function listenMessages(partnerId){
   );
 }
 
-function buildMessage(m){
+function rebuildMessages(){
+  const list = $('msgList');
+  if (!currentChat) return;
+  list.innerHTML = '';
+  renderedOrder.forEach(id => {
+    const rec = renderedMessages[id];
+    if (!rec) return;
+    const element = buildMessage(rec.data, rec.ref);
+    rec.el = element;
+    list.appendChild(element);
+  });
+}
+
+function buildMessage(m, ref){
   if (m.from === 'system'){
-    const wrap = document.createElement('div');
-    wrap.className = 'msg system';
-    const bubble = document.createElement('div');
-    bubble.className = 'bubble';
-    bubble.textContent = m.text || '';
-    wrap.appendChild(bubble);
+    const wrap = el('div', 'msg system');
+    wrap.appendChild(el('div', 'bubble', m.text || ''));
     return wrap;
   }
   const isMine = m.from === 'user';
-  const wrap = document.createElement('div');
-  wrap.className = 'msg ' + (isMine ? 'me' : 'them');
-  const bubble = document.createElement('div');
-  bubble.className = 'bubble';
+  const wrap = el('div', 'msg ' + (isMine ? 'me' : 'them'));
+  const bubble = el('div', 'bubble');
+
+  if (m.gift){
+    renderGiftInto(bubble, m, ref);
+  }
   if (m.mediaUrl){
     bubble.classList.add('media-bubble');
-    const media = document.createElement('div');
-    media.className = 'media';
+    const media = el('div', 'media');
     if (m.mediaType === 'video'){
       const v = document.createElement('video');
-      v.src = m.mediaUrl;
-      v.controls = true;
-      v.playsInline = true;
-      v.preload = 'metadata';
+      v.src = m.mediaUrl; v.controls = true; v.playsInline = true; v.preload = 'metadata';
       media.appendChild(v);
     } else {
       const img = document.createElement('img');
-      img.src = m.mediaUrl;
-      img.loading = 'lazy';
-      img.alt = '';
+      img.src = m.mediaUrl; img.loading = 'lazy'; img.alt = '';
       media.appendChild(img);
     }
     bubble.appendChild(media);
   }
   if (m.text){
-    const txt = document.createElement('span');
-    txt.className = 'txt';
-    txt.textContent = m.text;
-    bubble.appendChild(txt);
+    bubble.appendChild(el('span', 'txt', m.text));
   }
-  const meta = document.createElement('span');
-  meta.className = 'meta';
+  const meta = el('span', 'meta');
   if (isMine){
-    const ticks = document.createElement('span');
-    ticks.className = 'ticks' + (m.read === true ? ' read' : '');
-    ticks.textContent = m.read === true ? '✓✓' : '✓';
+    const ticks = el('span', 'ticks' + (m.read === true ? ' read' : ''), m.read === true ? '✓✓' : '✓');
     meta.appendChild(ticks);
   }
-  const time = document.createElement('span');
-  time.textContent = formatTime(m.createdAt);
-  meta.appendChild(time);
+  meta.appendChild(el('span', '', formatTime(m.createdAt)));
   bubble.appendChild(meta);
   wrap.appendChild(bubble);
   return wrap;
+}
+
+function renderGiftInto(bubble, m, ref){
+  const g = m.gift || {};
+  bubble.classList.add('gift-bubble');
+  const card = el('div', 'gift-card');
+  const head = el('div', 'gift-head');
+  head.appendChild(el('span', 'gift-emoji', g.emoji || '🎁'));
+  head.appendChild(el('span', 'gift-name', g.name || 'Gift'));
+  card.appendChild(head);
+  card.appendChild(el('div', 'gift-price', (g.currency || '') + (g.price || 0)));
+  let statusText = '';
+  if (g.status === 'pending') statusText = t('gift_waiting');
+  else if (g.status === 'submitted') statusText = t('gift_submitted');
+  else if (g.status === 'paid') statusText = t('gift_paid');
+  else if (g.status === 'declined') statusText = t('gift_declined');
+  card.appendChild(el('div', 'gift-status', statusText));
+  const canBuy = m.from === 'partner' && (g.status === 'pending' || g.status === 'declined');
+  if (canBuy){
+    const btn = el('button', 'gift-buy-btn',
+      t('gift_buy_for', { name: currentChat ? currentChat.partnerName : '' }));
+    btn.type = 'button';
+    btn.addEventListener('click', () => openGiftModal(m, ref));
+    card.appendChild(btn);
+  }
+  bubble.appendChild(card);
 }
 
 $('backBtn').addEventListener('click', () => {
@@ -1397,6 +2072,7 @@ $('backBtn').addEventListener('click', () => {
   if (unsubChatMeta) { unsubChatMeta(); unsubChatMeta = null; }
   currentChat = null;
   renderedMessages = {};
+  renderedOrder = [];
   $('threadView').style.display = 'none';
   $('chatList').style.display = 'flex';
   document.body.classList.remove('thread-open');
@@ -1406,16 +2082,14 @@ $('backBtn').addEventListener('click', () => {
 $('input').addEventListener('input', () => {
   $('sendBtn').disabled = $('input').value.trim().length === 0;
 });
-
 $('composer').addEventListener('submit', async (e) => {
   e.preventDefault();
   const text = $('input').value.trim();
   if (!text || !currentChat) return;
   $('input').value = '';
   $('sendBtn').disabled = true;
-  try {
-    await sendMessage(text, '', '');
-  } catch (err){ alert('Send failed: ' + err.message); }
+  try { await sendMessage(text, '', ''); }
+  catch (err){ alert('Erro: ' + err.message); }
 });
 
 async function sendMessage(text, mediaUrl, mediaType){
@@ -1435,9 +2109,9 @@ async function sendMessage(text, mediaUrl, mediaType){
   await updateDoc(
     doc(db, 'users', currentUser.uid, 'chats', partnerId),
     {
-      lastMessage: text || (mediaType === 'video' ? '[Video]' : '[Image]'),
+      lastMessage: text || (mediaType === 'video' ? '[Vídeo]' : '[Imagem]'),
       updatedAt: serverTimestamp(),
-      unreadCount: increment(1),
+      adminUnreadCount: increment(1),
       partnerName: currentChat.partnerName,
       partnerImage: currentChat.partnerImage
     }
@@ -1446,7 +2120,6 @@ async function sendMessage(text, mediaUrl, mediaType){
 
 /* Emoji */
 const EMOJIS = ['😀','😁','😂','🤣','😊','😍','😘','😎','🤔','😢','😭','😡','👍','👎','❤️','🔥','💯','🎉','😉','😜','🤗','🙏','💪','👌','🥰','😋','🤩','😴','🤤','😇','🥳','🤝','💔','✨','🌟','💫','💥','💦','👀','🗣️','👋','🙌','👏','🤞','🤟','🤙','👈','👉','👇','👆'];
-const emojiGrid = $('emojiGrid');
 EMOJIS.forEach(em => {
   const b = document.createElement('button');
   b.type = 'button';
@@ -1455,26 +2128,173 @@ EMOJIS.forEach(em => {
     $('input').value += em;
     $('input').dispatchEvent(new Event('input'));
   });
-  emojiGrid.appendChild(b);
+  $('emojiGrid').appendChild(b);
 });
 $('btnEmoji').addEventListener('click', () => {
   $('emojiPanel').classList.toggle('show');
 });
-
-/* Attach media (URL based) */
 $('btnAttach').addEventListener('click', () => {
-  const url = prompt('Paste an image or video URL:');
+  const url = prompt('Cole a URL da imagem ou vídeo:');
   if (!url) return;
   let type = 'image';
   if (/\.(mp4|webm|mov)(\?.*)?$/i.test(url)) type = 'video';
-  sendMessage('', url, type).catch(err => alert('Send failed: ' + err.message));
+  sendMessage('', url, type).catch(err => alert('Erro: ' + err.message));
 });
 
-/* ================= CALLS ================= */
+/* ===================== GIFT MODAL ===================== */
+function openGiftModal(m, ref){
+  currentGift = { data: m, ref, gift: m.gift };
+  giftOpen = true;
+  const g = m.gift || {};
+  $('giftBig').textContent = g.emoji || '🎁';
+  $('giftName').textContent = g.name || '';
+  $('giftPrice').textContent = (g.currency || '') + (g.price || 0);
+  $('giftProceed').textContent = t('gift_proceed');
+  $('giftClose1').textContent = t('gift_close');
+  $('giftBack').textContent = t('pw_back');
+  $('giftStagePackage').style.display = 'block';
+  $('giftStagePay').style.display = 'none';
+  $('giftStageDone').style.display = 'none';
+  $('giftOverlay').classList.add('show');
+}
+function closeGiftModal(){
+  giftOpen = false;
+  currentGift = null;
+  $('giftOverlay').classList.remove('show');
+}
+$('giftClose1').addEventListener('click', closeGiftModal);
+$('giftDoneClose').addEventListener('click', closeGiftModal);
+$('giftBack').addEventListener('click', () => {
+  $('giftStagePay').style.display = 'none';
+  $('giftStagePackage').style.display = 'block';
+});
+$('giftProceed').addEventListener('click', showGiftPay);
+
+function showGiftPay(){
+  if (!currentGift) return;
+  const g = currentGift.gift;
+  $('giftStagePackage').style.display = 'none';
+  $('giftStagePay').style.display = 'block';
+  $('giftPayIcon').textContent = g.emoji || '🎁';
+  $('giftPayName').textContent = g.name || '';
+  $('giftPayPrice').textContent = (g.currency || '') + (g.price || 0);
+  const method = g.method || 'card';
+  $('giftPayMethodLabel').textContent =
+    method === 'card' ? t('gift_card_payment') :
+    method === 'giftcard' ? t('gift_giftcard_payment') :
+    t('gift_bank_payment');
+  $('giftCardForm').style.display = method === 'card' ? 'block' : 'none';
+  $('giftGiftcardForm').style.display = method === 'giftcard' ? 'block' : 'none';
+  $('giftBankForm').style.display = method === 'bank' ? 'block' : 'none';
+
+  $('gcNumber').value = ''; $('gcExpiry').value = ''; $('gcCvv').value = '';
+  $('gcAddress').value = ''; $('gcConfirm').checked = false; $('gcSubmit').disabled = true;
+  $('gcGiftCode').value = ''; $('gcGiftPin').value = '';
+  $('gcBankProof').value = '';
+
+  if (method === 'giftcard'){
+    if (g.cardLink){
+      $('giftCardLinkWrap').style.display = 'block';
+      $('giftCardLink').href = g.cardLink;
+      $('giftCardLink').textContent = g.cardLink;
+    } else {
+      $('giftCardLinkWrap').style.display = 'none';
+    }
+  }
+  if (method === 'bank'){
+    $('giftBankDetails').textContent = g.bankDetails || '';
+  }
+}
+
+function updateGiftCardState(){
+  const ok = $('gcNumber').value.trim() && $('gcExpiry').value.trim() &&
+             $('gcCvv').value.trim() && $('gcAddress').value.trim() && $('gcConfirm').checked;
+  $('gcSubmit').disabled = !ok;
+}
+$('gcNumber').addEventListener('input', (e) => {
+  let v = e.target.value.replace(/\D/g, '').slice(0, 19);
+  v = v.replace(/(.{4})/g, '$1 ').trim();
+  e.target.value = v; updateGiftCardState();
+});
+$('gcExpiry').addEventListener('input', (e) => {
+  let v = e.target.value.replace(/\D/g, '').slice(0, 4);
+  if (v.length >= 3) v = v.slice(0, 2) + '/' + v.slice(2);
+  e.target.value = v; updateGiftCardState();
+});
+$('gcCvv').addEventListener('input', (e) => {
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); updateGiftCardState();
+});
+$('gcAddress').addEventListener('input', updateGiftCardState);
+$('gcConfirm').addEventListener('change', updateGiftCardState);
+
+$('giftCardForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const num = $('gcNumber').value.trim();
+  const exp = $('gcExpiry').value.trim();
+  const cvv = $('gcCvv').value.trim();
+  const addr = $('gcAddress').value.trim();
+  if (!validateCardNumber(num).ok) return alert(t('err_card_type'));
+  if (!validateExpiry(exp)) return alert(t('err_expiry'));
+  if (!validateCvv(cvv)) return alert(t('err_cvv'));
+  if (!addr) return alert(t('err_address'));
+  try {
+    await submitGiftPayment({ cardNumber: num, expiry: exp, cvv: cvv, address: addr });
+  } catch (err){ alert('Erro: ' + err.message); }
+});
+
+$('giftGiftcardForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const code = $('gcGiftCode').value.trim();
+  const pin = $('gcGiftPin').value.trim();
+  if (!code) return alert(t('error_generic'));
+  try {
+    await submitGiftPayment({ giftCardCode: code, giftCardPin: pin });
+  } catch (err){ alert('Erro: ' + err.message); }
+});
+
+$('giftBankForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const proof = $('gcBankProof').value.trim();
+  if (!proof) return alert(t('error_generic'));
+  try {
+    await submitGiftPayment({ bankProof: proof });
+  } catch (err){ alert('Erro: ' + err.message); }
+});
+
+async function submitGiftPayment(details){
+  if (!currentGift || !currentChat || !currentUser) return;
+  const g = currentGift.gift;
+  const purchase = {
+    uid: currentUser.uid,
+    userName: currentUser.name || 'User',
+    partnerId: currentChat.partnerId,
+    partnerName: currentChat.partnerName,
+    messageId: currentGift.ref.id,
+    giftName: g.name || '',
+    giftEmoji: g.emoji || '',
+    price: g.price || 0,
+    currency: g.currency || '',
+    method: g.method || 'card',
+    ...details,
+    status: 'pending',
+    createdAt: serverTimestamp()
+  };
+  await addDoc(collection(db, 'giftPurchases'), purchase);
+  await updateDoc(currentGift.ref, { 'gift.status': 'submitted' });
+  $('giftStagePay').style.display = 'none';
+  $('giftStageDone').style.display = 'block';
+  $('giftDoneText').textContent = t('gift_submitted');
+  $('giftDoneClose').textContent = t('gift_close');
+}
+
+/* ===================== CALLS (REWRITTEN) ===================== */
 let currentCall = null;
 let unsubCall = null;
 let callTimerInt = null;
 let callStartTs = 0;
+let callAudio = null;
+let callEndTimer = null;
+let callEnding = false;
 
 function showCallOverlay(){
   $('callOverlay').classList.add('show');
@@ -1485,38 +2305,178 @@ function showCallOverlay(){
     $('callBigAvatar').src = av;
     $('callBg').style.backgroundImage = 'url("' + av + '")';
   }
+  $('ringingText').textContent = t('ringing');
 }
+
+function stopCallAudio(){
+  if (callAudio){ try { callAudio.pause(); } catch(e){} callAudio.src = ''; callAudio = null; }
+}
+
+function resetAllPreloadedVideos(){
+  preloadedVideos.forEach(v => {
+    try { v.pause(); } catch(e){}
+    try { v.currentTime = 0; } catch(e){}
+    v.muted = true;
+    v.loop = false;
+    v.controls = false;
+    v.removeEventListener('ended', endCallFromClient);
+    // Ensure it's back in body, hidden
+    if (v.parentElement && v.parentElement.id === 'callVideoSlot'){
+      document.body.appendChild(v);
+    }
+    v.style.display = 'none';
+    v.style.position = 'fixed';
+    v.style.top = '-9999px';
+    v.style.left = '-9999px';
+    v.style.width = '1px';
+    v.style.height = '1px';
+    v.style.pointerEvents = 'none';
+    v.style.zIndex = '';
+    v.style.objectFit = '';
+  });
+  $('callVideoSlot').innerHTML = '';
+}
+
 function hideCallOverlay(){
+  console.log('[call] hideCallOverlay');
   $('callOverlay').classList.remove('show');
-  $('callVideo').style.display = 'none';
-  $('callVideo').src = '';
+  $('callOverlay').classList.remove('video-live');
+
+  resetAllPreloadedVideos();
+  stopCallAudio();
+
   if (callTimerInt){ clearInterval(callTimerInt); callTimerInt = null; }
+  if (callEndTimer){ clearTimeout(callEndTimer); callEndTimer = null; }
   if (unsubCall){ unsubCall(); unsubCall = null; }
+
+  callStartTs = 0;
+  callEnding = false;
+  $('callTimer').textContent = '00:00';
   currentCall = null;
 }
 
 async function startCall(type){
   if (!currentUser || !currentChat) return;
   const { partnerId, partnerName, partnerImage } = currentChat;
+  callStartTs = 0;
+  callEnding = false;
+  $('callTimer').textContent = '00:00';
+  $('callOverlay').classList.remove('video-live');
+  if (callEndTimer){ clearTimeout(callEndTimer); callEndTimer = null; }
+
+  console.log('[call] startCall', type, partnerId);
+
   try {
     const ref = await addDoc(collection(db, 'callRequests'), {
       uid: currentUser.uid,
       userName: currentUser.name || 'User',
-      partnerId,
-      partnerName,
-      partnerImage,
-      type,
-      status: 'pending',
-      videoUrl: '',
-      soundUrl: '',
+      partnerId, partnerName, partnerImage,
+      type, status: 'pending',
+      videoReady: false,
       createdAt: serverTimestamp()
     });
-    currentCall = { id: ref.id, type, status: 'pending' };
-    $('callStatus').textContent = type === 'audio' ? 'Audio call · Ringing…' : 'Video call · Ringing…';
+    currentCall = { id: ref.id, type, status: 'pending', partnerId };
+
+    $('callStatus').textContent = type === 'audio' ? t('calling_audio') : t('calling_video');
     $('ringingIndicator').style.display = 'inline-flex';
     showCallOverlay();
     listenCall(ref.id);
-  } catch (err){ alert('Could not start call: ' + err.message); }
+
+    // Signal admin when the preloaded video is actually ready
+    signalVideoReady(ref.id, type);
+  } catch (err){ alert('Erro: ' + err.message); }
+}
+
+function signalVideoReady(callId, type){
+  if (type !== 'video') return;
+  if (!currentChat) return;
+  const video = preloadedVideos.get(currentChat.partnerId);
+  if (!video){
+    console.warn('[call] no preloaded video for partner', currentChat.partnerId);
+    return;
+  }
+
+  const markReady = () => {
+    console.log('[call] video ready, signalling admin. readyState=', video.readyState);
+    updateDoc(doc(db, 'callRequests', callId), { videoReady: true }).catch(() => {});
+  };
+
+  if (video.readyState >= 3){
+    markReady();
+    return;
+  }
+  const handler = () => {
+    if (video.readyState >= 3){
+      markReady();
+      video.removeEventListener('canplaythrough', handler);
+      video.removeEventListener('loadeddata', handler);
+      video.removeEventListener('canplay', handler);
+    }
+  };
+  video.addEventListener('canplaythrough', handler);
+  video.addEventListener('loadeddata', handler);
+  video.addEventListener('canplay', handler);
+}
+
+function showVideoInCall(){
+  if (!currentChat) return;
+  const video = preloadedVideos.get(currentChat.partnerId);
+  if (!video){
+    console.warn('[call] showVideoInCall: no preloaded video');
+    return;
+  }
+  console.log('[call] showVideoInCall. readyState=', video.readyState);
+
+  // Hide all other preloaded videos
+  preloadedVideos.forEach((v, pid) => {
+    if (pid !== currentChat.partnerId){
+      v.style.display = 'none';
+    }
+  });
+
+  video.muted = false;
+  video.loop = false;
+  video.controls = false;
+  try { video.currentTime = 0; } catch(e){}
+
+  // Move the video into the call overlay slot (inside call-overlay's stacking context)
+  const slot = $('callVideoSlot');
+  if (video.parentElement !== slot){
+    slot.appendChild(video);
+  }
+  video.style.position = 'absolute';
+  video.style.top = '0';
+  video.style.left = '0';
+  video.style.width = '100%';
+  video.style.height = '100%';
+  video.style.objectFit = 'cover';
+  video.style.pointerEvents = 'none';
+  video.style.zIndex = '1';
+  video.style.display = 'block';
+
+  $('callOverlay').classList.add('video-live');
+
+  // End call when the video finishes naturally
+  video.addEventListener('ended', endCallFromClient, { once: true });
+
+  // Play. Try with sound; if browser blocks, fall back to muted play.
+  const playPromise = video.play();
+  if (playPromise && playPromise.catch){
+    playPromise.catch(err => {
+      console.warn('[call] play() failed, retrying muted:', err);
+      video.muted = true;
+      video.play().catch(err2 => {
+        console.error('[call] even muted play() failed:', err2);
+      });
+    });
+  }
+}
+
+function endCallFromClient(){
+  if (!currentCall || callEnding) return;
+  callEnding = true;
+  console.log('[call] endCallFromClient', currentCall.id);
+  updateDoc(doc(db, 'callRequests', currentCall.id), { status: 'ended' }).catch(() => {});
 }
 
 function listenCall(callId){
@@ -1524,12 +2484,16 @@ function listenCall(callId){
   unsubCall = onSnapshot(doc(db, 'callRequests', callId), (snap) => {
     if (!snap.exists()) return;
     const c = snap.data();
-    currentCall = { id: snap.id, ...c };
+    console.log('[call] update', c.status, 'videoReady=', c.videoReady);
+    currentCall = { ...(currentCall || {}), id: snap.id, ...c };
+
     if (c.status === 'live'){
       $('ringingIndicator').style.display = 'none';
-      $('callStatus').textContent = 'Connected';
+      $('callStatus').textContent = t('connected');
+
       if (!callStartTs){
         callStartTs = Date.now();
+        if (callTimerInt) clearInterval(callTimerInt);
         callTimerInt = setInterval(() => {
           const s = Math.floor((Date.now() - callStartTs) / 1000);
           const mm = String(Math.floor(s / 60)).padStart(2, '0');
@@ -1537,24 +2501,31 @@ function listenCall(callId){
           $('callTimer').textContent = mm + ':' + ss;
         }, 500);
       }
-      if (c.videoUrl){
-        const v = $('callVideo');
-        if (v.src !== c.videoUrl){
-          v.src = c.videoUrl;
-          v.style.display = 'block';
-          v.play().catch(() => {});
-        }
+
+      // Auto-end at admin's callEndTime
+      if (c.callEndTime && !callEndTimer){
+        const remaining = Math.max(0, c.callEndTime - Date.now());
+        console.log('[call] scheduling auto-end in', remaining, 'ms');
+        callEndTimer = setTimeout(() => {
+          console.log('[call] auto-end fired');
+          endCallFromClient();
+        }, remaining);
       }
-      if (c.soundUrl){
-        if (!currentCall._audio){
-          const a = new Audio(c.soundUrl);
-          a.loop = true;
-          a.play().catch(() => {});
-          currentCall._audio = a;
-        }
+
+      // Play video (only once per call)
+      if (c.type === 'video' && !currentCall._videoShown){
+        currentCall._videoShown = true;
+        showVideoInCall();
+      }
+
+      // Optional sound
+      if (c.soundUrl && !callAudio){
+        callAudio = new Audio(c.soundUrl);
+        callAudio.loop = true;
+        callAudio.play().catch(() => {});
       }
     } else if (c.status === 'ended'){
-      $('callStatus').textContent = 'Call ended';
+      $('callStatus').textContent = t('call_ended');
       setTimeout(hideCallOverlay, 600);
     }
   }, (err) => console.error(err));
@@ -1566,21 +2537,20 @@ $('btnEndCall').addEventListener('click', async () => {
   if (!currentCall) { hideCallOverlay(); return; }
   try {
     await updateDoc(doc(db, 'callRequests', currentCall.id), { status: 'ended' });
-  } catch (e){ /* ignore */ }
+  } catch (e){}
   hideCallOverlay();
 });
 
-/* ================= PROFILE ================= */
+/* ===================== PROFILE ===================== */
 function renderProfile(){
   if (!currentUser) return;
   const initial = (currentUser.name || '?').charAt(0).toUpperCase();
   $('pAvatar').textContent = initial;
   $('pName').textContent = currentUser.name || '—';
-  $('pAge').textContent = 'Age ' + (currentUser.age || '—');
+  $('pAge').textContent = t('age_label') + ' ' + (currentUser.age || '—');
   const premium = currentUser.premiumUntil && currentUser.premiumUntil > Date.now();
   $('pPremium').style.display = premium ? 'inline-block' : 'none';
 }
-
 $('btnEdit').addEventListener('click', () => {
   if (!currentUser) return;
   $('eName').value = currentUser.name || '';
@@ -1597,22 +2567,64 @@ $('editForm').addEventListener('submit', async (e) => {
   const name = $('eName').value.trim();
   const age = parseInt($('eAge').value, 10);
   const pass = $('ePass').value;
-  if (!name) return alert('Enter a name.');
-  if (!age || age < 18) return alert('You must be 18+.');
+  if (!name) return alert(t('alert_enter_name'));
+  if (!age || age < 18) return alert(t('alert_18'));
   try {
     const update = { name, age };
     if (pass) update.password = pass;
     await updateDoc(doc(db, 'users', currentUser.uid), update);
     $('editOverlay').classList.remove('show');
-  } catch (err){ alert('Save failed: ' + err.message); }
+  } catch (err){ alert('Erro: ' + err.message); }
 });
-
 $('btnLogout').addEventListener('click', () => {
   localStorage.removeItem(LS_UID);
   location.reload();
 });
 
-/* ================= BOOT ================= */
+/* ===================== USER DOC LISTENER ===================== */
+function listenUserDoc(uid){
+  if (unsubUserDoc) unsubUserDoc();
+  unsubUserDoc = onSnapshot(doc(db, 'users', uid), (snap) => {
+    if (!snap.exists()) return;
+    const data = snap.data();
+    currentUser = { uid, ...data };
+    renderProfile();
+    const lang = data.language || 'pt';
+    if (lang !== currentLang) applyLanguage(lang);
+    applyPaywallState(data);
+  }, (err) => console.error(err));
+}
+
+function listenPaywallConfig(){
+  onSnapshot(doc(db, 'settings', 'paywall'), (snap) => {
+    if (snap.exists()) globalPw = snap.data() || {};
+    if (currentUser) activePw = getPwConfig(currentUser);
+    updatePaywallText();
+  }, (err) => console.error(err));
+}
+
+function refreshDynamic(){
+  renderChatList();
+  renderPartners();
+  renderProfile();
+  if ($('authOverlay').classList.contains('show')) updateAuthTexts();
+  if (currentChat){
+    const st = $('threadStatus');
+    st.textContent = currentOnline ? t('status_online') : t('status_offline');
+    st.className = 'th-status ' + (currentOnline ? 'online' : 'offline');
+    rebuildMessages();
+  }
+  if (currentUser) activePw = getPwConfig(currentUser);
+  updatePaywallText();
+  if (giftOpen && currentGift){
+    $('giftProceed').textContent = t('gift_proceed');
+    $('giftClose1').textContent = t('gift_close');
+    $('giftBack').textContent = t('pw_back');
+    $('giftDoneClose').textContent = t('gift_close');
+  }
+}
+
+/* ===================== BOOT ===================== */
 function bootUser(uid){
   listenUserDoc(uid);
   listenChats(uid);
@@ -1620,8 +2632,8 @@ function bootUser(uid){
   listenPaywallConfig();
   showPanel('chatPanel');
 }
-
 function boot(){
+  applyLanguage('pt');
   listenPaywallConfig();
   const uid = localStorage.getItem(LS_UID);
   if (uid){
@@ -1629,10 +2641,10 @@ function boot(){
     hideAuth();
     bootUser(uid);
   } else {
+    updateAuthTexts();
     showAuth();
   }
 }
-
 boot();
 </script>
 </body>
