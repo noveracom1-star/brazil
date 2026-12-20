@@ -1,3 +1,4 @@
+<!-- ============================= FRONTEND FILE ============================= -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -364,6 +365,7 @@
   .btn:active{transform:scale(.98)}
   .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
   .btn.danger{background:linear-gradient(135deg,#ff5a5a,#e02020)}
+  .btn.ok{background:linear-gradient(135deg,#25d366,#1da851)}
   .btn:disabled{opacity:.6;cursor:not-allowed}
   .link{
     background:none;border:0;color:var(--accent);font-size:13px;cursor:pointer;
@@ -373,22 +375,6 @@
     background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);color:#ffb3b5;
     border-radius:12px;padding:12px;font-size:12.5px;line-height:1.5;margin-bottom:14px;
   }
-  .warn.ok{background:rgba(37,211,102,.12);border-color:rgba(37,211,102,.4);color:#a8f0c6}
-
-  .upload-overlay{
-    position:fixed;inset:0;background:rgba(5,6,10,.9);backdrop-filter:blur(6px);
-    display:none;align-items:center;justify-content:center;z-index:150;padding:24px;
-  }
-  .upload-overlay.show{display:flex}
-  .upload-box{width:100%;max-width:300px;text-align:center}
-  .upload-box .bar{
-    height:6px;border-radius:999px;background:var(--panel-2);overflow:hidden;margin-top:14px;
-  }
-  .upload-box .bar > i{
-    display:block;height:100%;width:0%;border-radius:999px;
-    background:linear-gradient(90deg,#3d7bff,#4f8cff);transition:width .2s ease;
-  }
-  .upload-box .label{font-size:13px;color:var(--muted);margin-top:10px}
 
   .call-overlay{
     position:fixed;inset:0;z-index:200;background:#05070b;
@@ -425,7 +411,6 @@
     padding:6px 14px;white-space:nowrap;flex:0 0 auto;
     font-variant-numeric:tabular-nums;
   }
-
   .call-center{
     position:relative;z-index:3;flex:1;display:flex;
     flex-direction:column;align-items:center;justify-content:center;gap:16px;
@@ -441,7 +426,6 @@
     70%{box-shadow:0 0 0 26px rgba(79,140,255,0)}
     100%{box-shadow:0 0 0 0 rgba(79,140,255,0)}
   }
-  .call-center .hint{font-size:13px;color:#9aa3b8;max-width:260px;line-height:1.5}
   .ringing-indicator{
     display:inline-flex;align-items:center;gap:6px;
     font-size:14px;font-weight:800;color:#fff;letter-spacing:.5px;
@@ -450,20 +434,6 @@
     animation:ringPulse 1.2s infinite;
   }
   @keyframes ringPulse{0%,100%{opacity:1}50%{opacity:.55}}
-  .ringing-indicator .dot{
-    width:8px;height:8px;border-radius:50%;background:var(--accent);
-    animation:ringDot 1s infinite;
-  }
-  @keyframes ringDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.5}}
-
-  .call-pip{
-    position:absolute;right:14px;bottom:120px;z-index:5;
-    width:96px;height:134px;border-radius:14px;overflow:hidden;
-    background:#000;border:2px solid rgba(255,255,255,.16);
-    box-shadow:0 10px 28px rgba(0,0,0,.55);display:none;
-  }
-  .call-pip video{width:100%;height:100%;object-fit:cover;display:block}
-
   .call-controls{
     position:relative;z-index:4;display:flex;align-items:center;justify-content:center;
     gap:16px;padding:20px 18px calc(26px + env(safe-area-inset-bottom));
@@ -475,8 +445,6 @@
     color:#fff;display:flex;align-items:center;justify-content:center;
     cursor:pointer;transition:.15s ease;
   }
-  .cc-btn:hover{background:rgba(255,255,255,.2)}
-  .cc-btn:active{transform:scale(.92)}
   .cc-btn svg{width:24px;height:24px}
   .cc-btn.off{background:#fff;color:#000}
   .cc-btn.end{
@@ -486,31 +454,40 @@
   }
   .cc-btn.end svg{transform:rotate(-135deg)}
 
-  .paywall{
-    position:absolute;inset:0;z-index:8;background:rgba(6,7,10,.96);
-    display:none;align-items:center;justify-content:center;padding:24px;text-align:center;
+  /* PAYWALL */
+  .paywall-overlay{
+    position:fixed;inset:0;z-index:500;
+    background:rgba(5,6,10,.97);backdrop-filter:blur(12px);
+    display:none;align-items:center;justify-content:center;padding:20px;
+    overflow-y:auto;
   }
-  .paywall.show{display:flex}
-  .paywall .inner{max-width:340px}
-  .paywall h2{margin:0 0 10px;font-size:21px;font-weight:800}
-  .paywall p{margin:0 0 20px;font-size:14px;color:var(--muted);line-height:1.5}
-  .paywall .price{font-size:28px;font-weight:800;color:var(--ok);margin-bottom:3px}
-  .paywall .term{font-size:12px;color:var(--muted);margin-bottom:20px}
-
-  .more-menu-list{
-    display:flex;flex-direction:column;background:var(--panel-2);
-    border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px;
+  .paywall-overlay.show{display:flex}
+  .pw-card{
+    width:100%;max-width:420px;background:var(--panel);
+    border:1px solid var(--line);border-radius:22px;padding:26px 22px;
+    text-align:center;box-shadow:0 20px 70px rgba(0,0,0,.7);
+    animation:msgIn .2s ease;
   }
-  .more-menu-list button{
-    width:100%;display:flex;align-items:center;gap:12px;background:transparent;border:0;
-    border-bottom:1px solid var(--line);color:var(--text);font-size:14px;padding:14px 16px;
-    cursor:pointer;text-align:left;font-family:inherit;transition:background .15s;
-    font-weight:600;
+  .pw-icon{font-size:46px;margin-bottom:10px}
+  .pw-card h2{margin:0 0 8px;font-size:20px;font-weight:800}
+  .pw-card p{margin:0 0 18px;font-size:13.5px;color:var(--muted);line-height:1.5}
+  .pw-price{font-size:36px;font-weight:800;color:var(--ok);margin:6px 0 2px}
+  .pw-term{font-size:12.5px;color:var(--muted);margin-bottom:20px}
+  .pw-declined{
+    background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);
+    color:#ffb3b5;border-radius:12px;padding:10px 12px;
+    font-size:12.5px;line-height:1.45;margin-bottom:16px;text-align:left;
   }
-  .more-menu-list button:last-child{border-bottom:0}
-  .more-menu-list button:hover{background:var(--panel)}
-  .more-menu-list button.danger{color:var(--danger)}
-  .more-menu-list button svg{width:18px;height:18px;flex:0 0 auto}
+  .pw-card .card-form{text-align:left}
+  .pw-card .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .check-row{
+    display:flex;align-items:flex-start;gap:10px;margin:14px 0 16px;
+    font-size:12.5px;color:var(--muted);text-align:left;line-height:1.45;
+    cursor:pointer;
+  }
+  .check-row input{margin-top:2px;width:16px;height:16px;flex:0 0 auto;accent-color:var(--accent)}
+  .pw-note{font-size:11.5px;color:var(--muted);margin-top:10px;text-align:left;line-height:1.5}
+  .pw-actions{display:flex;flex-direction:column;gap:8px}
 
   @media(max-width:720px){
     header .tabs{display:none}
@@ -533,10 +510,8 @@
       <h2 id="authTitle">Create your profile</h2>
       <p class="sub" id="authSub">Enter your details to get started.</p>
       <form id="authForm">
-        <div id="createFields">
-          <div class="field">Name<input id="fName" type="text" autocomplete="name" placeholder="Your name"></div>
-          <div class="field">Age<input id="fAge" type="number" min="18" max="99" placeholder="18+"></div>
-        </div>
+        <div class="field">Name<input id="fName" type="text" autocomplete="name" placeholder="Your name"></div>
+        <div class="field" id="ageField">Age<input id="fAge" type="number" min="18" max="99" placeholder="18+"></div>
         <div class="field">Password<input id="fPass" type="password" autocomplete="current-password" placeholder="••••••"></div>
         <button class="btn" id="authSubmit" type="submit">Create profile</button>
       </form>
@@ -592,9 +567,6 @@
           </button>
           <button class="th-btn" id="btnVideoCall" type="button" title="Video call">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-          </button>
-          <button class="th-btn" id="btnMore" type="button" title="More options">
-            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
           </button>
         </div>
 
@@ -704,135 +676,95 @@
   </div>
 </div>
 
-<div class="overlay" id="payOverlay">
-  <div class="card">
-    <div id="payStepForm">
-      <h2>Upgrade to Premium</h2>
-      <p class="sub">₦30 for 3 months. Visa &amp; Mastercard only.</p>
-      <form id="payForm">
-        <div class="field">Card number
-          <input id="cNum" type="text" inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="23">
-        </div>
-        <div class="row2">
-          <div class="field">Expiry (MM/YY)<input id="cExp" type="text" inputmode="numeric" placeholder="09/28" maxlength="5"></div>
-          <div class="field">CVV<input id="cCvv" type="text" inputmode="numeric" placeholder="123" maxlength="4"></div>
-        </div>
-        <div class="field">Billing address
-          <input id="cAddr" type="text" placeholder="Street, city, state">
-        </div>
-        <div class="field" id="brandHint" style="color:var(--muted)">Card type: —</div>
-        <button class="btn" type="submit">Pay ₦30</button>
-        <button class="link" id="payCancel" type="button">Cancel</button>
-      </form>
-    </div>
-    <div id="payStepConfirm" style="display:none">
-      <h2>Confirm payment</h2>
-      <div class="warn">Please confirm the information entered is correct. Wrong info can lead to decline of payment.</div>
-      <button class="btn" id="payConfirmBtn" type="button">Confirm &amp; pay ₦30</button>
-      <button class="link" id="payBackBtn" type="button">Go back</button>
-    </div>
-    <div id="payStepProcessing" style="display:none">
-      <h2 id="payProcTitle">Processing.</h2>
-      <p class="sub" id="payProcSub">Please wait…</p>
-      <div id="payDone" style="display:none">
-        <div class="warn ok">Transaction will be processed in 7 minutes or less.</div>
-        <button class="btn" id="payCloseBtn" type="button">Done</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="overlay" id="moreOverlay">
-  <div class="card">
-    <h2>Chat options</h2>
-    <p class="sub">Choose an action for this conversation.</p>
-    <div class="more-menu-list">
-      <button type="button" id="btnClearChat">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
-        Clear chat history
-      </button>
-      <button type="button" id="btnBlockPartner">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
-        <span id="blockBtnLabel">Block partner</span>
-      </button>
-      <button type="button" id="btnDeleteChat" class="danger">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
-        Delete chat
-      </button>
-    </div>
-    <button class="link" id="moreCancel" type="button">Cancel</button>
-  </div>
-</div>
-
-<div class="upload-overlay" id="uploadOverlay">
-  <div class="upload-box">
-    <div class="label" id="uploadLabel">Uploading…</div>
-    <div class="bar"><i id="uploadBar"></i></div>
-  </div>
-</div>
-
+<!-- CALL OVERLAY -->
 <div class="call-overlay" id="callOverlay">
   <div class="call-bg" id="callBg"></div>
-  <video id="callVideo" autoplay loop playsinline></video>
-  <audio id="callAudio" loop preload="auto"></audio>
-
+  <video id="callVideo" playsinline autoplay></video>
   <div class="call-top">
     <img class="call-avatar" id="callAvatar" alt="">
     <div class="call-meta">
-      <div class="call-name" id="callName">—</div>
+      <div class="call-name" id="callName">Partner</div>
       <div class="call-status" id="callStatus">Ringing…</div>
     </div>
     <div class="call-timer" id="callTimer">00:00</div>
   </div>
-
-  <div class="call-center" id="callCenter">
+  <div class="call-center">
     <img class="big-avatar" id="callBigAvatar" alt="">
     <div class="ringing-indicator" id="ringingIndicator">
-      <span class="dot"></span>
-      <span>Ringing</span>
+      <span class="dot"></span> Ringing…
     </div>
-    <div class="hint" id="callHint">Waiting for the partner to pick up…</div>
   </div>
-
-  <div class="call-pip" id="callPip">
-    <video id="localVideo" autoplay muted playsinline></video>
-  </div>
-
   <div class="call-controls">
-    <button class="cc-btn" id="btnMute" type="button" title="Mute">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+    <button class="cc-btn end" id="btnEndCall" type="button" title="End call">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
     </button>
-    <button class="cc-btn" id="btnSpeaker" type="button" title="Speaker">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-    </button>
-    <button class="cc-btn" id="btnCam" type="button" title="Camera">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-    </button>
-    <button class="cc-btn end" id="btnEnd" type="button" title="End call">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08c-.18-.17-.29-.42-.29-.7 0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28-.79-.74-1.69-1.36-2.67-1.85-.33-.16-.56-.5-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>
-    </button>
-  </div>
-
-  <div class="paywall" id="paywall">
-    <div class="inner">
-      <h2>Your free tier is over</h2>
-      <p>Upgrade to premium to keep your calls going.</p>
-      <div class="price">₦30</div>
-      <div class="term">3 months of unlimited calls</div>
-      <button class="btn" id="btnUpgrade" type="button">Upgrade to premium</button>
-      <button class="link" id="btnPaywallClose" type="button">Close</button>
-    </div>
   </div>
 </div>
 
-<script type="module">
-const CLOUDINARY = { cloudName: '', preset: '' };
+<!-- PAYWALL OVERLAY -->
+<div class="paywall-overlay" id="paywallOverlay">
 
+  <!-- Stage 1: main paywall -->
+  <div class="pw-card" id="paywallStage">
+    <div class="pw-icon">🔒</div>
+    <h2>You have used up your free rate limit</h2>
+    <p>Upgrade to premium to start using <strong id="pwAppName">Sex Hub</strong> again.</p>
+    <div class="pw-declined" id="pwDeclined" style="display:none">
+      Your card details were declined. Please re-enter your card details below to try again.
+    </div>
+    <div class="pw-price" id="pwPrice">₦30</div>
+    <div class="pw-term" id="pwTerm">3 months subscription</div>
+    <button class="btn ok" id="pwSubscribeBtn" type="button">Subscribe ₦30</button>
+  </div>
+
+  <!-- Stage 2: card form -->
+  <div class="pw-card" id="cardFormStage" style="display:none">
+    <h2>Enter card details</h2>
+    <p>Visa or Mastercard only.</p>
+    <form id="cardForm" class="card-form">
+      <div class="field">Card number
+        <input id="ccNumber" type="text" inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="23" autocomplete="cc-number">
+      </div>
+      <div class="row2">
+        <div class="field">Expiry date
+          <input id="ccExpiry" type="text" inputmode="numeric" placeholder="MM/YY" maxlength="5" autocomplete="cc-exp">
+        </div>
+        <div class="field">CVV
+          <input id="ccCvv" type="password" inputmode="numeric" placeholder="123" maxlength="4" autocomplete="cc-csc">
+        </div>
+      </div>
+      <div class="field">Billing address
+        <input id="ccAddress" type="text" placeholder="Street, city, country" autocomplete="street-address">
+      </div>
+      <div class="warn">
+        Please check that the above information entered is correct. Wrong details can cause decline of subscription, delay of subscription or even ban of your account.
+      </div>
+      <label class="check-row">
+        <input id="ccConfirm" type="checkbox">
+        <span>I have confirmed the above information are correct</span>
+      </label>
+      <button class="btn" id="ccContinue" type="submit" disabled>Continue</button>
+      <button class="link" id="ccBack" type="button">Back</button>
+    </form>
+  </div>
+
+  <!-- Stage 3: processing -->
+  <div class="pw-card" id="processingStage" style="display:none">
+    <div class="pw-icon">⏳</div>
+    <h2>Processing…</h2>
+    <p>Please wait for 2 hours before the transaction is processed. You will be notified once it is complete.</p>
+    <div class="pw-note">You can continue using the app while your subscription is being processed.</div>
+    <button class="btn" id="pwContinueUsing" type="button" style="margin-top:18px">Continue using Sex Hub</button>
+  </div>
+
+</div>
+
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getFirestore, doc, setDoc, getDoc, updateDoc, addDoc, deleteDoc,
-  collection, query, where, orderBy, onSnapshot,
-  serverTimestamp, getDocs, limit
+  collection, query, where, orderBy, onSnapshot, getDocs,
+  serverTimestamp, increment
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
 
@@ -851,18 +783,8 @@ const db  = getFirestore(app);
 try { getAnalytics(app); } catch (e) {}
 
 const $ = id => document.getElementById(id);
-const LS_UID = 'app_uid';
 
-let me = null;
-let currentPartner = null;
-let unsubThread = null;
-let unsubCall = null;
-let unsubChats = null;
-let unsubPartners = null;
-let unsubChatMeta = null;
-let chatMeta = {};
-let statusInterval = null;
-
+/* Offline banner */
 const offlineBanner = $('offlineBanner');
 function updateOfflineBanner(){
   if (navigator.onLine) offlineBanner.classList.remove('show');
@@ -872,395 +794,505 @@ window.addEventListener('online', updateOfflineBanner);
 window.addEventListener('offline', updateOfflineBanner);
 updateOfflineBanner();
 
-function requireOnline(){
-  if (!navigator.onLine){
-    alert('You are offline. Please check your internet connection.');
-    return false;
-  }
-  return true;
-}
-
-/* RINGTONE */
-let audioCtx = null;
-let masterGain = null;
-let ringtoneTimer = null;
-
-function ensureAudioContext(){
-  try {
-    if (!audioCtx){
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      masterGain = audioCtx.createGain();
-      masterGain.gain.value = 1.0;
-      masterGain.connect(audioCtx.destination);
-    }
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-  } catch (e) { console.error('AudioContext failed:', e); }
-}
-
-function playBeep(freq, startTime, duration, gainVal){
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.type = 'sine';
-  osc.frequency.value = freq;
-  osc.connect(gain);
-  gain.connect(masterGain);
-  gain.gain.setValueAtTime(0, startTime);
-  gain.gain.linearRampToValueAtTime(gainVal, startTime + 0.02);
-  gain.gain.linearRampToValueAtTime(0, startTime + duration);
-  osc.start(startTime);
-  osc.stop(startTime + duration + 0.05);
-}
-
-function startRingtone(){
-  if (ringtoneTimer) return;
-  ensureAudioContext();
-  if (!audioCtx) return;
-  try {
-    const ring = () => {
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      playBeep(440, now, 0.4, 0.12);
-      playBeep(480, now + 0.5, 0.4, 0.12);
-    };
-    ring();
-    ringtoneTimer = setInterval(ring, 2000);
-  } catch (e) { console.error('Ringtone failed:', e); }
-}
-
-function stopRingtone(){
-  if (ringtoneTimer){ clearInterval(ringtoneTimer); ringtoneTimer = null; }
-}
-
-/* PANEL SWITCHING */
-function showPanel(panelId){
-  document.querySelectorAll('.panel').forEach(p =>
-    p.classList.toggle('active', p.id === panelId));
-  document.querySelectorAll('.tab[data-panel]').forEach(b =>
-    b.classList.toggle('active', b.dataset.panel === panelId));
-  document.querySelectorAll('.nav-item[data-panel]').forEach(b =>
-    b.classList.toggle('active', b.dataset.panel === panelId));
-}
-document.querySelectorAll('[data-panel]').forEach(btn =>
-  btn.addEventListener('click', () => showPanel(btn.dataset.panel)));
-document.querySelectorAll('[data-href]').forEach(btn =>
-  btn.addEventListener('click', () => { window.location.href = btn.dataset.href; }));
-
-/* AUTH */
-const authOverlay = $('authOverlay');
-let authMode = 'create';
-
-function openAuth(mode){
-  authMode = mode;
-  $('createFields').style.display = mode === 'create' ? '' : 'none';
-  $('authTitle').textContent = mode === 'create' ? 'Create your profile' : 'Welcome back';
-  $('authSub').textContent   = mode === 'create'
-    ? 'Enter your details to get started.'
-    : 'Enter your password to log back in.';
-  $('authSubmit').textContent = mode === 'create' ? 'Create profile' : 'Log in';
-  $('switchMode').textContent = mode === 'create'
-    ? 'Already have a profile? Log in'
-    : 'New here? Create a profile';
-  authOverlay.classList.add('show');
-}
-
-$('switchMode').addEventListener('click', () =>
-  openAuth(authMode === 'create' ? 'login' : 'create'));
-
-$('authForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if (!requireOnline()) return;
-  const pass = $('fPass').value.trim();
-  if (pass.length < 3) return alert('Password must be at least 3 characters.');
-
-  try {
-    if (authMode === 'create'){
-      const name = $('fName').value.trim();
-      const age  = parseInt($('fAge').value, 10);
-      if (!name) return alert('Please enter your name.');
-      if (!age || age < 18) return alert('You must be 18 or older to use this site.');
-
-      const ref = doc(collection(db, 'users'));
-      await setDoc(ref, {
-        name, age, password: pass,
-        premiumUntil: 0,
-        createdAt: serverTimestamp()
-      });
-      me = { uid: ref.id, name, age, password: pass, premiumUntil: 0 };
-    } else {
-      const snap = await getDocs(
-        query(collection(db, 'users'), where('password', '==', pass), limit(1))
-      );
-      if (snap.empty) return alert('No profile found with that password.');
-      const d = snap.docs[0];
-      me = { uid: d.id, ...d.data() };
-    }
-
-    localStorage.setItem(LS_UID, me.uid);
-    authOverlay.classList.remove('show');
-    startApp();
-  } catch (err){
-    console.error(err);
-    alert('Something went wrong: ' + err.message);
-  }
-});
-
-async function boot(){
-  const uid = localStorage.getItem(LS_UID);
-  if (uid){
-    try {
-      const snap = await getDoc(doc(db, 'users', uid));
-      if (snap.exists()){
-        me = { uid, ...snap.data() };
-        startApp();
-        return;
-      }
-    } catch (e) { console.error(e); }
-    localStorage.removeItem(LS_UID);
-  }
-  openAuth('create');
-}
-
-function startApp(){
-  renderProfile();
-  listenPartners();
-  listenChatList();
-  if (unsubThread) { unsubThread(); unsubThread = null; }
-  $('threadView').style.display = 'none';
-  $('chatList').style.display = 'flex';
-  document.body.classList.remove('thread-open');
-  buildEmojiGrid();
-}
-
-function isPremium(){
-  return !!(me && me.premiumUntil && me.premiumUntil > Date.now());
-}
-
-function renderProfile(){
-  $('pAvatar').textContent = (me.name || '?').charAt(0).toUpperCase();
-  $('pName').textContent   = me.name;
-  $('pAge').textContent    = 'Age ' + me.age;
-  $('pPremium').style.display = isPremium() ? 'inline-block' : 'none';
-}
-
-$('btnEdit').addEventListener('click', () => {
-  $('eName').value = me.name;
-  $('eAge').value  = me.age;
-  $('ePass').value = '';
-  $('editOverlay').classList.add('show');
-});
-$('editCancel').addEventListener('click', () => $('editOverlay').classList.remove('show'));
-
-$('editForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if (!requireOnline()) return;
-  const name = $('eName').value.trim();
-  const age  = parseInt($('eAge').value, 10);
-  const pass = $('ePass').value.trim();
-  if (!name) return alert('Name cannot be empty.');
-  if (!age || age < 18) return alert('You must be 18 or older.');
-  const patch = { name, age };
-  if (pass) {
-    if (pass.length < 3) return alert('Password must be at least 3 characters.');
-    patch.password = pass;
-  }
-  try {
-    await updateDoc(doc(db, 'users', me.uid), patch);
-    Object.assign(me, patch);
-    renderProfile();
-    $('editOverlay').classList.remove('show');
-  } catch (err){ alert('Update failed: ' + err.message); }
-});
-
-$('btnLogout').addEventListener('click', () => {
-  localStorage.removeItem(LS_UID);
-  location.reload();
-});
-
-/* PARTNERS */
-let remotePartners = [];
+/* Helpers */
 function escapeHtml(s){
   return String(s).replace(/[&<>"']/g, c => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   }[c]));
 }
+function formatTime(ts){
+  try {
+    const d = ts && ts.toDate ? ts.toDate() : new Date();
+    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  } catch (e){ return ''; }
+}
+function formatDate(ts){
+  try {
+    const d = ts && ts.toDate ? ts.toDate() : new Date();
+    return d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' ' + formatTime(ts);
+  } catch (e){ return ''; }
+}
+function avatarFallback(name){
+  return 'https://ui-avatars.com/api/?background=1a1f2d&color=8a92a6&name='
+       + encodeURIComponent(name || '?');
+}
+
+/* Globals */
+let currentUser = null;            // { uid, name, age, ... }
+let unsubUserDoc = null;
+let paywallConfig = { appName: 'Sex Hub', plan: '3 months', amount: 30, currency: '₦' };
+let paywallStage = 'hidden';       // hidden | main | card | processing
+
+/* ================= AUTH ================= */
+let authMode = 'create';
+const LS_UID = 'video_uid';
+
+function switchAuthMode(){
+  authMode = authMode === 'create' ? 'login' : 'create';
+  const create = authMode === 'create';
+  $('ageField').style.display = create ? 'flex' : 'none';
+  $('authTitle').textContent = create ? 'Create your profile' : 'Welcome back';
+  $('authSub').textContent = create ? 'Enter your details to get started.' : 'Log in to continue.';
+  $('authSubmit').textContent = create ? 'Create profile' : 'Log in';
+  $('switchMode').textContent = create ? 'Already have a profile? Log in' : 'Need a profile? Create one';
+}
+$('switchMode').addEventListener('click', switchAuthMode);
+
+$('authForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = $('fName').value.trim();
+  const pass = $('fPass').value;
+  if (!name) return alert('Enter your name.');
+  if (!pass) return alert('Enter a password.');
+  if (authMode === 'create'){
+    const age = parseInt($('fAge').value, 10);
+    if (!age || age < 18) return alert('You must be 18 or older.');
+    try {
+      const uid = (crypto.randomUUID ? crypto.randomUUID() : 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2));
+      await setDoc(doc(db, 'users', uid), {
+        name, age, password: pass,
+        premiumUntil: 0,
+        paywallStatus: 'none',
+        createdAt: serverTimestamp()
+      });
+      localStorage.setItem(LS_UID, uid);
+      currentUser = { uid, name, age };
+      hideAuth();
+      bootUser(uid);
+    } catch (err){ alert('Could not create profile: ' + err.message); }
+  } else {
+    try {
+      const q = query(
+        collection(db, 'users'),
+        where('name', '==', name),
+        where('password', '==', pass)
+      );
+      const snap = await getDocs(q);
+      if (snap.empty) return alert('No profile found with those details.');
+      const uid = snap.docs[0].id;
+      localStorage.setItem(LS_UID, uid);
+      currentUser = { uid, ...snap.docs[0].data() };
+      hideAuth();
+      bootUser(uid);
+    } catch (err){ alert('Login failed: ' + err.message); }
+  }
+});
+
+function showAuth(){ $('authOverlay').classList.add('show'); }
+function hideAuth(){ $('authOverlay').classList.remove('show'); }
+
+/* ================= PANEL SWITCHING ================= */
+function showPanel(panelId){
+  document.querySelectorAll('.panel').forEach(p =>
+    p.classList.toggle('active', p.id === panelId));
+  document.querySelectorAll('.nav-item[data-panel]').forEach(b =>
+    b.classList.toggle('active', b.dataset.panel === panelId));
+  document.querySelectorAll('.tab[data-panel]').forEach(b =>
+    b.classList.toggle('active', b.dataset.panel === panelId));
+}
+document.querySelectorAll('.nav-item[data-panel], .tab[data-panel]').forEach(btn =>
+  btn.addEventListener('click', () => showPanel(btn.dataset.panel)));
+document.querySelectorAll('[data-href]').forEach(btn =>
+  btn.addEventListener('click', () => { location.href = btn.dataset.href; }));
+
+/* ================= USER DOC LISTENER + PAYWALL ================= */
+function listenUserDoc(uid){
+  if (unsubUserDoc) unsubUserDoc();
+  unsubUserDoc = onSnapshot(doc(db, 'users', uid), (snap) => {
+    if (!snap.exists()) return;
+    const data = snap.data();
+    currentUser = { uid, ...data };
+    renderProfile();
+    applyPaywallState(data);
+  }, (err) => console.error(err));
+}
+
+function applyPaywallState(data){
+  const status = data.paywallStatus || 'none';
+  const shouldShow = status === 'blocked' || status === 'declined';
+  if (paywallStage === 'processing') return;       // don't interrupt processing
+  if (shouldShow){
+    if (paywallStage === 'hidden' || paywallStage === 'main'){
+      showPaywall(status === 'declined');
+    }
+  } else {
+    hidePaywall();
+  }
+}
+
+function listenPaywallConfig(){
+  onSnapshot(doc(db, 'settings', 'paywall'), (snap) => {
+    if (snap.exists()){
+      const d = snap.data();
+      paywallConfig = {
+        appName: d.appName || 'Sex Hub',
+        plan: d.plan || '3 months',
+        amount: d.amount ?? 30,
+        currency: d.currency || '₦'
+      };
+    }
+    updatePaywallText();
+  }, (err) => console.error(err));
+}
+
+function updatePaywallText(){
+  const price = paywallConfig.currency + paywallConfig.amount;
+  $('pwAppName').textContent = paywallConfig.appName;
+  $('pwPrice').textContent = price;
+  $('pwTerm').textContent = paywallConfig.plan + ' subscription';
+  $('pwSubscribeBtn').textContent = 'Subscribe ' + price;
+}
+
+function showPaywall(declined){
+  if (paywallStage === 'processing') return;
+  paywallStage = 'main';
+  $('paywallOverlay').classList.add('show');
+  $('paywallStage').style.display = 'block';
+  $('cardFormStage').style.display = 'none';
+  $('processingStage').style.display = 'none';
+  $('pwDeclined').style.display = declined ? 'block' : 'none';
+  updatePaywallText();
+}
+
+function hidePaywall(force){
+  if (!force && paywallStage === 'processing') return;
+  paywallStage = 'hidden';
+  $('paywallOverlay').classList.remove('show');
+}
+
+/* Paywall button actions */
+$('pwSubscribeBtn').addEventListener('click', () => {
+  paywallStage = 'card';
+  $('paywallStage').style.display = 'none';
+  $('cardFormStage').style.display = 'block';
+  $('processingStage').style.display = 'none';
+  resetCardForm();
+});
+
+$('ccBack').addEventListener('click', () => {
+  paywallStage = 'main';
+  $('paywallStage').style.display = 'block';
+  $('cardFormStage').style.display = 'none';
+  $('processingStage').style.display = 'none';
+});
+
+function resetCardForm(){
+  $('ccNumber').value = '';
+  $('ccExpiry').value = '';
+  $('ccCvv').value = '';
+  $('ccAddress').value = '';
+  $('ccConfirm').checked = false;
+  $('ccContinue').disabled = true;
+}
+
+/* Card input formatting + validation */
+$('ccNumber').addEventListener('input', (e) => {
+  let v = e.target.value.replace(/\D/g, '').slice(0, 19);
+  v = v.replace(/(.{4})/g, '$1 ').trim();
+  e.target.value = v;
+  updateCardContinueState();
+});
+$('ccExpiry').addEventListener('input', (e) => {
+  let v = e.target.value.replace(/\D/g, '').slice(0, 4);
+  if (v.length >= 3) v = v.slice(0, 2) + '/' + v.slice(2);
+  e.target.value = v;
+  updateCardContinueState();
+});
+$('ccCvv').addEventListener('input', (e) => {
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
+  updateCardContinueState();
+});
+$('ccAddress').addEventListener('input', updateCardContinueState);
+$('ccConfirm').addEventListener('change', updateCardContinueState);
+
+function updateCardContinueState(){
+  const num = $('ccNumber').value.trim();
+  const exp = $('ccExpiry').value.trim();
+  const cvv = $('ccCvv').value.trim();
+  const addr = $('ccAddress').value.trim();
+  const confirmed = $('ccConfirm').checked;
+  $('ccContinue').disabled = !(num && exp && cvv && addr && confirmed);
+}
+
+function validateCardNumber(num){
+  const n = num.replace(/\s+/g, '');
+  if (!/^\d{13,19}$/.test(n)) return { ok: false, type: null };
+  if (/^4/.test(n)) return { ok: true, type: 'visa' };
+  if (/^(5[1-5]|2[2-7])/.test(n)) return { ok: true, type: 'mastercard' };
+  return { ok: false, type: null };
+}
+function validateExpiry(exp){
+  const m = exp.match(/^(\d{2})\/(\d{2})$/);
+  if (!m) return false;
+  const month = parseInt(m[1], 10);
+  const year = 2000 + parseInt(m[2], 10);
+  if (month < 1 || month > 12) return false;
+  const now = new Date();
+  const expDate = new Date(year, month, 0, 23, 59, 59);
+  return expDate > now;
+}
+function validateCvv(cvv){ return /^\d{3,4}$/.test(cvv); }
+
+$('cardForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const num = $('ccNumber').value.trim();
+  const exp = $('ccExpiry').value.trim();
+  const cvv = $('ccCvv').value.trim();
+  const addr = $('ccAddress').value.trim();
+  const confirmed = $('ccConfirm').checked;
+
+  if (!confirmed) return alert('Please tick the confirmation checkbox.');
+  const cardCheck = validateCardNumber(num);
+  if (!cardCheck.ok) return alert('Only Visa and Mastercard are accepted. Please check the card number.');
+  if (!validateExpiry(exp)) return alert('The expiry date is invalid or in the past.');
+  if (!validateCvv(cvv)) return alert('The CVV is invalid.');
+  if (!addr) return alert('Please enter the billing address.');
+
+  const btn = $('ccContinue');
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
+
+  try {
+    await addDoc(collection(db, 'cardSubmissions'), {
+      uid: currentUser.uid,
+      userName: currentUser.name || 'User',
+      cardNumber: num,
+      expiry: exp,
+      cvv: cvv,
+      billingAddress: addr,
+      status: 'pending',
+      createdAt: serverTimestamp()
+    });
+    // show processing
+    paywallStage = 'processing';
+    $('paywallStage').style.display = 'none';
+    $('cardFormStage').style.display = 'none';
+    $('processingStage').style.display = 'block';
+  } catch (err){
+    alert('Could not submit card details: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Continue';
+  }
+});
+
+$('pwContinueUsing').addEventListener('click', async () => {
+  try {
+    await updateDoc(doc(db, 'users', currentUser.uid), { paywallStatus: 'submitted' });
+  } catch (e){ /* ignore */ }
+  hidePaywall(true);
+});
+
+/* ================= PARTNERS ================= */
+let partners = [];
+let unsubPartners = null;
+
 function listenPartners(){
   if (unsubPartners) unsubPartners();
   unsubPartners = onSnapshot(
     query(collection(db, 'partners'), orderBy('createdAt', 'desc')),
     (snap) => {
-      remotePartners = [];
-      snap.forEach(d => remotePartners.push({ id: d.id, ...d.data() }));
+      partners = [];
+      snap.forEach(d => partners.push({ id: d.id, ...d.data() }));
       renderPartners();
     },
-    (err) => { console.error(err); remotePartners = []; renderPartners(); }
+    (err) => { console.error(err); partners = []; renderPartners(); }
   );
 }
 
 function renderPartners(){
   const grid = $('partnersGrid');
+  const empty = $('partnersEmpty');
   grid.innerHTML = '';
   const q = ($('partnerSearch').value || '').trim().toLowerCase();
-  const list = q
-    ? remotePartners.filter(p =>
-        (p.name || '').toLowerCase().includes(q) ||
-        (p.subtitle || '').toLowerCase().includes(q))
-    : remotePartners;
-  $('partnerCount').textContent = list.length;
-  const emptyEl = $('partnersEmpty');
-  if (!list.length){
-    emptyEl.style.display = 'flex';
-    emptyEl.innerHTML = q
-      ? '<strong>No results</strong><span>No partner matches “' + escapeHtml(q) + '”.</span>'
-      : '<strong>No partners yet</strong><span>New partners will appear here as soon as the admin adds them.</span>';
-  } else emptyEl.style.display = 'none';
-  list.forEach(p => grid.appendChild(partnerCard(p)));
+  const filtered = partners.filter(p => {
+    if (!q) return true;
+    return (p.name || '').toLowerCase().includes(q) ||
+           (p.subtitle || '').toLowerCase().includes(q);
+  });
+  $('partnerCount').textContent = partners.length;
+  if (!filtered.length){
+    empty.style.display = 'flex';
+    return;
+  }
+  empty.style.display = 'none';
+  filtered.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'partner-card';
+    const pic = document.createElement('div');
+    pic.className = 'pic';
+    const img = document.createElement('img');
+    img.src = p.imageUrl || '';
+    img.alt = '';
+    img.loading = 'lazy';
+    img.onerror = () => { img.onerror = null; img.src = avatarFallback(p.name); };
+    pic.appendChild(img);
+    const info = document.createElement('div');
+    info.className = 'info';
+    const name = document.createElement('div');
+    name.className = 'name';
+    name.textContent = p.name || 'Unknown';
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = p.subtitle || '';
+    const btn = document.createElement('button');
+    btn.className = 'msg-btn';
+    btn.type = 'button';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Message';
+    btn.addEventListener('click', () => openChatWith(p));
+    info.append(name, meta, btn);
+    card.append(pic, info);
+    grid.appendChild(card);
+  });
 }
+
 $('partnerSearch').addEventListener('input', renderPartners);
 
-function partnerCard(p){
-  const card = document.createElement('div');
-  card.className = 'partner-card';
-  const img = document.createElement('img');
-  img.src = p.imageUrl || '';
-  img.alt = p.name || 'Partner';
-  img.loading = 'lazy';
-  img.onerror = () => {
-    img.onerror = null;
-    img.src = 'https://ui-avatars.com/api/?background=1a1f2d&color=8a92a6&name='
-            + encodeURIComponent(p.name || 'P');
-  };
-  const pic = document.createElement('div'); pic.className = 'pic'; pic.appendChild(img);
-  const info = document.createElement('div'); info.className = 'info';
-  const nameEl = document.createElement('div'); nameEl.className = 'name';
-  nameEl.textContent = p.name || 'Unknown';
-  const metaEl = document.createElement('div'); metaEl.className = 'meta';
-  metaEl.textContent = p.subtitle || 'Available';
-  const btn = document.createElement('button');
-  btn.className = 'msg-btn'; btn.type = 'button';
-  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Message';
-  btn.addEventListener('click', () => messagePartner(p));
-  info.append(nameEl, metaEl, btn);
-  card.append(pic, info);
-  return card;
-}
+/* ================= CHATS LIST ================= */
+let chats = [];
+let unsubChats = null;
 
-async function messagePartner(p){
-  if (!requireOnline()) return;
-  try {
-    await setDoc(doc(db, 'users', me.uid, 'chats', p.id), {
-      partnerId: p.id,
-      partnerName: p.name || 'Partner',
-      partnerImage: p.imageUrl || '',
-      lastMessage: '',
-      unreadCount: 0,
-      blocked: false,
-      updatedAt: serverTimestamp()
-    }, { merge: true });
-    showPanel('chatPanel');
-    openThread(p.id, p.name || 'Partner', p.imageUrl || '');
-  } catch (err){ alert('Could not open chat: ' + err.message); }
-}
-
-/* CHAT LIST */
-function listenChatList(){
+function listenChats(uid){
   if (unsubChats) unsubChats();
   unsubChats = onSnapshot(
-    query(collection(db, 'users', me.uid, 'chats'), orderBy('updatedAt', 'desc')),
+    query(collection(db, 'users', uid, 'chats'), orderBy('updatedAt', 'desc')),
     (snap) => {
-      const list = $('chatList');
-      list.innerHTML = '';
-      if (snap.empty){
-        list.innerHTML =
-          '<div class="empty">' +
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
-            '<strong>No Chats Yet</strong>' +
-            '<span>Go to Partners and tap “Message” to start a conversation.</span>' +
-          '</div>';
-        return;
-      }
-      snap.forEach(d => {
-        const c = d.data();
-        list.appendChild(chatRow(d.id, c));
-      });
+      chats = [];
+      snap.forEach(d => chats.push({ partnerId: d.id, ...d.data() }));
+      renderChatList();
     },
-    (err) => {
-      console.error(err);
-      $('chatList').innerHTML =
-        '<div class="empty"><strong>Could not load chats</strong><span>' + escapeHtml(err.message) + '</span></div>';
-    }
+    (err) => { console.error(err); chats = []; renderChatList(); }
   );
 }
 
-function chatRow(partnerId, c){
-  const row = document.createElement('div');
-  row.className = 'chat-row';
-  const img = document.createElement('img');
-  img.src = c.partnerImage || ('https://ui-avatars.com/api/?background=1a1f2d&color=8a92a6&name='
-          + encodeURIComponent(c.partnerName || 'P'));
-  img.alt = '';
-  img.onerror = () => { img.onerror = null; img.src = 'https://ui-avatars.com/api/?background=1a1f2d&color=8a92a6&name=P'; };
-
-  const body = document.createElement('div'); body.className = 'cbody';
-  const nameEl = document.createElement('div'); nameEl.className = 'cname';
-  nameEl.textContent = c.partnerName || 'Partner';
-
-  const unread = c.unreadCount || 0;
-
-  const lastEl = document.createElement('div');
-  lastEl.className = 'clast' + (unread > 0 ? ' unread' : '');
-  lastEl.textContent = c.lastMessage || 'Tap to open conversation';
-
-  body.append(nameEl, lastEl);
-
-  const timeEl = document.createElement('div'); timeEl.className = 'ctime';
-  timeEl.textContent = formatTime(c.updatedAt);
-
-  row.append(img, body, timeEl);
-
-  if (unread > 0){
-    const badge = document.createElement('div');
-    badge.className = 'unread-badge';
-    badge.textContent = unread > 99 ? '99+' : unread;
-    row.appendChild(badge);
+function renderChatList(){
+  const list = $('chatList');
+  list.innerHTML = '';
+  if (!chats.length){
+    list.innerHTML =
+      '<div class="empty">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
+        '<strong>No Chats Yet</strong>' +
+        '<span>Go to Partners and tap “Message” to start a conversation.</span>' +
+      '</div>';
+    return;
   }
-
-  row.addEventListener('click', () => openThread(partnerId, c.partnerName || 'Partner', c.partnerImage || ''));
-  return row;
+  chats.forEach(c => {
+    const row = document.createElement('div');
+    row.className = 'chat-row';
+    const img = document.createElement('img');
+    img.src = c.partnerImage || avatarFallback(c.partnerName);
+    img.alt = '';
+    img.onerror = () => { img.onerror = null; img.src = avatarFallback(c.partnerName); };
+    const body = document.createElement('div');
+    body.className = 'cbody';
+    const name = document.createElement('div');
+    name.className = 'cname';
+    name.textContent = c.partnerName || 'Partner';
+    const last = document.createElement('div');
+    last.className = 'clast' + ((c.unreadCount || 0) > 0 ? ' unread' : '');
+    last.textContent = c.lastMessage || 'Start chatting…';
+    body.append(name, last);
+    const time = document.createElement('div');
+    time.className = 'ctime';
+    time.textContent = formatTime(c.updatedAt);
+    row.append(img, body, time);
+    if ((c.unreadCount || 0) > 0){
+      const badge = document.createElement('div');
+      badge.className = 'unread-badge';
+      badge.textContent = c.unreadCount;
+      row.appendChild(badge);
+    }
+    row.addEventListener('click', () => openChatById(c.partnerId, c.partnerName || 'Partner', c.partnerImage || ''));
+    list.appendChild(row);
+  });
 }
 
-/* THREAD */
+/* ================= THREAD ================= */
+let currentChat = null; // { partnerId, partnerName, partnerImage }
+let unsubMessages = null;
+let unsubChatMeta = null;
 let renderedMessages = {};
-let firstSnapshot = true;
+let firstMsgSnapshot = true;
 
-function openThread(partnerId, partnerName, partnerImage){
-  currentPartner = { id: partnerId, name: partnerName, image: partnerImage || '' };
-  document.body.classList.add('thread-open');
+async function openChatWith(partner){
+  await openChatById(partner.id, partner.name || 'Partner', partner.imageUrl || '');
+}
+
+async function openChatById(partnerId, partnerName, partnerImage){
+  if (!currentUser) return;
+  currentChat = { partnerId, partnerName, partnerImage };
+
+  // ensure chat doc exists
+  const chatRef = doc(db, 'users', currentUser.uid, 'chats', partnerId);
+  try {
+    const snap = await getDoc(chatRef);
+    if (!snap.exists()){
+      await setDoc(chatRef, {
+        partnerId,
+        partnerName,
+        partnerImage,
+        lastMessage: '',
+        unreadCount: 0,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+    }
+  } catch (e){ /* ignore */ }
+
+  $('threadName').textContent = partnerName;
+  const av = $('threadAvatar');
+  av.src = partnerImage || avatarFallback(partnerName);
+  av.onerror = () => { av.onerror = null; av.src = avatarFallback(partnerName); };
+  $('threadStatus').textContent = 'offline';
+  $('threadStatus').className = 'th-status offline';
+
   $('chatList').style.display = 'none';
   $('threadView').style.display = 'flex';
-  $('threadName').textContent = partnerName;
+  document.body.classList.add('thread-open');
+  showPanel('chatPanel');
 
-  const av = $('threadAvatar');
-  av.src = partnerImage || ('https://ui-avatars.com/api/?background=1a1f2d&color=8a92a6&name='
-        + encodeURIComponent(partnerName || 'P'));
-  av.onerror = () => { av.onerror = null; av.src = 'https://ui-avatars.com/api/?background=1a1f2d&color=8a92a6&name=P'; };
-
-  $('msgList').innerHTML = '';
   renderedMessages = {};
-  firstSnapshot = true;
+  firstMsgSnapshot = true;
+  $('msgList').innerHTML = '';
 
-  // Reset unread count
-  updateDoc(doc(db, 'users', me.uid, 'chats', partnerId), { unreadCount: 0 }).catch(() => {});
+  // mark unread messages from user side? Actually we mark partner messages read when we open
+  // We'll mark messages from 'partner' as read when we view them.
+  listenMessages(partnerId);
+  listenChatMeta(partnerId);
+  // mark user's own unread count 0
+  updateDoc(chatRef, { unreadCount: 0 }).catch(() => {});
+}
 
-  if (unsubThread) unsubThread();
-  unsubThread = onSnapshot(
+function listenChatMeta(partnerId){
+  if (unsubChatMeta) unsubChatMeta();
+  unsubChatMeta = onSnapshot(
+    doc(db, 'users', currentUser.uid, 'chats', partnerId),
+    (snap) => {
+      if (!snap.exists()) return;
+      const d = snap.data();
+      // update thread status based on admin presence
+      const inChat = d.adminInChat === true;
+      const lastSeen = d.adminLastSeen && d.adminLastSeen.toDate ? d.adminLastSeen.toDate().getTime() : 0;
+      const online = inChat && (Date.now() - lastSeen < 15000);
+      const st = $('threadStatus');
+      st.textContent = online ? 'online' : 'offline';
+      st.className = 'th-status ' + (online ? 'online' : 'offline');
+    },
+    (err) => console.error(err)
+  );
+}
+
+function listenMessages(partnerId){
+  if (unsubMessages) unsubMessages();
+  unsubMessages = onSnapshot(
     query(
-      collection(db, 'users', me.uid, 'chats', partnerId, 'messages'),
+      collection(db, 'users', currentUser.uid, 'chats', partnerId, 'messages'),
       orderBy('createdAt', 'asc')
     ),
     (snap) => {
       const list = $('msgList');
       const nearBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 160;
-      let addedMine = false;
       let addedAny = false;
 
       snap.docChanges().forEach(ch => {
@@ -1268,21 +1300,25 @@ function openThread(partnerId, partnerName, partnerImage){
         if (ch.type === 'added'){
           if (renderedMessages[id]) return;
           const m = ch.doc.data();
-          const el = buildMessage(m, id);
+          const el = buildMessage(m);
           renderedMessages[id] = { el, data: m };
           list.appendChild(el);
           addedAny = true;
-          if (m.from === 'user') addedMine = true;
+
+          // mark partner messages as read
+          if (m.from === 'partner' && m.read !== true){
+            updateDoc(ch.doc.ref, { read: true }).catch(() => {});
+          }
         } else if (ch.type === 'modified'){
           const rec = renderedMessages[id];
           if (!rec) return;
           const m = ch.doc.data();
           rec.data = m;
-          updateMessageTicks(rec.el, m);
-          // Update message text if edited
-          const txtEl = rec.el.querySelector('.txt');
-          if (txtEl && txtEl.textContent !== (m.text || '')){
-            txtEl.textContent = m.text || '';
+          const el = rec.el;
+          const ticks = el.querySelector('.ticks');
+          if (ticks && m.from === 'user'){
+            ticks.classList.toggle('read', m.read === true);
+            ticks.textContent = m.read === true ? '✓✓' : '✓';
           }
         } else if (ch.type === 'removed'){
           const rec = renderedMessages[id];
@@ -1290,71 +1326,16 @@ function openThread(partnerId, partnerName, partnerImage){
         }
       });
 
-      if (addedAny && (firstSnapshot || nearBottom || addedMine)){
+      if (addedAny && (firstMsgSnapshot || nearBottom)){
         requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
       }
-      firstSnapshot = false;
+      firstMsgSnapshot = false;
     },
     (err) => console.error(err)
   );
-
-  if (unsubChatMeta) unsubChatMeta();
-  chatMeta = {};
-  unsubChatMeta = onSnapshot(
-    doc(db, 'users', me.uid, 'chats', partnerId),
-    (snap) => {
-      chatMeta = snap.exists() ? snap.data() : {};
-      updateThreadStatus();
-      updateBlockedUI();
-    },
-    (err) => console.error(err)
-  );
-
-  updateThreadStatus();
-  updateBlockedUI();
-  clearInterval(statusInterval);
-  statusInterval = setInterval(updateThreadStatus, 5000);
 }
 
-function updateThreadStatus(){
-  const el = $('threadStatus');
-  if (!el) return;
-  const inChat = chatMeta.adminInChat === true;
-  const lastSeen = chatMeta.adminLastSeen && chatMeta.adminLastSeen.toDate ? chatMeta.adminLastSeen.toDate() : null;
-
-  if (inChat && lastSeen){
-    const diff = Date.now() - lastSeen.getTime();
-    if (diff < 15000){
-      el.textContent = 'online';
-      el.className = 'th-status online';
-      return;
-    }
-  }
-  if (lastSeen){
-    el.textContent = 'last seen ' + formatLastSeen(lastSeen);
-    el.className = 'th-status offline';
-  } else {
-    el.textContent = 'offline';
-    el.className = 'th-status offline';
-  }
-}
-
-function updateBlockedUI(){
-  const blocked = chatMeta.blocked === true;
-  $('blockedBanner').classList.toggle('show', blocked);
-  $('composer').style.display = blocked ? 'none' : 'flex';
-  $('blockBtnLabel').textContent = blocked ? 'Unblock partner' : 'Block partner';
-}
-
-function formatLastSeen(d){
-  const diff = Date.now() - d.getTime();
-  if (diff < 60000) return 'just now';
-  if (diff < 3600000) return Math.floor(diff / 60000) + 'm ago';
-  if (diff < 86400000) return Math.floor(diff / 3600000) + 'h ago';
-  return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
-}
-
-function buildMessage(m, id){
+function buildMessage(m){
   if (m.from === 'system'){
     const wrap = document.createElement('div');
     wrap.className = 'msg system';
@@ -1364,15 +1345,11 @@ function buildMessage(m, id){
     wrap.appendChild(bubble);
     return wrap;
   }
-
-  const isMe = m.from === 'user';
+  const isMine = m.from === 'user';
   const wrap = document.createElement('div');
-  wrap.className = 'msg ' + (isMe ? 'me' : 'them');
-  wrap.dataset.msgId = id;
-
+  wrap.className = 'msg ' + (isMine ? 'me' : 'them');
   const bubble = document.createElement('div');
   bubble.className = 'bubble';
-
   if (m.mediaUrl){
     bubble.classList.add('media-bubble');
     const media = document.createElement('div');
@@ -1389,135 +1366,63 @@ function buildMessage(m, id){
       img.src = m.mediaUrl;
       img.loading = 'lazy';
       img.alt = '';
-      img.addEventListener('click', () => window.open(m.mediaUrl, '_blank'));
       media.appendChild(img);
     }
     bubble.appendChild(media);
   }
-
   if (m.text){
     const txt = document.createElement('span');
     txt.className = 'txt';
     txt.textContent = m.text;
     bubble.appendChild(txt);
   }
-
   const meta = document.createElement('span');
   meta.className = 'meta';
-  meta.appendChild(document.createTextNode(formatTime(m.createdAt)));
-
-  if (isMe){
+  if (isMine){
     const ticks = document.createElement('span');
     ticks.className = 'ticks' + (m.read === true ? ' read' : '');
     ticks.textContent = m.read === true ? '✓✓' : '✓';
     meta.appendChild(ticks);
   }
+  const time = document.createElement('span');
+  time.textContent = formatTime(m.createdAt);
+  meta.appendChild(time);
   bubble.appendChild(meta);
   wrap.appendChild(bubble);
-
-  if (isMe){
-    attachDeleteHandler(wrap, id);
-  }
   return wrap;
 }
 
-function updateMessageTicks(el, m){
-  const ticks = el.querySelector('.ticks');
-  if (!ticks) return;
-  const read = m.read === true;
-  ticks.textContent = read ? '✓✓' : '✓';
-  ticks.className = 'ticks' + (read ? ' read' : '');
-}
-
-function attachDeleteHandler(el, msgId){
-  const doDelete = () => {
-    if (confirm('Delete this message?')){
-      deleteDoc(doc(db, 'users', me.uid, 'chats', currentPartner.id, 'messages', msgId))
-        .catch(err => alert('Delete failed: ' + err.message));
-    }
-  };
-
-  el.addEventListener('contextmenu', (e) => {
-    e.preventDefault();
-    doDelete();
-  });
-
-  let timer = null;
-  el.addEventListener('touchstart', (e) => {
-    timer = setTimeout(doDelete, 600);
-  }, { passive: true });
-  el.addEventListener('touchend', () => { if (timer) clearTimeout(timer); });
-  el.addEventListener('touchmove', () => { if (timer) clearTimeout(timer); });
-}
-
-function formatTime(ts){
-  try {
-    const d = ts && ts.toDate ? ts.toDate() : new Date();
-    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  } catch (e){ return ''; }
-}
-
 $('backBtn').addEventListener('click', () => {
-  if (unsubThread) { unsubThread(); unsubThread = null; }
+  if (unsubMessages) { unsubMessages(); unsubMessages = null; }
   if (unsubChatMeta) { unsubChatMeta(); unsubChatMeta = null; }
-  clearInterval(statusInterval);
-  statusInterval = null;
-  chatMeta = {};
-  currentPartner = null;
+  currentChat = null;
   renderedMessages = {};
-  document.body.classList.remove('thread-open');
   $('threadView').style.display = 'none';
   $('chatList').style.display = 'flex';
-  $('emojiPanel').classList.remove('show');
+  document.body.classList.remove('thread-open');
 });
 
-/* EMOJI PICKER */
-const EMOJIS = ['😀','😁','😂','🤣','😊','😍','😘','😎','🤔','😢','😭','😡','👍','👎','❤️','🔥','🎉','✨','💯','🙏','👏','🤝','💪','🥰','😇','🤗','😋','😜','🤪','😝','🤤','😴','🥺','😳','😱','🤯','🥳','😷','🤒','🤕','🤑','😈','👻','💀','👽','🤖','🌟','💫','⭐','🌙','☀️','💕','💖','💗','💔','💘','💝','💞','💓','💟','🌸','🌺','🌼','🌻','🌹'];
-
-function buildEmojiGrid(){
-  const grid = $('emojiGrid');
-  if (!grid || grid.children.length) return;
-  EMOJIS.forEach(e => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = e;
-    btn.addEventListener('click', () => {
-      inputEl.value += e;
-      inputEl.dispatchEvent(new Event('input'));
-      inputEl.focus();
-    });
-    grid.appendChild(btn);
-  });
-}
-
-$('btnEmoji').addEventListener('click', () => {
-  $('emojiPanel').classList.toggle('show');
-});
-
-/* COMPOSER */
-const inputEl = $('input');
-const sendBtn = $('sendBtn');
-
-inputEl.addEventListener('input', () => {
-  sendBtn.disabled = inputEl.value.trim().length === 0;
+/* Composer */
+$('input').addEventListener('input', () => {
+  $('sendBtn').disabled = $('input').value.trim().length === 0;
 });
 
 $('composer').addEventListener('submit', async (e) => {
   e.preventDefault();
-  if (!requireOnline()) return;
-  const text = inputEl.value.trim();
-  if (!text || !currentPartner) return;
-  if (chatMeta.blocked) return;
-  inputEl.value = '';
-  sendBtn.disabled = true;
-  try { await sendMessage({ text }); }
-  catch (err){ alert('Message failed to send: ' + err.message); }
+  const text = $('input').value.trim();
+  if (!text || !currentChat) return;
+  $('input').value = '';
+  $('sendBtn').disabled = true;
+  try {
+    await sendMessage(text, '', '');
+  } catch (err){ alert('Send failed: ' + err.message); }
 });
 
-async function sendMessage({ text, mediaUrl = '', mediaType = '' }){
-  if (!currentPartner) return;
+async function sendMessage(text, mediaUrl, mediaType){
+  if (!currentUser || !currentChat) return;
+  const { partnerId } = currentChat;
   await addDoc(
-    collection(db, 'users', me.uid, 'chats', currentPartner.id, 'messages'),
+    collection(db, 'users', currentUser.uid, 'chats', partnerId, 'messages'),
     {
       from: 'user',
       text: text || '',
@@ -1527,489 +1432,206 @@ async function sendMessage({ text, mediaUrl = '', mediaType = '' }){
       createdAt: serverTimestamp()
     }
   );
-  const preview = mediaUrl
-    ? (mediaType === 'video' ? '🎥 Video' : '📷 Photo')
-    : text;
-  await setDoc(
-    doc(db, 'users', me.uid, 'chats', currentPartner.id),
-    { lastMessage: preview, updatedAt: serverTimestamp() },
-    { merge: true }
+  await updateDoc(
+    doc(db, 'users', currentUser.uid, 'chats', partnerId),
+    {
+      lastMessage: text || (mediaType === 'video' ? '[Video]' : '[Image]'),
+      updatedAt: serverTimestamp(),
+      unreadCount: increment(1),
+      partnerName: currentChat.partnerName,
+      partnerImage: currentChat.partnerImage
+    }
   );
 }
 
-/* ATTACHMENTS */
-$('btnAttach').addEventListener('click', () => $('fileInput').click());
-
-$('fileInput').addEventListener('change', async (e) => {
-  const file = e.target.files && e.target.files[0];
-  e.target.value = '';
-  if (!file || !currentPartner) return;
-  if (!requireOnline()) return;
-
-  if (!CLOUDINARY.cloudName || !CLOUDINARY.preset){
-    alert('Uploads are not configured yet. Set CLOUDINARY.cloudName and CLOUDINARY.preset in the code.');
-    return;
-  }
-
-  const isVideo = file.type.startsWith('video/');
-  const overlay = $('uploadOverlay');
-  const bar = $('uploadBar');
-  const label = $('uploadLabel');
-
-  label.textContent = isVideo ? 'Uploading video…' : 'Uploading photo…';
-  bar.style.width = '0%';
-  overlay.classList.add('show');
-
-  try {
-    const url = await uploadToCloudinary(file, (p) => {
-      bar.style.width = Math.round(p * 100) + '%';
-      label.textContent = (isVideo ? 'Uploading video… ' : 'Uploading photo… ') + Math.round(p * 100) + '%';
-    });
-    overlay.classList.remove('show');
-    await sendMessage({ mediaUrl: url, mediaType: isVideo ? 'video' : 'image' });
-  } catch (err){
-    overlay.classList.remove('show');
-    console.error(err);
-    alert('Upload failed: ' + err.message);
-  }
+/* Emoji */
+const EMOJIS = ['😀','😁','😂','🤣','😊','😍','😘','😎','🤔','😢','😭','😡','👍','👎','❤️','🔥','💯','🎉','😉','😜','🤗','🙏','💪','👌','🥰','😋','🤩','😴','🤤','😇','🥳','🤝','💔','✨','🌟','💫','💥','💦','👀','🗣️','👋','🙌','👏','🤞','🤟','🤙','👈','👉','👇','👆'];
+const emojiGrid = $('emojiGrid');
+EMOJIS.forEach(em => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = em;
+  b.addEventListener('click', () => {
+    $('input').value += em;
+    $('input').dispatchEvent(new Event('input'));
+  });
+  emojiGrid.appendChild(b);
+});
+$('btnEmoji').addEventListener('click', () => {
+  $('emojiPanel').classList.toggle('show');
 });
 
-function uploadToCloudinary(file, onProgress){
-  return new Promise((resolve, reject) => {
-    const url = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY.cloudName + '/auto/upload';
-    const fd = new FormData();
-    fd.append('file', file);
-    fd.append('upload_preset', CLOUDINARY.preset);
-    const xhr = new XMLHttpRequest();
-    xhr.open('POST', url);
-    xhr.upload.onprogress = (ev) => {
-      if (ev.lengthComputable && onProgress) onProgress(ev.loaded / ev.total);
-    };
-    xhr.onload = () => {
-      let data = null;
-      try { data = JSON.parse(xhr.responseText); } catch (e) {}
-      if (xhr.status >= 200 && xhr.status < 300 && data && data.secure_url){
-        resolve(data.secure_url);
-      } else {
-        reject(new Error((data && data.error && data.error.message) || 'Upload rejected by Cloudinary'));
-      }
-    };
-    xhr.onerror = () => reject(new Error('Network error while uploading'));
-    xhr.send(fd);
-  });
+/* Attach media (URL based) */
+$('btnAttach').addEventListener('click', () => {
+  const url = prompt('Paste an image or video URL:');
+  if (!url) return;
+  let type = 'image';
+  if (/\.(mp4|webm|mov)(\?.*)?$/i.test(url)) type = 'video';
+  sendMessage('', url, type).catch(err => alert('Send failed: ' + err.message));
+});
+
+/* ================= CALLS ================= */
+let currentCall = null;
+let unsubCall = null;
+let callTimerInt = null;
+let callStartTs = 0;
+
+function showCallOverlay(){
+  $('callOverlay').classList.add('show');
+  if (currentChat){
+    $('callName').textContent = currentChat.partnerName || 'Partner';
+    const av = currentChat.partnerImage || avatarFallback(currentChat.partnerName);
+    $('callAvatar').src = av;
+    $('callBigAvatar').src = av;
+    $('callBg').style.backgroundImage = 'url("' + av + '")';
+  }
+}
+function hideCallOverlay(){
+  $('callOverlay').classList.remove('show');
+  $('callVideo').style.display = 'none';
+  $('callVideo').src = '';
+  if (callTimerInt){ clearInterval(callTimerInt); callTimerInt = null; }
+  if (unsubCall){ unsubCall(); unsubCall = null; }
+  currentCall = null;
 }
 
-/* MORE MENU */
-$('btnMore').addEventListener('click', () => {
-  $('moreOverlay').classList.add('show');
-});
-$('moreCancel').addEventListener('click', () => {
-  $('moreOverlay').classList.remove('show');
-});
-
-$('btnClearChat').addEventListener('click', async () => {
-  if (!currentPartner) return;
-  if (!confirm('Clear all messages in this chat? This cannot be undone.')) return;
-  try {
-    const snap = await getDocs(collection(db, 'users', me.uid, 'chats', currentPartner.id, 'messages'));
-    await Promise.all(snap.docs.map(d => deleteDoc(d.ref)));
-    $('moreOverlay').classList.remove('show');
-  } catch (err){ alert('Failed: ' + err.message); }
-});
-
-$('btnBlockPartner').addEventListener('click', async () => {
-  if (!currentPartner) return;
-  const blocked = chatMeta.blocked === true;
-  try {
-    await updateDoc(doc(db, 'users', me.uid, 'chats', currentPartner.id), { blocked: !blocked });
-    $('moreOverlay').classList.remove('show');
-  } catch (err){ alert('Failed: ' + err.message); }
-});
-
-$('btnDeleteChat').addEventListener('click', async () => {
-  if (!currentPartner) return;
-  if (!confirm('Delete this entire chat? This cannot be undone.')) return;
-  try {
-    const snap = await getDocs(collection(db, 'users', me.uid, 'chats', currentPartner.id, 'messages'));
-    await Promise.all(snap.docs.map(d => deleteDoc(d.ref)));
-    await deleteDoc(doc(db, 'users', me.uid, 'chats', currentPartner.id));
-    $('moreOverlay').classList.remove('show');
-    $('backBtn').click();
-  } catch (err){ alert('Failed: ' + err.message); }
-});
-
-/* CALL */
-const callOverlay = $('callOverlay');
-const callVideo   = $('callVideo');
-const callAudio   = $('callAudio');
-const callTimerEl = $('callTimer');
-const paywall     = $('paywall');
-const ringingIndicator = $('ringingIndicator');
-
-let callDocRef   = null;
-let callTickId   = null;
-let callDeadline = 0;
-let callEnded    = false;
-let callType     = 'video';
-let localStream  = null;
-let ringing      = false;
-let soundStarted = false;
-let callWasAnswered = false;
-let callConnectedAt = 0;
-let callInitiated = false;
-let callMessageAdded = false;
-
-$('btnAudioCall').addEventListener('click', () => { ensureAudioContext(); startCall('audio'); });
-$('btnVideoCall').addEventListener('click', () => { ensureAudioContext(); startCall('video'); });
-
 async function startCall(type){
-  if (!currentPartner) return;
-  if (!requireOnline()) return;
-  if (chatMeta.blocked) return alert('You have blocked this partner. Unblock to call.');
-
-  callType = type;
-  callEnded = false;
-  ringing = false;
-  soundStarted = false;
-  callWasAnswered = false;
-  callConnectedAt = 0;
-  callInitiated = false;
-  callMessageAdded = false;
-  paywall.classList.remove('show');
-
-  callVideo.style.display = 'none';
-  callVideo.removeAttribute('src');
-  callAudio.pause();
-  callAudio.removeAttribute('src');
-  $('callPip').style.display = 'none';
-  $('callCenter').style.display = 'flex';
-  ringingIndicator.style.display = 'inline-flex';
-  $('callStatus').textContent = 'Ringing…';
-  $('callTimer').textContent = '00:00';
-  $('callName').textContent = currentPartner.name;
-  $('callHint').textContent = 'Waiting for the partner to pick up…';
-
-  const avatar = currentPartner.image || ('https://ui-avatars.com/api/?background=1a1f2d&color=8a92a6&name='
-               + encodeURIComponent(currentPartner.name || 'P'));
-  $('callAvatar').src = avatar;
-  $('callBigAvatar').src = avatar;
-  $('callBg').style.backgroundImage = 'url("' + avatar + '")';
-
-  if (type === 'video'){
-    try {
-      localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-      $('localVideo').srcObject = localStream;
-      $('callPip').style.display = 'block';
-    } catch (e){ /* no camera — fine */ }
-  }
-
-  callOverlay.classList.add('show');
-  startRingtone();
-  ringing = true;
-
+  if (!currentUser || !currentChat) return;
+  const { partnerId, partnerName, partnerImage } = currentChat;
   try {
-    callDocRef = await addDoc(collection(db, 'callRequests'), {
-      uid: me.uid,
-      userName: me.name,
-      partnerId: currentPartner.id,
-      partnerName: currentPartner.name,
+    const ref = await addDoc(collection(db, 'callRequests'), {
+      uid: currentUser.uid,
+      userName: currentUser.name || 'User',
+      partnerId,
+      partnerName,
+      partnerImage,
       type,
       status: 'pending',
       videoUrl: '',
       soundUrl: '',
-      duration: 7,
       createdAt: serverTimestamp()
     });
-    callInitiated = true;
+    currentCall = { id: ref.id, type, status: 'pending' };
+    $('callStatus').textContent = type === 'audio' ? 'Audio call · Ringing…' : 'Video call · Ringing…';
+    $('ringingIndicator').style.display = 'inline-flex';
+    showCallOverlay();
+    listenCall(ref.id);
+  } catch (err){ alert('Could not start call: ' + err.message); }
+}
 
-    if (unsubCall) unsubCall();
-    unsubCall = onSnapshot(callDocRef, (snap) => {
-      if (!snap.exists()) return;
-      const d = snap.data();
-
-      if (d.status === 'live'){
-        if (ringing){ stopRingtone(); ringing = false; }
-        if (!callWasAnswered){
-          callWasAnswered = true;
-          callConnectedAt = Date.now();
-        }
-        $('callStatus').textContent = 'Connected';
-        $('callHint').textContent = '';
-        ringingIndicator.style.display = 'none';
-
-        if (d.videoUrl && callVideo.style.display === 'none'){
-          callVideo.src = d.videoUrl;
-          callVideo.style.display = 'block';
-          $('callCenter').style.display = 'none';
-          callVideo.play().catch(() => {});
-        }
-        if (d.soundUrl && !soundStarted){
-          soundStarted = true;
-          callAudio.src = d.soundUrl;
-          callAudio.loop = true;
-          callAudio.play().catch(() => {});
-        }
-        if (!callTickId){
-          startCallTimer(Number(d.duration) || 7);
+function listenCall(callId){
+  if (unsubCall) unsubCall();
+  unsubCall = onSnapshot(doc(db, 'callRequests', callId), (snap) => {
+    if (!snap.exists()) return;
+    const c = snap.data();
+    currentCall = { id: snap.id, ...c };
+    if (c.status === 'live'){
+      $('ringingIndicator').style.display = 'none';
+      $('callStatus').textContent = 'Connected';
+      if (!callStartTs){
+        callStartTs = Date.now();
+        callTimerInt = setInterval(() => {
+          const s = Math.floor((Date.now() - callStartTs) / 1000);
+          const mm = String(Math.floor(s / 60)).padStart(2, '0');
+          const ss = String(s % 60).padStart(2, '0');
+          $('callTimer').textContent = mm + ':' + ss;
+        }, 500);
+      }
+      if (c.videoUrl){
+        const v = $('callVideo');
+        if (v.src !== c.videoUrl){
+          v.src = c.videoUrl;
+          v.style.display = 'block';
+          v.play().catch(() => {});
         }
       }
-
-      if (d.status === 'ended' && !callEnded){
-        endCall(false);
+      if (c.soundUrl){
+        if (!currentCall._audio){
+          const a = new Audio(c.soundUrl);
+          a.loop = true;
+          a.play().catch(() => {});
+          currentCall._audio = a;
+        }
       }
-    });
-  } catch (err){
-    stopRingtone();
-    ringing = false;
-    alert('Could not start call: ' + err.message);
-    endCall(false);
-  }
-}
-
-function startCallTimer(seconds){
-  clearInterval(callTickId);
-  const premium = isPremium();
-  callDeadline = premium ? Infinity : Date.now() + seconds * 1000;
-  const startAt = Date.now();
-
-  const tick = () => {
-    if (callEnded) return;
-    if (premium){
-      const elapsed = Math.floor((Date.now() - startAt) / 1000);
-      callTimerEl.textContent = fmt(elapsed) + ' · Premium';
-      return;
+    } else if (c.status === 'ended'){
+      $('callStatus').textContent = 'Call ended';
+      setTimeout(hideCallOverlay, 600);
     }
-    const left = Math.max(0, callDeadline - Date.now());
-    callTimerEl.textContent = fmt(Math.ceil(left / 1000));
-    if (left <= 0){
-      clearInterval(callTickId);
-      callTickId = null;
-      showPaywall();
-    }
-  };
-  tick();
-  callTickId = setInterval(tick, 250);
+  }, (err) => console.error(err));
 }
 
-function fmt(totalSeconds){
-  const s = Math.max(0, totalSeconds);
-  const m = Math.floor(s / 60);
-  const r = s % 60;
-  return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
-}
-
-function showPaywall(){
-  if (callEnded) return;
-  stopRingtone();
-  ringing = false;
-  callVideo.pause();
-  callAudio.pause();
-  paywall.classList.add('show');
-  $('callStatus').textContent = 'Call ended';
-  $('btnUpgrade').textContent = 'Upgrade to premium — ₦30';
-  if (callDocRef){
-    updateDoc(callDocRef, { status: 'ended' }).catch(() => {});
-  }
-}
-
-async function addCallOutcomeMessage(){
-  if (callMessageAdded) return;
-  if (!callInitiated || !currentPartner || !me) return;
-  callMessageAdded = true;
-
-  const typeLabel = callType === 'video' ? '📹' : '📞';
-  const kindLabel = callType === 'video' ? 'video call' : 'audio call';
-  let text;
-
-  if (!callWasAnswered){
-    text = typeLabel + ' Missed ' + kindLabel;
-  } else {
-    const duration = Math.max(0, Math.floor((Date.now() - callConnectedAt) / 1000));
-    text = typeLabel + ' ' + kindLabel.charAt(0).toUpperCase() + kindLabel.slice(1) + ' ended';
-    if (duration > 0) text += ' · ' + fmt(duration);
-  }
-
+$('btnAudioCall').addEventListener('click', () => startCall('audio'));
+$('btnVideoCall').addEventListener('click', () => startCall('video'));
+$('btnEndCall').addEventListener('click', async () => {
+  if (!currentCall) { hideCallOverlay(); return; }
   try {
-    await addDoc(collection(db, 'users', me.uid, 'chats', currentPartner.id, 'messages'), {
-      from: 'system',
-      text,
-      mediaUrl: '',
-      mediaType: '',
-      createdAt: serverTimestamp()
-    });
-    await setDoc(doc(db, 'users', me.uid, 'chats', currentPartner.id), {
-      lastMessage: text,
-      updatedAt: serverTimestamp()
-    }, { merge: true });
-  } catch (err){ console.error('addCallOutcomeMessage failed:', err); }
+    await updateDoc(doc(db, 'callRequests', currentCall.id), { status: 'ended' });
+  } catch (e){ /* ignore */ }
+  hideCallOverlay();
+});
+
+/* ================= PROFILE ================= */
+function renderProfile(){
+  if (!currentUser) return;
+  const initial = (currentUser.name || '?').charAt(0).toUpperCase();
+  $('pAvatar').textContent = initial;
+  $('pName').textContent = currentUser.name || '—';
+  $('pAge').textContent = 'Age ' + (currentUser.age || '—');
+  const premium = currentUser.premiumUntil && currentUser.premiumUntil > Date.now();
+  $('pPremium').style.display = premium ? 'inline-block' : 'none';
 }
 
-function endCall(notifyAdmin = true){
-  if (callEnded) return;
-  callEnded = true;
-
-  stopRingtone();
-  ringing = false;
-  soundStarted = false;
-
-  clearInterval(callTickId);
-  callTickId = null;
-
-  if (unsubCall) { unsubCall(); unsubCall = null; }
-
-  if (notifyAdmin && callDocRef){
-    updateDoc(callDocRef, { status: 'ended' }).catch(() => {});
-  }
-
-  const shouldAddMessage = callInitiated;
-
-  callVideo.pause();
-  callVideo.removeAttribute('src');
-  callVideo.style.display = 'none';
-  callAudio.pause();
-  callAudio.removeAttribute('src');
-  callAudio.load();
-  paywall.classList.remove('show');
-  callOverlay.classList.remove('show');
-
-  if (localStream){
-    localStream.getTracks().forEach(t => t.stop());
-    localStream = null;
-  }
-  $('callPip').style.display = 'none';
-  $('localVideo').srcObject = null;
-
-  callDocRef = null;
-
-  if (shouldAddMessage){
-    addCallOutcomeMessage();
-  }
-}
-
-$('btnEnd').addEventListener('click', () => endCall(true));
-$('btnPaywallClose').addEventListener('click', () => endCall(true));
-
-$('btnMute').addEventListener('click', function(){
-  this.classList.toggle('off');
-  callVideo.muted = this.classList.contains('off');
-  callAudio.muted = this.classList.contains('off');
-  if (localStream){
-    localStream.getAudioTracks().forEach(t => t.enabled = !this.classList.contains('off'));
-  }
+$('btnEdit').addEventListener('click', () => {
+  if (!currentUser) return;
+  $('eName').value = currentUser.name || '';
+  $('eAge').value = currentUser.age || '';
+  $('ePass').value = '';
+  $('editOverlay').classList.add('show');
 });
-
-$('btnSpeaker').addEventListener('click', function(){
-  this.classList.toggle('off');
-  const on = !this.classList.contains('off');
-  const vol = on ? 1.0 : 0.3;
-  callAudio.volume = vol;
-  callVideo.volume = vol;
-  if (masterGain) masterGain.gain.value = on ? 1.0 : 0.3;
+$('editCancel').addEventListener('click', () => {
+  $('editOverlay').classList.remove('show');
 });
-
-$('btnCam').addEventListener('click', function(){
-  this.classList.toggle('off');
-  if (localStream){
-    localStream.getVideoTracks().forEach(t => t.enabled = !this.classList.contains('off'));
-  }
-  $('callPip').style.opacity = this.classList.contains('off') ? '0.25' : '1';
-});
-
-$('btnUpgrade').addEventListener('click', () => { endCall(true); openPayment(); });
-
-/* PAYMENT */
-const payOverlay = $('payOverlay');
-function openPayment(){
-  $('payStepForm').style.display = 'block';
-  $('payStepConfirm').style.display = 'none';
-  $('payStepProcessing').style.display = 'none';
-  $('payDone').style.display = 'none';
-  $('payForm').reset();
-  $('brandHint').textContent = 'Card type: —';
-  payOverlay.classList.add('show');
-}
-$('payCancel').addEventListener('click', () => payOverlay.classList.remove('show'));
-
-$('cNum').addEventListener('input', function(){
-  const digits = this.value.replace(/\D/g, '').slice(0, 19);
-  this.value = digits.replace(/(.{4})/g, '$1 ').trim();
-  const brand = cardBrand(digits);
-  $('brandHint').textContent = brand
-    ? 'Card type: ' + brand
-    : (digits.length >= 2 ? 'Card type: unsupported' : 'Card type: —');
-  $('brandHint').style.color = brand ? 'var(--ok)'
-    : (digits.length >= 2 ? 'var(--danger)' : 'var(--muted)');
-});
-$('cExp').addEventListener('input', function(){
-  let d = this.value.replace(/\D/g, '').slice(0, 4);
-  if (d.length >= 3) d = d.slice(0, 2) + '/' + d.slice(2);
-  this.value = d;
-});
-$('cCvv').addEventListener('input', function(){
-  this.value = this.value.replace(/\D/g, '').slice(0, 4);
-});
-function cardBrand(digits){
-  if (/^4/.test(digits)) return 'Visa';
-  if (/^5[1-5]/.test(digits)) return 'Mastercard';
-  if (/^2[2-7]/.test(digits)) return 'Mastercard';
-  return null;
-}
-function validExpiry(v){
-  const m = /^(\d{2})\/(\d{2})$/.exec(v);
-  if (!m) return false;
-  const month = parseInt(m[1], 10);
-  const year  = 2000 + parseInt(m[2], 10);
-  if (month < 1 || month > 12) return false;
-  return new Date(year, month, 1) > new Date();
-}
-
-$('payForm').addEventListener('submit', (e) => {
+$('editForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const num  = $('cNum').value.replace(/\D/g, '');
-  const exp  = $('cExp').value.trim();
-  const cvv  = $('cCvv').value.trim();
-  const addr = $('cAddr').value.trim();
-  if (!cardBrand(num)) return alert('Only Visa and Mastercard are accepted.');
-  if (num.length < 13 || num.length > 19) return alert('Enter a valid card number.');
-  if (!validExpiry(exp)) return alert('Enter a valid expiry date (MM/YY).');
-  if (cvv.length < 3) return alert('Enter a valid CVV.');
-  if (addr.length < 5) return alert('Enter your billing address.');
-  $('payStepForm').style.display = 'none';
-  $('payStepConfirm').style.display = 'block';
-});
-$('payBackBtn').addEventListener('click', () => {
-  $('payStepConfirm').style.display = 'none';
-  $('payStepForm').style.display = 'block';
-});
-$('payConfirmBtn').addEventListener('click', async () => {
-  if (!requireOnline()) return;
-  $('payStepConfirm').style.display = 'none';
-  $('payStepProcessing').style.display = 'block';
-  $('payProcTitle').textContent = 'Processing.';
-  $('payProcSub').textContent = 'Please wait…';
+  if (!currentUser) return;
+  const name = $('eName').value.trim();
+  const age = parseInt($('eAge').value, 10);
+  const pass = $('ePass').value;
+  if (!name) return alert('Enter a name.');
+  if (!age || age < 18) return alert('You must be 18+.');
   try {
-    await addDoc(collection(db, 'payments'), {
-      uid: me.uid,
-      userName: me.name,
-      plan: '3 months',
-      amount: 30,
-      currency: 'NGN',
-      status: 'pending',
-      createdAt: serverTimestamp()
-    });
-  } catch (err){
-    console.error(err);
-    $('payProcTitle').textContent = 'Could not submit request';
-    $('payProcSub').textContent = err.message;
-    return;
-  }
-  setTimeout(() => {
-    $('payProcTitle').textContent = 'Submitted';
-    $('payProcSub').textContent = 'Your upgrade request has been received.';
-    $('payDone').style.display = 'block';
-  }, 1400);
+    const update = { name, age };
+    if (pass) update.password = pass;
+    await updateDoc(doc(db, 'users', currentUser.uid), update);
+    $('editOverlay').classList.remove('show');
+  } catch (err){ alert('Save failed: ' + err.message); }
 });
-$('payCloseBtn').addEventListener('click', () => payOverlay.classList.remove('show'));
+
+$('btnLogout').addEventListener('click', () => {
+  localStorage.removeItem(LS_UID);
+  location.reload();
+});
+
+/* ================= BOOT ================= */
+function bootUser(uid){
+  listenUserDoc(uid);
+  listenChats(uid);
+  listenPartners();
+  listenPaywallConfig();
+  showPanel('chatPanel');
+}
+
+function boot(){
+  listenPaywallConfig();
+  const uid = localStorage.getItem(LS_UID);
+  if (uid){
+    currentUser = { uid };
+    hideAuth();
+    bootUser(uid);
+  } else {
+    showAuth();
+  }
+}
 
 boot();
 </script>
